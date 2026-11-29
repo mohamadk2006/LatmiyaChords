@@ -1,0 +1,62 @@
+{
+ "control@0.0": {
+  "exact_old": 0.4482214033240581,
+  "exact_cons": 0.4422430872598846,
+  "root_old": 0.45853291364445053,
+  "nonmaj_old": 0.24605722260990928,
+  "macroF1_old": 0.3357570740170435,
+  "by_reciter": {
+   "Qahtan Al-Budairi": 0.43099121706398996,
+   "Khudair Abbas": 0.46480982330038934,
+   "own production": 0.3592233009708738,
+   "Sayyed Salam Al-Husseini": 0.2750561797752809,
+   "Muslim Al-Waeli": 0.4459341299912562,
+   "Murtadha Harb": 0.8456973293768546
+  }
+ },
+ "control@1.0": {
+  "exact_old": 0.45348574866511243,
+  "exact_cons": 0.45171849427168576,
+  "root_old": 0.46236485561790064,
+  "nonmaj_old": 0.29378925331472433,
+  "macroF1_old": 0.3901782769157222,
+  "by_reciter": {
+   "Qahtan Al-Budairi": 0.44824341279799246,
+   "Khudair Abbas": 0.4123989218328841,
+   "own production": 0.4563106796116505,
+   "Sayyed Salam Al-Husseini": 0.3568539325842697,
+   "Muslim Al-Waeli": 0.47362285048090935,
+   "Murtadha Harb": 0.7497527200791295
+  }
+ },
+ "gce@0.0": {
+  "exact_old": 0.5040234639392344,
+  "exact_cons": 0.500732190541821,
+  "root_old": 0.5212809634596962,
+  "nonmaj_old": 0.3069085833914864,
+  "macroF1_old": 0.4333064387594145,
+  "by_reciter": {
+   "Qahtan Al-Budairi": 0.45545796737766625,
+   "Khudair Abbas": 0.5384845762204252,
+   "own production": 0.39805825242718446,
+   "Sayyed Salam Al-Husseini": 0.35730337078651686,
+   "Muslim Al-Waeli": 0.52608568930341,
+   "Murtadha Harb": 0.8021760633036598
+  }
+ },
+ "gce@1.0": {
+  "exact_old": 0.49522448672632924,
+  "exact_cons": 0.49203204410371265,
+  "root_old": 0.5127275215546736,
+  "nonmaj_old": 0.3078855547801814,
+  "macroF1_old": 0.42642111880242917,
+  "by_reciter": {
+   "Qahtan Al-Budairi": 0.4432245922208281,
+   "Khudair Abbas": 0.5202156334231806,
+   "own production": 0.39805825242718446,
+   "Sayyed Salam Al-Husseini": 0.3689887640449438,
+   "Muslim Al-Waeli": 0.5205479452054794,
+   "Murtadha Harb": 0.7784371909000989
+  }
+ }
+}

@@ -1,0 +1,40 @@
+# Whitelist: only code, final models, splits, results and reports are shared.
+/*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/src/
+!/plugin/
+!/models/
+!/data/
+!/outputs/
+!/reports/
+
+# data: only the splits, cross-validation folds and the song survey (no audio, stems, features or labels)
+/data/*
+!/data/split*.json
+!/data/dataset.csv
+!/data/cv/
+/data/cv/_tmp_*
+
+# models: final (gcev3) and previous (gce) models + decoder tables used by the plugin
+/models/*
+!/models/gcev3_s*.pt
+!/models/gce_s*.pt
+!/models/*.json
+
+# plugin: source only (JUCE and the build are fetched / generated)
+/plugin/*
+!/plugin/Source/
+!/plugin/Tests/
+!/plugin/CMakeLists.txt
+!/plugin/README.md
+
+# outputs: evaluation results only
+/outputs/*
+!/outputs/*.json
+!/outputs/evaluation.md
+
+__pycache__/
+.DS_Store
+._*

@@ -1,0 +1,5 @@
+#!/bin/bash
+# Portable kit (27 Nov): <kit>/python is a standalone Python with every package; <kit>/<machine>/.venv/bin/python -> here.
+K="$(cd "$(dirname "$0")/../../.." && pwd)"
+export TORCH_HOME="$K/torch_home"
+exec "$K/python/bin/python3.14" "$@"

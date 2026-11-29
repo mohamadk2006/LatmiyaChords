@@ -1,0 +1,588 @@
+{
+ "train": [
+  {
+   "track": "أفراح الفتى ｜ الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "أكو يمشي ｜ الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "أمشي اشما يمنعون ｜ الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "إبخرابه ｜ الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "إن شاء الله الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "اجعلني خادمها ｜ الرادود علي سعيد الوائلي",
+   "reciter": "Ali Saeed Al-Waeli"
+  },
+  {
+   "track": "اجمل حب ｜｜ علي سعيد الوائلي ｜｜ استشهاد امير المؤمنين (ع) 2025",
+   "reciter": "Ali Saeed Al-Waeli"
+  },
+  {
+   "track": "اخر صفر ｜ حيدر البياتي النجفي ｜ 1448 هـ",
+   "reciter": "Haidar Al-Bayati"
+  },
+  {
+   "track": "اخرج الينا ｜ محمد الجنامي ｜ شهر محرم الحرام 1448",
+   "reciter": "Mohammed Al-Janami"
+  },
+  {
+   "track": "اسمع يعباس",
+   "reciter": "Haidar Al-Bayati"
+  },
+  {
+   "track": "اشتكي احزاني ｜ حيدر البياتي النجفي 1448 هـ",
+   "reciter": "Haidar Al-Bayati"
+  },
+  {
+   "track": "اعظم دره ｜ محمد الجنامي ｜ الليالي الفاطمية 1447",
+   "reciter": "Mohammed Al-Janami"
+  },
+  {
+   "track": "الشجاعة الزينبية ｜ محمد الجنامي ｜ مشايه الاربعين",
+   "reciter": "Mohammed Al-Janami"
+  },
+  {
+   "track": "الغوث يا مهدي - الرادود السيد هادي حبس",
+   "reciter": "Hadi Habs"
+  },
+  {
+   "track": "انتِ لو مو انتِ زينب ｜ حيدر البياتي النجفي ｜ #محرم  1448 هـ",
+   "reciter": "Haidar Al-Bayati"
+  },
+  {
+   "track": "انه المشتاك الك ｜ الرادود الحاج عمار الكناني محرم 1447 هـ",
+   "reciter": "Ammar Al-Kinani"
+  },
+  {
+   "track": "اهل حسين ｜ الرادود علي سعيد الوائلي ｜ الليالي الفاطمية 2026",
+   "reciter": "Ali Saeed Al-Waeli"
+  },
+  {
+   "track": "اول خليفة ｜ علي سعيد الوائلي  حصريا 2024….｜ منو مثلك منو منو ｜ كفو حيدر كفو كفو",
+   "reciter": "Ali Saeed Al-Waeli"
+  },
+  {
+   "track": "آخر ليلة الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "آنه أم الرواي الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "أريد أنساك ｜ الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "إن شاء الله ｜ الحاج باسم الكربلائي [مجلس حسيني]",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "بابُ الشَّام - الرادود السيد هادي حبس",
+   "reciter": "Hadi Habs"
+  },
+  {
+   "track": "بويه تعبنه ｜ محمد الجنامي",
+   "reciter": "Mohammed Al-Janami"
+  },
+  {
+   "track": "بَلى الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "تروي لنا اسماء ｜ حيدر البياتي النجفي 1448 هـ",
+   "reciter": "Haidar Al-Bayati"
+  },
+  {
+   "track": "تكبير المَسَاجِد الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "تلكوها ｜ الحاج عمار الكناني - محرم ١٤٤٨ هـ",
+   "reciter": "Ammar Al-Kinani"
+  },
+  {
+   "track": "حرق الخيم ｜ الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "خسرتك ｜ الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "خطار إجاني الحاج باسم الكربلائي [ مجلس حسيني ]",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "خلوني ｜ حسين فيصل 1439 هـ",
+   "reciter": "Hussain Faisal"
+  },
+  {
+   "track": "درب العشك محمد الجنامي",
+   "reciter": "Mohammed Al-Janami"
+  },
+  {
+   "track": "درب الله درب حسين ｜ محمد الجنامي ｜ مشاية الاربعين",
+   "reciter": "Mohammed Al-Janami"
+  },
+  {
+   "track": "دم عراقي ｜الرادود علي سعيد الوائلي ｜#جديد  #2025   قصيدة المشايه_ع_ ١٤٤٧",
+   "reciter": "Ali Saeed Al-Waeli"
+  },
+  {
+   "track": "دمعة الطف ｜ محمد الجنامي ｜ شهر محرم الحرام 1448",
+   "reciter": "Mohammed Al-Janami"
+  },
+  {
+   "track": "دولة محرم ــ علي سعيد الوائلي _قصيدة استقبال محرم#2025",
+   "reciter": "Ali Saeed Al-Waeli"
+  },
+  {
+   "track": "ريحانة السدرة الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "زاير علي ｜ حيدر البياتي 1444 هـ",
+   "reciter": "Haidar Al-Bayati"
+  },
+  {
+   "track": "سادة العشرة ｜ محمد الجنامي ｜ شهر محرم الحرام 1448",
+   "reciter": "Mohammed Al-Janami"
+  },
+  {
+   "track": "سفره إلى الله ｜ سألنه الكرة الارضية ｜ حيدر البياتي 1444 هـ",
+   "reciter": "Haidar Al-Bayati"
+  },
+  {
+   "track": "سلام از خُراسان ｜ الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "سَلُوني - علي بوحمد Salooni - Ali Bouhamad",
+   "reciter": "Ali Bouhamad"
+  },
+  {
+   "track": "شال الهوى الهاب ｜ الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "شدوا الحيل ｜ محمد الجنامي ｜ مشاية الاربعين",
+   "reciter": "Mohammed Al-Janami"
+  },
+  {
+   "track": "شنهو صار ｜ الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "شهر الدمع ｜ الملا علي الساعدي - استقبال شهر #محرم_الحرام 1447 هـ",
+   "reciter": "Ali Al-Saedi"
+  },
+  {
+   "track": "صحت خويه ｜ الحاج عمار الكناني - محرم ١٤٤٨ هـ",
+   "reciter": "Ammar Al-Kinani"
+  },
+  {
+   "track": "صلى الله عليك فاطمة ｜ الملا علي الساعدي",
+   "reciter": "Ali Al-Saedi"
+  },
+  {
+   "track": "صورة علي ｜ الملا علي الساعدي",
+   "reciter": "Ali Al-Saedi"
+  },
+  {
+   "track": "ضاعوا ｜ محمد الجنامي ｜ شهر محرم الحرام 1448",
+   "reciter": "Mohammed Al-Janami"
+  },
+  {
+   "track": "ضوه عيوني ｜ الملا علي الساعدي - استشهاد فاطمة الزهراء (ع)",
+   "reciter": "Ali Al-Saedi"
+  },
+  {
+   "track": "طافت على المحامل ｜ محمد الجنامي ｜ شهر محرم الحرام 1448",
+   "reciter": "Mohammed Al-Janami"
+  },
+  {
+   "track": "طالع يباهل ｜ الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "عاشور بروحي ｜ الملا علي سعيد الوائلي _استقبال محرم الحرام",
+   "reciter": "Ali Saeed Al-Waeli"
+  },
+  {
+   "track": "عشت بخيرك ｜ محمد الجنامي ｜ شهر محرم الحرام 1448",
+   "reciter": "Mohammed Al-Janami"
+  },
+  {
+   "track": "على الباب كوثر ｜ الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "على صوتك ｜ الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "عند موسى والجواد ｜ الحاج عمار الكناني",
+   "reciter": "Ammar Al-Kinani"
+  },
+  {
+   "track": "عهداً أقطعُ ｜ الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "عيني امن السطره حمرة ｜ الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "فاطم تسأل ｜ الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "فاطم روح طه ｜ حسن مرتضى اللواتي 1448 هـ",
+   "reciter": "Hassan Al-Lawati"
+  },
+  {
+   "track": "فرقة ورد ｜ الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "قائد الجيش الإلهي ｜ حيدر البياتي 1445 هـ",
+   "reciter": "Haidar Al-Bayati"
+  },
+  {
+   "track": "قاصدين كربلاء ｜ محمد الجنامي ｜ شهر محرم الحرام 1448",
+   "reciter": "Mohammed Al-Janami"
+  },
+  {
+   "track": "قبر الزهراء ｜ عمار الكناني - الليالي الفاطمية",
+   "reciter": "Ammar Al-Kinani"
+  },
+  {
+   "track": "قل للمغيب ｜ #علي_سعيد_الوائلي ｜#جديد #2025",
+   "reciter": "Ali Saeed Al-Waeli"
+  },
+  {
+   "track": "كلمن عنده دوره ｜ محمد الجنامي ｜ استقبال محرم الحرام 1448 هـ",
+   "reciter": "Mohammed Al-Janami"
+  },
+  {
+   "track": "لا حول ولا قوة إلا بالله ｜ الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "لِمَ لا يُجيبُ الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "ما الأمر يا بغداد الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "ما راح انسى عيونك ｜ الملا علي الساعدي",
+   "reciter": "Ali Al-Saedi"
+  },
+  {
+   "track": "ما قيمتي ( شور ) ｜ الرادود الحسيني الحاج عمار الكناني ٢٠٢٥",
+   "reciter": "Ammar Al-Kinani"
+  },
+  {
+   "track": "ماتت فاطمة ｜ محمد الجنامي ｜ الليالي الفاطمية",
+   "reciter": "Mohammed Al-Janami"
+  },
+  {
+   "track": "ماحَسّبِت هالكثُر الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "محور الكون ｜ محمد الجنامي ｜ الليالي الفاطمية",
+   "reciter": "Mohammed Al-Janami"
+  },
+  {
+   "track": "مسافر حسيني ｜ محمد الجنامي ｜ مشاية الاربعين",
+   "reciter": "Mohammed Al-Janami"
+  },
+  {
+   "track": "معذورة تنزل دمعتي ｜ الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "معقولة إنت حسين الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "من هو العباس ｜ حيدر البياتي 1444 هـ",
+   "reciter": "Haidar Al-Bayati"
+  },
+  {
+   "track": "مناجاة العشق ｜ الملا علي الساعدي",
+   "reciter": "Ali Al-Saedi"
+  },
+  {
+   "track": "موت مهيوب ｜ الحاج باسم الكربلائي [مجلس حسيني]",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "موقف ｜ علي سعيد الوائلي ｜ الفاطمية المقدسة ١٤٤٨ هـ",
+   "reciter": "Ali Saeed Al-Waeli"
+  },
+  {
+   "track": "ناذرلك نذر ｜ الحاج عمار الكناني",
+   "reciter": "Ammar Al-Kinani"
+  },
+  {
+   "track": "نظرة اخيرة ｜ الحاج عمار الكناني - الليالي الفاطمية",
+   "reciter": "Ammar Al-Kinani"
+  },
+  {
+   "track": "هذا التعرفه البطحاء الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "هو الحسين - علي بوحمد",
+   "reciter": "Ali Bouhamad"
+  },
+  {
+   "track": "وحشة قبر ｜ الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "وصل عاشورك ｜ محمد الجنامي ｜ استقبال محرم الحرام 1448",
+   "reciter": "Mohammed Al-Janami"
+  },
+  {
+   "track": "وين أروح ｜ الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "وين يروح ｜ حيدر البياتي النجفي 1448 هـ",
+   "reciter": "Haidar Al-Bayati"
+  },
+  {
+   "track": "يا درع الحسين ｜ الملا حسن مرتضى اللواتي",
+   "reciter": "Hassan Al-Lawati"
+  },
+  {
+   "track": "يا سُلطان الروح ｜ الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "يارفيدة الأسلمية ｜ حيدر البياتي النجفي 1447 هـ",
+   "reciter": "Haidar Al-Bayati"
+  },
+  {
+   "track": "ياليتنا ｜ الرادود #علي_سعيد_الوائلي ｜ جديد #2025",
+   "reciter": "Ali Saeed Al-Waeli"
+  },
+  {
+   "track": "يبو فاضل مدد ｜ الرادود عمار الكناني",
+   "reciter": "Ammar Al-Kinani"
+  },
+  {
+   "track": "يبوية ماتت امنه ｜ الرادود علي سعيد الوائلي",
+   "reciter": "Ali Saeed Al-Waeli"
+  },
+  {
+   "track": "يتيمٌ أنا ｜ الرادود السيد هادي حبس",
+   "reciter": "Hadi Habs"
+  },
+  {
+   "track": "يمضموني ｜ الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "يمَه أطمنج عليَّه الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  },
+  {
+   "track": "گوم ارويها الحاج باسم الكربلائي",
+   "reciter": "Basim Karbalaei"
+  }
+ ],
+ "val": [
+  {
+   "track": "أتعلق بس بالمهدي #مصطفى_السوداني #جديد #2026",
+   "reciter": "Mustafa Al-Sudani"
+  },
+  {
+   "track": "ثار ام الحسين ｜ #مصطفى_السوداني",
+   "reciter": "Mustafa Al-Sudani"
+  },
+  {
+   "track": "ذكرياتج ｜#مصطفى_السوداني #جديد #2025",
+   "reciter": "Mustafa Al-Sudani"
+  },
+  {
+   "track": "رب امامي وربي - محمد باقر الخاقاني",
+   "reciter": "Mohammad Baqir Al-Khaqani"
+  },
+  {
+   "track": "رد يبعد العافيه ｜ #مصطفى_السوداني ｜ #جديد #قصيدة صاحب الزمان (هم سامع بشر متعوب)",
+   "reciter": "Mustafa Al-Sudani"
+  },
+  {
+   "track": "رسائل اشتياق ⧸⧸الرادود#مصطفى_السوداني _قصيدة الامام المهدي _جديد2024 -منو اسال ويكلي المهدي بيا صوب",
+   "reciter": "Mustafa Al-Sudani"
+  },
+  {
+   "track": "شكرا لكم ｜ #ملا_مصطفى_السوداني｜  1445هـ⧸⧸بدلنا قبل شكم عام اسم الكرة الارضيه —-واحنه وعدنه ام حسين",
+   "reciter": "Mustafa Al-Sudani"
+  },
+  {
+   "track": "علي وفاطمة ｜ الملا محمد باقر الخاقاني والملا ذوالفقار الكعبي",
+   "reciter": "Mohammad Baqir Al-Khaqani"
+  },
+  {
+   "track": "ليش تروحين ｜ #مصطفى_السوداني   #2025  #جديد  (مو كلنه نبقى سوه)",
+   "reciter": "Mustafa Al-Sudani"
+  },
+  {
+   "track": "محرم الذهب - ملا مصطفى السوداني - الكوفة- حي ميسان",
+   "reciter": "Mustafa Al-Sudani"
+  },
+  {
+   "track": "مقتل وندبة ｜#مصطفى_السوداني #جديد #2025",
+   "reciter": "Mustafa Al-Sudani"
+  },
+  {
+   "track": "من أجل المهدي ｜#مصطفى_السوداني #جديد #2025(بناتي مهدويات) (خذتني بعيد دنياي)",
+   "reciter": "Mustafa Al-Sudani"
+  },
+  {
+   "track": "نعم يحبني الحسين ｜ محمد باقر الخاقاني",
+   "reciter": "Mohammad Baqir Al-Khaqani"
+  },
+  {
+   "track": "يا اسماء ٣ ｜ محمد باقر الخاقاني",
+   "reciter": "Mohammad Baqir Al-Khaqani"
+  }
+ ],
+ "test": [
+  {
+   "track": "ابواب الحوائج｜ قحطان البديري",
+   "reciter": "Qahtan Al-Budairi"
+  },
+  {
+   "track": "العالم الأعلم ｜ الرادود #خضر_عباس - ياعلي عليني - شيعي وابن شيعي- ماطبعت حاشه",
+   "reciter": "Khudair Abbas"
+  },
+  {
+   "track": "أيها الراجي نجاة",
+   "reciter": "own production"
+  },
+  {
+   "track": "باب الساعات ｜ سيد سلام الحسيني [ شهادة مولاتي زينب الكبرى 1446 هجري ]",
+   "reciter": "Sayyed Salam Al-Husseini"
+  },
+  {
+   "track": "بحب علي ｜ قحطان البديري",
+   "reciter": "Qahtan Al-Budairi"
+  },
+  {
+   "track": "بندرية ： هلا بحسين الثاني ｜ صده عزمك رج اميه رج ｜ ماشفت كل عمري هيجي صل ｜ الرادود خضر عباس",
+   "reciter": "Khudair Abbas"
+  },
+  {
+   "track": "ثاري الهجر ذباح ｜  سيد سلام الحسيني",
+   "reciter": "Sayyed Salam Al-Husseini"
+  },
+  {
+   "track": "ثوره وقائدها الدم ｜ الحاج مسلم الوائلي ｜ 1448هـ",
+   "reciter": "Muslim Al-Waeli"
+  },
+  {
+   "track": "خطواتي عصف ⧸ ابناء الكافرة الطليقة ⧸ من أصغر جندي للخليفة ⧸ الرادود خضر عباس",
+   "reciter": "Khudair Abbas"
+  },
+  {
+   "track": "خلصن بچي اعيوني ｜ مسلم الوائلي ｜ 1447هـ ( اطوني راي اشلون بالله )",
+   "reciter": "Muslim Al-Waeli"
+  },
+  {
+   "track": "دلالي راح الحاج مسلم الوائلي استشهاد فاطمة الزهراء (ع) 1448هـ",
+   "reciter": "Muslim Al-Waeli"
+  },
+  {
+   "track": "رحلة ｜ قحطان البديري ｜ (مشاية الأربعين) 1444",
+   "reciter": "Qahtan Al-Budairi"
+  },
+  {
+   "track": "زلم هيبه ارجالك يمولاي (ياراية الله) ｜ مسلم الوائلي ｜ 1447هـ",
+   "reciter": "Muslim Al-Waeli"
+  },
+  {
+   "track": "ساقي المشاية ｜ قحطان البديري ｜ مشاية الاربعين 1445 هـ",
+   "reciter": "Qahtan Al-Budairi"
+  },
+  {
+   "track": "سالفه فگدك چبيره ｜ مسلم الوائلي ｜ 1446هـ",
+   "reciter": "Muslim Al-Waeli"
+  },
+  {
+   "track": "سلامي ⧸ طلب منك يزاير تندعيلي ⧸ كله يتمنه يزورك لاكن اتمنعه الضروف ⧸ الرادود خضر عباس",
+   "reciter": "Khudair Abbas"
+  },
+  {
+   "track": "شهر الحزن قادم｜ مرتضى حرب｜ استقبال محرم",
+   "reciter": "Murtadha Harb"
+  },
+  {
+   "track": "شيعة علي منصورة ｜ سيد سلام الحسيني",
+   "reciter": "Sayyed Salam Al-Husseini"
+  },
+  {
+   "track": "شيعوها براية ｜ قحطان البديري",
+   "reciter": "Qahtan Al-Budairi"
+  },
+  {
+   "track": "علي يضرغام ⧸ تشفعلي الولاية ⧸ ونجح بالنهاية ⧸ الرادود خضر عباس",
+   "reciter": "Khudair Abbas"
+  },
+  {
+   "track": "غريبة هالحكاية ｜ سيد سلام الحسيني",
+   "reciter": "Sayyed Salam Al-Husseini"
+  },
+  {
+   "track": "لاتتفلسف ｜ الرادود خضر عباس",
+   "reciter": "Khudair Abbas"
+  },
+  {
+   "track": "ليل يكضي ويبدي ليل ｜ الحاج مسلم الوائلي  ｜ 1448هـ ( اجيتك ناحره الحومه)",
+   "reciter": "Muslim Al-Waeli"
+  },
+  {
+   "track": "مرتضى حرب  ｜ يالماشي لبعيد ｜ جديد2025",
+   "reciter": "Murtadha Harb"
+  },
+  {
+   "track": "مولاي بس نظرة ｜ قحطان البديري",
+   "reciter": "Qahtan Al-Budairi"
+  },
+  {
+   "track": "هلي الغربة حسينا هلي ولابيدي حيلة ولاوسيله شكد عثرنه الرادود خضر عباس",
+   "reciter": "Khudair Abbas"
+  },
+  {
+   "track": "يلمنه وطن ｜ قحطان البديري",
+   "reciter": "Qahtan Al-Budairi"
+  },
+  {
+   "track": "يمة الدنيا ماتنراد ｜ مسلم الوائلي ｜ استشهاد فاطمة الزهراء (ع) ｜ 1447هـ",
+   "reciter": "Muslim Al-Waeli"
+  },
+  {
+   "track": "يمه ام حسن يمه ｜ قحطان البديري",
+   "reciter": "Qahtan Al-Budairi"
+  }
+ ]
+}
