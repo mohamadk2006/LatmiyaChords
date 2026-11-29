@@ -1,0 +1,7158 @@
+{
+ "folds": [
+  {
+   "fold": 0,
+   "offset": 1.0,
+   "lambda": 0.0
+  },
+  {
+   "fold": 1,
+   "offset": 1.0,
+   "lambda": 0.0
+  },
+  {
+   "fold": 2,
+   "offset": 1.0,
+   "lambda": 0.0
+  },
+  {
+   "fold": 3,
+   "offset": 1.0,
+   "lambda": 0.0
+  },
+  {
+   "fold": 4,
+   "offset": 1.0,
+   "lambda": 0.0
+  }
+ ],
+ "consensus": {
+  "exact": {
+   "model+progression": 0.48077727868760983,
+   "ci_songs": [
+    0.4504736753729285,
+    0.5097272542298718
+   ],
+   "ci_reciters": [
+    0.4465490447871074,
+    0.5057273784235766
+   ],
+   "per_beat": 0.4901654437407583,
+   "tonic": 0.17749630332282454,
+   "local_mel": 0.19637028150545435
+  },
+  "root": {
+   "model+progression": 0.49090477917585024,
+   "ci_songs": [
+    0.461135440909275,
+    0.5201411141040319
+   ],
+   "ci_reciters": [
+    0.4594849009207012,
+    0.5202486988401446
+   ],
+   "per_beat": 0.5002650447786179,
+   "tonic": 0.2326395670005301,
+   "local_mel": 0.26932734425131827
+  },
+  "near": {
+   "model+progression": 0.6992160254442987,
+   "ci_songs": [
+    0.6755139666468876,
+    0.7228353114730032
+   ],
+   "ci_reciters": [
+    0.6834072060186299,
+    0.723041448127455
+   ],
+   "per_beat": 0.7095109226348241,
+   "tonic": 0.38628184024774714,
+   "local_mel": 0.39871104539240576
+  },
+  "near+mel": {
+   "model+progression": 0.6229528778283068,
+   "ci_songs": [
+    0.5979819472379612,
+    0.6467794541816733
+   ],
+   "ci_reciters": [
+    0.6017466931699113,
+    0.6474173443367465
+   ],
+   "per_beat": 0.6367073068660547,
+   "tonic": 0.2832631197165416,
+   "local_mel": 0.32493094886030743
+  },
+  "top2": {
+   "per_beat": 0.6774823535976341
+  },
+  "top3": {
+   "per_beat": 0.8025416399296934
+  }
+ },
+ "all_trusted": {
+  "exact": {
+   "model+progression": 0.43991841470578574,
+   "ci_songs": [
+    0.42405944936399687,
+    0.4559380578415403
+   ],
+   "ci_reciters": [
+    0.41119990442512705,
+    0.4633028432600627
+   ],
+   "per_beat": 0.44779964169606923,
+   "tonic": 0.17514932371045247,
+   "local_mel": 0.18598965953829144
+  },
+  "root": {
+   "model+progression": 0.46226315270971907,
+   "ci_songs": [
+    0.4472063106847906,
+    0.4773368391980241
+   ],
+   "ci_reciters": [
+    0.43541905127391534,
+    0.4837345726903188
+   ],
+   "per_beat": 0.47006045922742085,
+   "tonic": 0.2349481334992283,
+   "local_mel": 0.26984445522842787
+  },
+  "near": {
+   "model+progression": 0.6558020060641663,
+   "ci_songs": [
+    0.6420630146880593,
+    0.6688279314617759
+   ],
+   "ci_reciters": [
+    0.6314804234731627,
+    0.6749835921679102
+   ],
+   "per_beat": 0.6635518792712785,
+   "tonic": 0.37057456333988886,
+   "local_mel": 0.3899747873710635
+  },
+  "near+mel": {
+   "model+progression": 0.5799050604044966,
+   "ci_songs": [
+    0.5663710095331578,
+    0.5936717741660705
+   ],
+   "ci_reciters": [
+    0.5542453267976556,
+    0.5995901892681991
+   ],
+   "per_beat": 0.5918254162273004,
+   "tonic": 0.27729878242340433,
+   "local_mel": 0.31477474650544207
+  },
+  "top2": {
+   "per_beat": 0.640156311001974
+  },
+  "top3": {
+   "per_beat": 0.76639094534588
+  }
+ },
+ "per_reciter": {
+  "Ahmed Al-Saadi": {
+   "songs": 65,
+   "exact": 0.33835145432580616
+  },
+  "Ammar Al-Kinani": {
+   "songs": 29,
+   "exact": 0.5434656900539707
+  },
+  "Mohammed Bojbara": {
+   "songs": 24,
+   "exact": 0.3670796460176991
+  },
+  "Mulla Ali Al-Waeli": {
+   "songs": 15,
+   "exact": 0.5869708269357315
+  },
+  "Hadi Habs": {
+   "songs": 10,
+   "exact": 0.3868665239114918
+  },
+  "Khudair Abbas": {
+   "songs": 7,
+   "exact": 0.512428870919437
+  },
+  "Jalil Al-Karbalai": {
+   "songs": 3,
+   "exact": 0.11561561561561562
+  },
+  "Basim Karbalaei": {
+   "songs": 49,
+   "exact": 0.49099099099099097
+  },
+  "Mohammed Al-Halfi": {
+   "songs": 31,
+   "exact": 0.3783240751684198
+  },
+  "Hussein Al-Abadi": {
+   "songs": 19,
+   "exact": 0.06259968102073366
+  },
+  "Jaafar Al-Kashaami": {
+   "songs": 17,
+   "exact": 0.269160345278577
+  },
+  "Ahmed Al-Saidi": {
+   "songs": 13,
+   "exact": 0.569877408056042
+  },
+  "Mustafa Al-Sudani": {
+   "songs": 10,
+   "exact": 0.4724189340290719
+  },
+  "Muslim Al-Waeli": {
+   "songs": 7,
+   "exact": 0.5365782570679102
+  },
+  "Hassan Al-Lawati": {
+   "songs": 2,
+   "exact": 0.4030054644808743
+  },
+  "Ali Al-Saedi": {
+   "songs": 42,
+   "exact": 0.4336359926545603
+  },
+  "Haidar Al-Frijiy": {
+   "songs": 35,
+   "exact": 0.4006470287757534
+  },
+  "Husain Al-Akraf": {
+   "songs": 25,
+   "exact": 0.36074225400068094
+  },
+  "Nazar Al-Qatari": {
+   "songs": 24,
+   "exact": 0.5296296296296297
+  },
+  "Saleh Al-Durazi": {
+   "songs": 11,
+   "exact": 0.36483390607101945
+  },
+  "Hussein Al-Miqdad": {
+   "songs": 9,
+   "exact": 0.4607969151670951
+  },
+  "Sayyed Salam Al-Husseini": {
+   "songs": 4,
+   "exact": 0.42741573033707864
+  },
+  "Adel Al-Kinani": {
+   "songs": 2,
+   "exact": 0.7336747759282971
+  },
+  "Murtadha Harb": {
+   "songs": 2,
+   "exact": 0.8130563798219584
+  },
+  "Haidar Al-Bayati": {
+   "songs": 42,
+   "exact": 0.44680700262243955
+  },
+  "Ali Bouhamad": {
+   "songs": 33,
+   "exact": 0.31052162282657153
+  },
+  "Abather Al-Halwachi": {
+   "songs": 25,
+   "exact": 0.42864359686789594
+  },
+  "Mohammad Al-Hojairat": {
+   "songs": 23,
+   "exact": 0.44267580092685876
+  },
+  "Ali Saeed Al-Waeli": {
+   "songs": 11,
+   "exact": 0.47124413145539906
+  },
+  "Ali Salman Al-Khaykani": {
+   "songs": 9,
+   "exact": 0.4419961114711601
+  },
+  "Sajad Al-Muhmadawi": {
+   "songs": 7,
+   "exact": 0.3061049011177988
+  },
+  "Mahdi Sahwan": {
+   "songs": 1,
+   "exact": 0.39574468085106385
+  },
+  "Mohammed Al-Janami": {
+   "songs": 42,
+   "exact": 0.46751546882436934
+  },
+  "Sayed Faqid Al-Musawi": {
+   "songs": 32,
+   "exact": 0.5020815986677769
+  },
+  "Hussein Kheir Eddine": {
+   "songs": 29,
+   "exact": 0.45035233824471493
+  },
+  "Hussain Faisal": {
+   "songs": 21,
+   "exact": 0.29202414998411186
+  },
+  "Ali Al-Delfi": {
+   "songs": 13,
+   "exact": 0.31169757489301
+  },
+  "Qahtan Al-Budairi": {
+   "songs": 8,
+   "exact": 0.47051442910915936
+  },
+  "Mohammad Baqir Al-Khaqani": {
+   "songs": 4,
+   "exact": 0.4326059050064185
+  },
+  "Ali Al-Rubaie": {
+   "songs": 3,
+   "exact": 0.26
+  },
+  "own production": {
+   "songs": 1,
+   "exact": 0.39805825242718446
+  }
+ },
+ "orig_test_songs_cv": 0.5163570730239904,
+ "all_trusted_on_consensus_songs": 0.4836618067257675,
+ "songs": [
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي ｜ ماي الذهب حصرياً محرم 1448 هـ",
+   "beats": 81,
+   "exact": 34,
+   "root": 34,
+   "near": 45,
+   "near+mel": 40
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "313 ｜ احمد الساعدي ｜ فيديو كليب ｜ 2025",
+   "beats": 72,
+   "exact": 42,
+   "root": 45,
+   "near": 56,
+   "near+mel": 51
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "Ahmad Alsaadi -Al Matlail ｜ احمد الساعدي - المتعالي ( حصريا ) ｜ 2020",
+   "beats": 181,
+   "exact": 53,
+   "root": 59,
+   "near": 96,
+   "near+mel": 75
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "ابو كلبي ｜ احمد الساعدي ｜ 2020 ｜ محرم الحرام",
+   "beats": 123,
+   "exact": 29,
+   "root": 29,
+   "near": 69,
+   "near+mel": 55
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "اترف حلم - احمد الساعدي ｜ Ahmed al-Saadi (حصرياً ) New 2023 atraf helm",
+   "beats": 215,
+   "exact": 64,
+   "root": 64,
+   "near": 142,
+   "near+mel": 105
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي  ｜ موتني الفراك ｜ 2019 (حصريا)",
+   "beats": 266,
+   "exact": 25,
+   "root": 39,
+   "near": 129,
+   "near+mel": 90
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي & رفعت الصافي _ الحمد لله حصــرياً 2026",
+   "beats": 103,
+   "exact": 103,
+   "root": 103,
+   "near": 103,
+   "near+mel": 103
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي - ابونه العراق - (حـــصــريـــاً) ｜ 2024 Ahmed Al-Saadi - abwna liraq",
+   "beats": 130,
+   "exact": 60,
+   "root": 61,
+   "near": 98,
+   "near+mel": 87
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي - اخوي وصاحبي ｜ Ahmed Al-Saadi - 2022 (شهداء ثورة عاشوراء ) New",
+   "beats": 125,
+   "exact": 60,
+   "root": 60,
+   "near": 84,
+   "near+mel": 76
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي - اذيتوا شعبكم ｜ Ahmed Al-Saadi new (حصريا) 2022",
+   "beats": 129,
+   "exact": 52,
+   "root": 52,
+   "near": 88,
+   "near+mel": 76
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي - اعتراف عاشق  ｜ 2026 Ahmed Al-Saadi",
+   "beats": 85,
+   "exact": 20,
+   "root": 20,
+   "near": 60,
+   "near+mel": 37
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي - اعرف بروحي ｜ Ahmed Al-Saadi - I know my soul (حصرياً ) من ألبوم كلام هام 2023",
+   "beats": 143,
+   "exact": 35,
+   "root": 37,
+   "near": 74,
+   "near+mel": 61
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي - الحب الصدك ｜ Ahmed Al-Saadi alhub Alsadik ( حصرياً ) Video Clip 2023",
+   "beats": 354,
+   "exact": 189,
+   "root": 189,
+   "near": 285,
+   "near+mel": 249
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي - القناص الاصلاحي ｜ حصرياً 2026 ｜Ahmed Al-Saadi Al-Qannas Al-Islahi",
+   "beats": 80,
+   "exact": 43,
+   "root": 43,
+   "near": 61,
+   "near+mel": 55
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي - النظره الاولى ｜ Ahmed Al-Saadi - the first look 2023 ( حـصـرياً )",
+   "beats": 178,
+   "exact": 60,
+   "root": 62,
+   "near": 97,
+   "near+mel": 77
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي - الوصية - (حـــصــريـــاً) ｜ 2024 Ahmed Al-Saadi - alwasia",
+   "beats": 213,
+   "exact": 45,
+   "root": 45,
+   "near": 96,
+   "near+mel": 80
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي - انت اختياري ｜ 2023 [ Ahmed Alsaadi - Anth Ekhtiyri [Offical Music Video",
+   "beats": 98,
+   "exact": 46,
+   "root": 46,
+   "near": 53,
+   "near+mel": 52
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي - انت المأوى ｜2026 Ahmed Al-Saadi",
+   "beats": 93,
+   "exact": 28,
+   "root": 30,
+   "near": 46,
+   "near+mel": 37
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي - انت صح 2024",
+   "beats": 124,
+   "exact": 31,
+   "root": 31,
+   "near": 62,
+   "near+mel": 51
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي - بير الاهموم ( فيديو كليب حصري )  ｜ 2019",
+   "beats": 248,
+   "exact": 75,
+   "root": 75,
+   "near": 138,
+   "near+mel": 123
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي - تفاركنه (حصريا) 2022 ｜ Ahmed alsaadi - Tfakna",
+   "beats": 156,
+   "exact": 35,
+   "root": 35,
+   "near": 92,
+   "near+mel": 68
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي - سيدنا العراقي ｜ Ahmed Al-Saadi new (حصرياً) 2022",
+   "beats": 142,
+   "exact": 32,
+   "root": 32,
+   "near": 69,
+   "near+mel": 55
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي - ضاع العمر ｜ 2018 ｜ (Ahmed Al Saadi - Da3 Alaomr (Exclusive",
+   "beats": 146,
+   "exact": 29,
+   "root": 38,
+   "near": 69,
+   "near+mel": 56
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي - عايش بدوني ｜ Ahmed al-Saadi eaysh baduni (Official video clip) 2023",
+   "beats": 234,
+   "exact": 92,
+   "root": 98,
+   "near": 175,
+   "near+mel": 154
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي - عطشان گلبي ｜ Ahmed Al-Saadi video clip (حصرياً ) فيديو كليب 2023",
+   "beats": 193,
+   "exact": 38,
+   "root": 40,
+   "near": 77,
+   "near+mel": 70
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي - علي الحب - (حصــرياً) ｜ 2024 Ahmed Al-Saadi - Ali Al-Hob",
+   "beats": 213,
+   "exact": 52,
+   "root": 56,
+   "near": 100,
+   "near+mel": 82
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي - فرح عاجل ｜ (حصرياً - مواليد شعبانية) -  2026 Ahmed Al-Saadi - Farah ajel",
+   "beats": 76,
+   "exact": 66,
+   "root": 66,
+   "near": 73,
+   "near+mel": 71
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي - كل ما لدينا  2024 Ahmed Alsaadi",
+   "beats": 49,
+   "exact": 12,
+   "root": 35,
+   "near": 35,
+   "near+mel": 27
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي - مـلـيـون ❤️ ｜ Ahmed Al-Saadi - million ( حصرياً ) New 2022",
+   "beats": 91,
+   "exact": 8,
+   "root": 8,
+   "near": 33,
+   "near+mel": 19
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي - ناكر المعروف ｜ 2018 ｜ (Ahmed Al Saadi - Naker Alm3rof (Exclusive",
+   "beats": 57,
+   "exact": 11,
+   "root": 11,
+   "near": 36,
+   "near+mel": 23
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي - هلا بمهدينا ｜ (حصرياً - مواليد شعبانية) - 2026 Ahmed Al-Saadi - halaa bimahdina",
+   "beats": 45,
+   "exact": 5,
+   "root": 5,
+   "near": 5,
+   "near+mel": 5
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي - يا صاحبي ｜ Ahmad Al-Saadi - my friend ( حصرياً ) من ألبوم كلام هام New 2023",
+   "beats": 122,
+   "exact": 29,
+   "root": 29,
+   "near": 71,
+   "near+mel": 56
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي - يومك عالمي 2024",
+   "beats": 356,
+   "exact": 231,
+   "root": 231,
+   "near": 293,
+   "near+mel": 256
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي _ الغروب ｜ 2026 Ahmed Al-Saadi",
+   "beats": 137,
+   "exact": 73,
+   "root": 73,
+   "near": 80,
+   "near+mel": 76
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي شيعي وغديري 2024",
+   "beats": 106,
+   "exact": 30,
+   "root": 70,
+   "near": 70,
+   "near+mel": 59
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي وأبنه رضا  ｜ تعالي ｜ فيديو كليب 2019",
+   "beats": 213,
+   "exact": 55,
+   "root": 57,
+   "near": 110,
+   "near+mel": 84
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي ｜ انا احبك ｜ فيديو كليب ｜ 2021",
+   "beats": 177,
+   "exact": 34,
+   "root": 34,
+   "near": 80,
+   "near+mel": 59
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي ｜ اهتمامي ｜ Ahmad Alsaadi - ahtimami 2022 ｜ exclusive",
+   "beats": 152,
+   "exact": 42,
+   "root": 42,
+   "near": 85,
+   "near+mel": 72
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي ｜ أسياد العالم ｜ ( إصدار على وتر#الحسين ) ｜ #ويبقى_الحسين عالي الدقة 4K",
+   "beats": 196,
+   "exact": 50,
+   "root": 51,
+   "near": 73,
+   "near+mel": 66
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي ｜ تذاكر سفر ｜ 2019 ｜ اخراج محمد العبودي ｜ VEDIO CLIP",
+   "beats": 306,
+   "exact": 32,
+   "root": 48,
+   "near": 123,
+   "near+mel": 79
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي ｜ تغيرت ｜  اوديو AUDIO",
+   "beats": 206,
+   "exact": 54,
+   "root": 56,
+   "near": 94,
+   "near+mel": 75
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي ｜ خليني اعيش (حصرياً ) من ألبوم طبيب الأحساس - Ahmed AlSaadi 2022",
+   "beats": 132,
+   "exact": 24,
+   "root": 25,
+   "near": 55,
+   "near+mel": 42
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي ｜ راح اروح ｜ محرم 1443 هـ ｜ Ahmed Al-Saadi - rah aruh",
+   "beats": 270,
+   "exact": 100,
+   "root": 100,
+   "near": 197,
+   "near+mel": 166
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي ｜ شهالحُب - Ahmed alsaadi - Shahal love ｜ حصرياً (ألبوم طبيب الأحساس) 2022",
+   "beats": 159,
+   "exact": 43,
+   "root": 43,
+   "near": 77,
+   "near+mel": 68
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي ｜ طبع الشمس ｜ حصريأ 2026",
+   "beats": 126,
+   "exact": 23,
+   "root": 24,
+   "near": 51,
+   "near+mel": 41
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي ｜ عفت گلبي ｜ Ahmed Al-Saadi You left my heart (حصرياً ) 2022",
+   "beats": 176,
+   "exact": 38,
+   "root": 51,
+   "near": 79,
+   "near+mel": 61
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي ｜ كمامات وطن ｜ مع الفنان اياد راضي ｜ شهداء المظاهرات العراقية",
+   "beats": 223,
+   "exact": 35,
+   "root": 35,
+   "near": 105,
+   "near+mel": 84
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي ｜ مختنك حيل ｜ Ahmed Al-Saadi mukhtanuk Heil 2021",
+   "beats": 219,
+   "exact": 70,
+   "root": 70,
+   "near": 146,
+   "near+mel": 122
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "احمد الساعدي ｜ يمك عيوني ｜ 2017 فيديو كليب ｜ HD",
+   "beats": 393,
+   "exact": 353,
+   "root": 353,
+   "near": 353,
+   "near+mel": 353
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "اخت الشهيد ｜ احمد الساعدي ｜ تلبية طلب أخت الشهيد ｜ 2020 ｜ Audio",
+   "beats": 257,
+   "exact": 90,
+   "root": 98,
+   "near": 147,
+   "near+mel": 128
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "الحب الحلال ｜ احمد الساعدي ｜ 2020 ｜ Ahmad AlSaadi",
+   "beats": 69,
+   "exact": 32,
+   "root": 32,
+   "near": 38,
+   "near+mel": 33
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "السلطانة ｜  احمد الساعدي ｜ للأم العراقية الصابرة ｜ 2021",
+   "beats": 119,
+   "exact": 34,
+   "root": 34,
+   "near": 52,
+   "near+mel": 47
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "الفراغ العاطفي ｜ احمد الساعدي ｜ 2021 ｜  AUDIO exclusive",
+   "beats": 95,
+   "exact": 17,
+   "root": 18,
+   "near": 50,
+   "near+mel": 35
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "انا عراقي ｜ احمد الساعدي ｜ 2020 ｜ #افتخر_بعراقيتك",
+   "beats": 137,
+   "exact": 21,
+   "root": 26,
+   "near": 75,
+   "near+mel": 51
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "انصحك ｜ احمد الساعدي ｜ فيديو كليب ｜ 2021",
+   "beats": 124,
+   "exact": 19,
+   "root": 19,
+   "near": 55,
+   "near+mel": 41
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "اول ايام العمر ｜ احمد الساعدي ｜ انشودة للعراق الحبيب ｜ 2021",
+   "beats": 168,
+   "exact": 72,
+   "root": 83,
+   "near": 106,
+   "near+mel": 91
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "أستاذ الزلم - احمد الساعدي ｜Ahmed al-Saadi - astadh alzalm ( حصرياً ) New 2023",
+   "beats": 149,
+   "exact": 76,
+   "root": 76,
+   "near": 138,
+   "near+mel": 134
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "أشتري الجنة - احمد الساعدي ｜Ahmed Alsaide  video Clip  (ألبوم طبيب الأحساس) 2022",
+   "beats": 175,
+   "exact": 55,
+   "root": 57,
+   "near": 99,
+   "near+mel": 80
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "أنتفاضة الشعب ｜ المنشد احمد الساعدي ｜ 2017",
+   "beats": 192,
+   "exact": 69,
+   "root": 69,
+   "near": 134,
+   "near+mel": 101
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "إتهون ｜ احمد الساعدي ｜ فيديو كليب ｜ 2020",
+   "beats": 136,
+   "exact": 34,
+   "root": 37,
+   "near": 66,
+   "near+mel": 55
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "باقين ｜ احمد الساعدي ｜ 2016 ｜ FULL HD",
+   "beats": 194,
+   "exact": 36,
+   "root": 40,
+   "near": 100,
+   "near+mel": 73
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "جنيت ｜ احمد الساعدي ｜ ( تسجيل وتوزيع جديد ) ｜ 2018",
+   "beats": 289,
+   "exact": 125,
+   "root": 125,
+   "near": 184,
+   "near+mel": 161
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "حبك عبادة - احمد الساعدي ｜ Ahmed AlSaadi hobak ebada ( حصرياً ) Video Clip 2023",
+   "beats": 160,
+   "exact": 71,
+   "root": 72,
+   "near": 89,
+   "near+mel": 84
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "حلم عمري ｜ احمد الساعدي ｜ 2018 ｜ Ahmed Saadi",
+   "beats": 218,
+   "exact": 87,
+   "root": 91,
+   "near": 127,
+   "near+mel": 112
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "name": "حن كلبي ｜ احمد الساعدي ｜ 2020 ｜ AUDIO",
+   "beats": 167,
+   "exact": 13,
+   "root": 19,
+   "near": 69,
+   "near+mel": 42
+  },
+  {
+   "reciter": "Ammar Al-Kinani",
+   "name": "انه المشتاك الك ｜ الرادود الحاج عمار الكناني محرم 1447 هـ",
+   "beats": 177,
+   "exact": 65,
+   "root": 65,
+   "near": 101,
+   "near+mel": 92
+  },
+  {
+   "reciter": "Ammar Al-Kinani",
+   "name": "تلكوها ｜ الحاج عمار الكناني - محرم ١٤٤٨ هـ",
+   "beats": 806,
+   "exact": 541,
+   "root": 541,
+   "near": 646,
+   "near+mel": 609
+  },
+  {
+   "reciter": "Ammar Al-Kinani",
+   "name": "صحت خويه ｜ الحاج عمار الكناني - محرم ١٤٤٨ هـ",
+   "beats": 782,
+   "exact": 415,
+   "root": 415,
+   "near": 580,
+   "near+mel": 502
+  },
+  {
+   "reciter": "Ammar Al-Kinani",
+   "name": "عند موسى والجواد ｜ الحاج عمار الكناني",
+   "beats": 267,
+   "exact": 192,
+   "root": 192,
+   "near": 233,
+   "near+mel": 223
+  },
+  {
+   "reciter": "Ammar Al-Kinani",
+   "name": "قبر الزهراء ｜ عمار الكناني - الليالي الفاطمية",
+   "beats": 454,
+   "exact": 226,
+   "root": 226,
+   "near": 315,
+   "near+mel": 272
+  },
+  {
+   "reciter": "Ammar Al-Kinani",
+   "name": "ما قيمتي ( شور ) ｜ الرادود الحسيني الحاج عمار الكناني ٢٠٢٥",
+   "beats": 547,
+   "exact": 244,
+   "root": 253,
+   "near": 418,
+   "near+mel": 379
+  },
+  {
+   "reciter": "Ammar Al-Kinani",
+   "name": "ناذرلك نذر ｜ الحاج عمار الكناني",
+   "beats": 188,
+   "exact": 71,
+   "root": 71,
+   "near": 97,
+   "near+mel": 88
+  },
+  {
+   "reciter": "Ammar Al-Kinani",
+   "name": "نظرة اخيرة ｜ الحاج عمار الكناني - الليالي الفاطمية",
+   "beats": 622,
+   "exact": 427,
+   "root": 427,
+   "near": 453,
+   "near+mel": 440
+  },
+  {
+   "reciter": "Ammar Al-Kinani",
+   "name": "يبو فاضل مدد ｜ الرادود عمار الكناني",
+   "beats": 317,
+   "exact": 137,
+   "root": 137,
+   "near": 190,
+   "near+mel": 162
+  },
+  {
+   "reciter": "Ammar Al-Kinani",
+   "name": "ابو طاهر ｜ الحاج عمار الكناني",
+   "beats": 537,
+   "exact": 349,
+   "root": 349,
+   "near": 427,
+   "near+mel": 398
+  },
+  {
+   "reciter": "Ammar Al-Kinani",
+   "name": "احلى موته ｜ عمار الكناني",
+   "beats": 485,
+   "exact": 215,
+   "root": 215,
+   "near": 414,
+   "near+mel": 291
+  },
+  {
+   "reciter": "Ammar Al-Kinani",
+   "name": "اعيش بجروح ｜ عمار الكناني",
+   "beats": 37,
+   "exact": 18,
+   "root": 18,
+   "near": 18,
+   "near+mel": 18
+  },
+  {
+   "reciter": "Ammar Al-Kinani",
+   "name": "الدين الأحد ｜ الرادود الحسيني عمار الكناني ٢٠٢٥",
+   "beats": 71,
+   "exact": 51,
+   "root": 51,
+   "near": 64,
+   "near+mel": 62
+  },
+  {
+   "reciter": "Ammar Al-Kinani",
+   "name": "العمر ما اريده ｜ الحاج عمار الكناني - الليالي الفاطمية",
+   "beats": 770,
+   "exact": 329,
+   "root": 329,
+   "near": 466,
+   "near+mel": 423
+  },
+  {
+   "reciter": "Ammar Al-Kinani",
+   "name": "ام البنين الطاهرة ｜ الحاج عمار الكناني",
+   "beats": 228,
+   "exact": 144,
+   "root": 161,
+   "near": 197,
+   "near+mel": 180
+  },
+  {
+   "reciter": "Ammar Al-Kinani",
+   "name": "امشي ويانه ( بندريه ) ｜ الحاج عمار الكناني - محرم ١٤٤٧ هـ",
+   "beats": 86,
+   "exact": 79,
+   "root": 79,
+   "near": 82,
+   "near+mel": 79
+  },
+  {
+   "reciter": "Ammar Al-Kinani",
+   "name": "اويلاه يا بنات حسين ｜ الحاج عمار الكناني - محرم ١٤٤٧ هـ",
+   "beats": 765,
+   "exact": 444,
+   "root": 499,
+   "near": 585,
+   "near+mel": 534
+  },
+  {
+   "reciter": "Ammar Al-Kinani",
+   "name": "أعظم كفيل ｜ الحاج عمار الكناني - أفراح شهر شعبان 2026 م",
+   "beats": 195,
+   "exact": 111,
+   "root": 111,
+   "near": 144,
+   "near+mel": 135
+  },
+  {
+   "reciter": "Ammar Al-Kinani",
+   "name": "أعيش بخيرچ ｜ عمار الكناني - الليالي الفاطمية",
+   "beats": 193,
+   "exact": 193,
+   "root": 193,
+   "near": 193,
+   "near+mel": 193
+  },
+  {
+   "reciter": "Ammar Al-Kinani",
+   "name": "أنت الأمير ｜ الرادود الحسيني الحاج عمار الكناني 2025",
+   "beats": 460,
+   "exact": 186,
+   "root": 186,
+   "near": 300,
+   "near+mel": 263
+  },
+  {
+   "reciter": "Ammar Al-Kinani",
+   "name": "أول سؤال ｜ الحاج عمار الكناني - الليالي الفاطمية",
+   "beats": 454,
+   "exact": 155,
+   "root": 155,
+   "near": 159,
+   "near+mel": 158
+  },
+  {
+   "reciter": "Ammar Al-Kinani",
+   "name": "أول مدافع ｜ الحاج عمار الكناني - الليالي الفاطمية",
+   "beats": 507,
+   "exact": 361,
+   "root": 361,
+   "near": 401,
+   "near+mel": 386
+  },
+  {
+   "reciter": "Ammar Al-Kinani",
+   "name": "باب الآهات ｜ الملا عمار الكناني - العتبة العسكرية المقدسة - العراق - سامراء",
+   "beats": 218,
+   "exact": 90,
+   "root": 90,
+   "near": 113,
+   "near+mel": 107
+  },
+  {
+   "reciter": "Ammar Al-Kinani",
+   "name": "جابر يجابر ｜ الحاج عمار الكناني - محرم ١٤٤٨ هـ",
+   "beats": 81,
+   "exact": 32,
+   "root": 39,
+   "near": 39,
+   "near+mel": 36
+  },
+  {
+   "reciter": "Ammar Al-Kinani",
+   "name": "حب حسين ｜ الحاج عمار الكناني  #جديد #استقبال_محرم1448",
+   "beats": 95,
+   "exact": 3,
+   "root": 5,
+   "near": 24,
+   "near+mel": 17
+  },
+  {
+   "reciter": "Ammar Al-Kinani",
+   "name": "حسين سواني جبير ｜ الحاج عمار الكناني",
+   "beats": 928,
+   "exact": 479,
+   "root": 479,
+   "near": 604,
+   "near+mel": 550
+  },
+  {
+   "reciter": "Ammar Al-Kinani",
+   "name": "حلم الأيتام ｜ الملا عمار الكناني - العتبة الزينبية المقدسة - سوريا - الشام",
+   "beats": 6,
+   "exact": 0,
+   "root": 0,
+   "near": 0,
+   "near+mel": 0
+  },
+  {
+   "reciter": "Ammar Al-Kinani",
+   "name": "حلم بعيوني ｜ الحاج عمار الكناني - محرم ١٤٤٨ هـ",
+   "beats": 55,
+   "exact": 47,
+   "root": 47,
+   "near": 47,
+   "near+mel": 47
+  },
+  {
+   "reciter": "Ammar Al-Kinani",
+   "name": "حمزة سيد الشهداء ｜ الملا عمار الكناني - عزاء هيئة ثأر الله - العراق - الديوانية",
+   "beats": 45,
+   "exact": 35,
+   "root": 35,
+   "near": 37,
+   "near+mel": 37
+  },
+  {
+   "reciter": "Mohammed Bojbara",
+   "name": "أذاني فرقاك ｜ محمد بوجبارة",
+   "beats": 404,
+   "exact": 136,
+   "root": 136,
+   "near": 255,
+   "near+mel": 222
+  },
+  {
+   "reciter": "Mohammed Bojbara",
+   "name": "اريدك تجيني ｜ محمد بوجبارة",
+   "beats": 135,
+   "exact": 39,
+   "root": 39,
+   "near": 93,
+   "near+mel": 71
+  },
+  {
+   "reciter": "Mohammed Bojbara",
+   "name": "الإعرابي ｜ محمد بوجبارة",
+   "beats": 211,
+   "exact": 94,
+   "root": 94,
+   "near": 161,
+   "near+mel": 142
+  },
+  {
+   "reciter": "Mohammed Bojbara",
+   "name": "الناعي الأخير ｜ محمد بوجبارة",
+   "beats": 280,
+   "exact": 121,
+   "root": 121,
+   "near": 165,
+   "near+mel": 140
+  },
+  {
+   "reciter": "Mohammed Bojbara",
+   "name": "جرى ما جرى ｜ محمد بوجبارة",
+   "beats": 191,
+   "exact": 76,
+   "root": 80,
+   "near": 118,
+   "near+mel": 106
+  },
+  {
+   "reciter": "Mohammed Bojbara",
+   "name": "جيت أبلغك ｜ محمد بوجبارة",
+   "beats": 441,
+   "exact": 186,
+   "root": 187,
+   "near": 288,
+   "near+mel": 258
+  },
+  {
+   "reciter": "Mohammed Bojbara",
+   "name": "رد لحسين روحه ｜ محمد بوجبارة",
+   "beats": 435,
+   "exact": 173,
+   "root": 174,
+   "near": 278,
+   "near+mel": 237
+  },
+  {
+   "reciter": "Mohammed Bojbara",
+   "name": "سبع الموت ｜ محمد بوجبارة",
+   "beats": 11,
+   "exact": 0,
+   "root": 7,
+   "near": 11,
+   "near+mel": 10
+  },
+  {
+   "reciter": "Mohammed Bojbara",
+   "name": "ما تقدر ｜ محمد بوجبارة",
+   "beats": 190,
+   "exact": 123,
+   "root": 126,
+   "near": 140,
+   "near+mel": 134
+  },
+  {
+   "reciter": "Mohammed Bojbara",
+   "name": "نعيم الخدامة ｜ محمد بوجبارة",
+   "beats": 272,
+   "exact": 93,
+   "root": 93,
+   "near": 183,
+   "near+mel": 159
+  },
+  {
+   "reciter": "Mohammed Bojbara",
+   "name": "الرجعة ｜ محمد بوجبارة ｜ 1444هـ",
+   "beats": 128,
+   "exact": 57,
+   "root": 57,
+   "near": 104,
+   "near+mel": 83
+  },
+  {
+   "reciter": "Mohammed Bojbara",
+   "name": "السيدة آمنة ｜ محمد بوجبارة",
+   "beats": 221,
+   "exact": 62,
+   "root": 77,
+   "near": 94,
+   "near+mel": 80
+  },
+  {
+   "reciter": "Mohammed Bojbara",
+   "name": "النور العظيم ｜ محمد بوجبارة ｜ سيد سلطان الحاجي",
+   "beats": 234,
+   "exact": 95,
+   "root": 99,
+   "near": 126,
+   "near+mel": 115
+  },
+  {
+   "reciter": "Mohammed Bojbara",
+   "name": "ايدك بديه ｜ محمد بوجبارة",
+   "beats": 257,
+   "exact": 75,
+   "root": 79,
+   "near": 123,
+   "near+mel": 99
+  },
+  {
+   "reciter": "Mohammed Bojbara",
+   "name": "أربع ليوث ｜ محمد بوجبارة",
+   "beats": 298,
+   "exact": 107,
+   "root": 107,
+   "near": 190,
+   "near+mel": 165
+  },
+  {
+   "reciter": "Mohammed Bojbara",
+   "name": "أزور حسين ｜ محمد بوجبارة ｜ سيد طاهر المكي ｜ 1444هـ",
+   "beats": 224,
+   "exact": 48,
+   "root": 48,
+   "near": 115,
+   "near+mel": 83
+  },
+  {
+   "reciter": "Mohammed Bojbara",
+   "name": "أشهد أنّ علياً ولي الله ( الاذان ) ｜ محمد بوجبارة",
+   "beats": 10,
+   "exact": 1,
+   "root": 1,
+   "near": 1,
+   "near+mel": 1
+  },
+  {
+   "reciter": "Mohammed Bojbara",
+   "name": "أمي بگبر ｜ محمد بوجبارة ｜ 1444هـ",
+   "beats": 262,
+   "exact": 96,
+   "root": 104,
+   "near": 208,
+   "near+mel": 168
+  },
+  {
+   "reciter": "Mohammed Bojbara",
+   "name": "أنت حلال المشاكل ｜ محمد بوجبارة",
+   "beats": 201,
+   "exact": 63,
+   "root": 63,
+   "near": 129,
+   "near+mel": 112
+  },
+  {
+   "reciter": "Mohammed Bojbara",
+   "name": "أول العشرة ｜ محمد بوجبارة",
+   "beats": 428,
+   "exact": 112,
+   "root": 117,
+   "near": 243,
+   "near+mel": 196
+  },
+  {
+   "reciter": "Mohammed Bojbara",
+   "name": "أول غربه ｜ محمد بوجبارة",
+   "beats": 5,
+   "exact": 0,
+   "root": 0,
+   "near": 4,
+   "near+mel": 4
+  },
+  {
+   "reciter": "Mohammed Bojbara",
+   "name": "باجر أنسبي ｜ محمد بوجبارة",
+   "beats": 438,
+   "exact": 192,
+   "root": 200,
+   "near": 306,
+   "near+mel": 269
+  },
+  {
+   "reciter": "Mohammed Bojbara",
+   "name": "حرم الرسول ｜ محمد بوجبارة",
+   "beats": 132,
+   "exact": 43,
+   "root": 43,
+   "near": 90,
+   "near+mel": 81
+  },
+  {
+   "reciter": "Mohammed Bojbara",
+   "name": "حل نورك l محمد بوجبارة",
+   "beats": 242,
+   "exact": 82,
+   "root": 82,
+   "near": 163,
+   "near+mel": 142
+  },
+  {
+   "reciter": "Mulla Ali Al-Waeli",
+   "name": "حي الله الأنصار ｜ الحاج ملا علي الوائلي ｜ محرم الحرام ١٤٤٨ هـ ｜ حسينية قصر الزهراء عليها السلام",
+   "beats": 134,
+   "exact": 107,
+   "root": 107,
+   "near": 125,
+   "near+mel": 123
+  },
+  {
+   "reciter": "Mulla Ali Al-Waeli",
+   "name": "شدة ضعنكم هاي  ｜ الحاج ملا  علي الوائلي ｜ محرم الحرام ١٤٤٨ هـ ｜ حسينية قصر الزهراء ع",
+   "beats": 118,
+   "exact": 71,
+   "root": 71,
+   "near": 107,
+   "near+mel": 90
+  },
+  {
+   "reciter": "Mulla Ali Al-Waeli",
+   "name": "منين نبديهه تريد ｜ الحاج ملا علي الوائلي ｜محرم الحرام 1447 هجري ｜｜ مأتم الجواد عليه السلام",
+   "beats": 714,
+   "exact": 714,
+   "root": 714,
+   "near": 714,
+   "near+mel": 714
+  },
+  {
+   "reciter": "Mulla Ali Al-Waeli",
+   "name": "يازهرتي ｜ الحاج ملا علي الوائلي  ｜ الليالي الفاطمية ١٤٤٨هـ",
+   "beats": 290,
+   "exact": 68,
+   "root": 68,
+   "near": 135,
+   "near+mel": 121
+  },
+  {
+   "reciter": "Mulla Ali Al-Waeli",
+   "name": "اجـه سيد الغياره ｜  ملا علي الوائلي  ｜خيمة الكفيل عليه السلام",
+   "beats": 131,
+   "exact": 56,
+   "root": 56,
+   "near": 108,
+   "near+mel": 101
+  },
+  {
+   "reciter": "Mulla Ali Al-Waeli",
+   "name": "اسمع قصتي ｜ ملا علي الوائلي ｜ هيئة الامام الصادق عليه السلام",
+   "beats": 632,
+   "exact": 236,
+   "root": 236,
+   "near": 369,
+   "near+mel": 332
+  },
+  {
+   "reciter": "Mulla Ali Al-Waeli",
+   "name": "التوبة ｜ ملا علي الوائلي ｜ حسينية القائم المؤمل(ع)",
+   "beats": 293,
+   "exact": 199,
+   "root": 199,
+   "near": 243,
+   "near+mel": 214
+  },
+  {
+   "reciter": "Mulla Ali Al-Waeli",
+   "name": "الليلة الاخيرة ｜ الحاج ملا علي الوائلي ｜ هيئة صاحب الزمان عج",
+   "beats": 268,
+   "exact": 74,
+   "root": 77,
+   "near": 143,
+   "near+mel": 109
+  },
+  {
+   "reciter": "Mulla Ali Al-Waeli",
+   "name": "الموت اولى من ركوب العارِ  ｜ ملا علي الوائلي ｜ موكـب دمـوع الزهراء عــليه الــسلام",
+   "beats": 653,
+   "exact": 631,
+   "root": 631,
+   "near": 639,
+   "near+mel": 639
+  },
+  {
+   "reciter": "Mulla Ali Al-Waeli",
+   "name": "امشونه زوار ｜｜ الحاج ملا  علي الوائلي ｜｜ موكب انصار المهدي عليه السلام",
+   "beats": 370,
+   "exact": 171,
+   "root": 171,
+   "near": 273,
+   "near+mel": 243
+  },
+  {
+   "reciter": "Mulla Ali Al-Waeli",
+   "name": "بندرية ｜ اليوم شاب بكربلاء ｜ ملا علي الوائلي ｜ محرم الحرام 1447 هجري ｜ مأتم الجواد عليه السلام",
+   "beats": 287,
+   "exact": 155,
+   "root": 155,
+   "near": 258,
+   "near+mel": 245
+  },
+  {
+   "reciter": "Mulla Ali Al-Waeli",
+   "name": "تــقــبلــني｜  الملا علي الوائلي  ｜ حسينية الامام الحسن المجتبى(ع)محرم1447",
+   "beats": 223,
+   "exact": 79,
+   "root": 79,
+   "near": 139,
+   "near+mel": 125
+  },
+  {
+   "reciter": "Mulla Ali Al-Waeli",
+   "name": "جنهم يعوفوني ｜ ملا علي الوائلي ｜ حسينية الحسن المجتبى ع",
+   "beats": 259,
+   "exact": 115,
+   "root": 115,
+   "near": 149,
+   "near+mel": 139
+  },
+  {
+   "reciter": "Mulla Ali Al-Waeli",
+   "name": "حب كربلائي ｜ ملا علي الوائلي  ｜هيئة الامام الصادق محرم 1447",
+   "beats": 140,
+   "exact": 0,
+   "root": 0,
+   "near": 0,
+   "near+mel": 0
+  },
+  {
+   "reciter": "Mulla Ali Al-Waeli",
+   "name": "خلي نصير خمسه ｜｜ الحاج ملا علي الوائلي ｜｜ عزاء مخيم الحوراء عليها السلام",
+   "beats": 47,
+   "exact": 0,
+   "root": 0,
+   "near": 44,
+   "near+mel": 34
+  },
+  {
+   "reciter": "Hadi Habs",
+   "name": "الغوث يا مهدي - الرادود السيد هادي حبس",
+   "beats": 266,
+   "exact": 195,
+   "root": 195,
+   "near": 235,
+   "near+mel": 213
+  },
+  {
+   "reciter": "Hadi Habs",
+   "name": "بابُ الشَّام - الرادود السيد هادي حبس",
+   "beats": 192,
+   "exact": 72,
+   "root": 76,
+   "near": 112,
+   "near+mel": 100
+  },
+  {
+   "reciter": "Hadi Habs",
+   "name": "يتيمٌ أنا ｜ الرادود السيد هادي حبس",
+   "beats": 369,
+   "exact": 155,
+   "root": 161,
+   "near": 253,
+   "near+mel": 212
+  },
+  {
+   "reciter": "Hadi Habs",
+   "name": "احنه خدام - الرادود السيد هادي حبس",
+   "beats": 49,
+   "exact": 13,
+   "root": 13,
+   "near": 13,
+   "near+mel": 13
+  },
+  {
+   "reciter": "Hadi Habs",
+   "name": "التي هي أحسن - الرادود السيد هادي حبس ｜ شهادة الإمام علي عليه السلام 1442 هـ 2021 مـ ｜ Hadi Habes",
+   "beats": 305,
+   "exact": 129,
+   "root": 129,
+   "near": 216,
+   "near+mel": 189
+  },
+  {
+   "reciter": "Hadi Habs",
+   "name": "إذا ما جار الزَّمان - الرادود السيد هادي حبس",
+   "beats": 518,
+   "exact": 85,
+   "root": 85,
+   "near": 262,
+   "near+mel": 207
+  },
+  {
+   "reciter": "Hadi Habs",
+   "name": "بنداءِ يا حُسين - الرادود السيد هادي حبس",
+   "beats": 57,
+   "exact": 24,
+   "root": 24,
+   "near": 24,
+   "near+mel": 24
+  },
+  {
+   "reciter": "Hadi Habs",
+   "name": "تدفن فاطمة - الرادود السيد هادي حبس ｜ الليالي الفاطمية 1441 هـ 2020 مـ ｜ Hadi Habes",
+   "beats": 359,
+   "exact": 136,
+   "root": 142,
+   "near": 224,
+   "near+mel": 197
+  },
+  {
+   "reciter": "Hadi Habs",
+   "name": "ثوبي حارگته الخيام - الرادود السيد هادي حبس ｜ محرم 1445 هـ 2023 مـ  ｜ Hadi Habes",
+   "beats": 477,
+   "exact": 175,
+   "root": 205,
+   "near": 300,
+   "near+mel": 253
+  },
+  {
+   "reciter": "Hadi Habs",
+   "name": "ثورة الضلع - الرادود السيد هادي حبس ｜ الليالي الفاطمية 1439 هـ 2018 مـ ｜ Hadi Habes",
+   "beats": 210,
+   "exact": 100,
+   "root": 100,
+   "near": 155,
+   "near+mel": 134
+  },
+  {
+   "reciter": "Khudair Abbas",
+   "name": "العالم الأعلم ｜ الرادود #خضر_عباس - ياعلي عليني - شيعي وابن شيعي- ماطبعت حاشه",
+   "beats": 566,
+   "exact": 306,
+   "root": 306,
+   "near": 504,
+   "near+mel": 447
+  },
+  {
+   "reciter": "Khudair Abbas",
+   "name": "بندرية ： هلا بحسين الثاني ｜ صده عزمك رج اميه رج ｜ ماشفت كل عمري هيجي صل ｜ الرادود خضر عباس",
+   "beats": 545,
+   "exact": 366,
+   "root": 366,
+   "near": 483,
+   "near+mel": 433
+  },
+  {
+   "reciter": "Khudair Abbas",
+   "name": "خطواتي عصف ⧸ ابناء الكافرة الطليقة ⧸ من أصغر جندي للخليفة ⧸ الرادود خضر عباس",
+   "beats": 401,
+   "exact": 103,
+   "root": 308,
+   "near": 314,
+   "near+mel": 230
+  },
+  {
+   "reciter": "Khudair Abbas",
+   "name": "سلامي ⧸ طلب منك يزاير تندعيلي ⧸ كله يتمنه يزورك لاكن اتمنعه الضروف ⧸ الرادود خضر عباس",
+   "beats": 413,
+   "exact": 147,
+   "root": 150,
+   "near": 290,
+   "near+mel": 246
+  },
+  {
+   "reciter": "Khudair Abbas",
+   "name": "علي يضرغام ⧸ تشفعلي الولاية ⧸ ونجح بالنهاية ⧸ الرادود خضر عباس",
+   "beats": 423,
+   "exact": 254,
+   "root": 258,
+   "near": 357,
+   "near+mel": 326
+  },
+  {
+   "reciter": "Khudair Abbas",
+   "name": "لاتتفلسف ｜ الرادود خضر عباس",
+   "beats": 417,
+   "exact": 250,
+   "root": 250,
+   "near": 348,
+   "near+mel": 324
+  },
+  {
+   "reciter": "Khudair Abbas",
+   "name": "هلي الغربة حسينا هلي ولابيدي حيلة ولاوسيله شكد عثرنه الرادود خضر عباس",
+   "beats": 574,
+   "exact": 285,
+   "root": 287,
+   "near": 426,
+   "near+mel": 381
+  },
+  {
+   "reciter": "Jalil Al-Karbalai",
+   "name": "بت اسد بالاربعين - جليل الكربلائي",
+   "beats": 430,
+   "exact": 0,
+   "root": 0,
+   "near": 76,
+   "near+mel": 31
+  },
+  {
+   "reciter": "Jalil Al-Karbalai",
+   "name": "مايذلوهة - جليل الكربلائي",
+   "beats": 613,
+   "exact": 0,
+   "root": 0,
+   "near": 81,
+   "near+mel": 48
+  },
+  {
+   "reciter": "Jalil Al-Karbalai",
+   "name": "حي على اطهر جسد - الملا جليل الكربلائي",
+   "beats": 289,
+   "exact": 154,
+   "root": 154,
+   "near": 186,
+   "near+mel": 168
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "أفراح الفتى ｜ الحاج باسم الكربلائي",
+   "beats": 776,
+   "exact": 593,
+   "root": 593,
+   "near": 626,
+   "near+mel": 621
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "أكو يمشي ｜ الحاج باسم الكربلائي",
+   "beats": 492,
+   "exact": 352,
+   "root": 352,
+   "near": 425,
+   "near+mel": 413
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "أمشي اشما يمنعون ｜ الحاج باسم الكربلائي",
+   "beats": 116,
+   "exact": 3,
+   "root": 3,
+   "near": 3,
+   "near+mel": 3
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "إبخرابه ｜ الحاج باسم الكربلائي",
+   "beats": 925,
+   "exact": 559,
+   "root": 559,
+   "near": 567,
+   "near+mel": 563
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "إن شاء الله الحاج باسم الكربلائي",
+   "beats": 135,
+   "exact": 7,
+   "root": 7,
+   "near": 65,
+   "near+mel": 46
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "آخر ليلة الحاج باسم الكربلائي",
+   "beats": 791,
+   "exact": 274,
+   "root": 274,
+   "near": 536,
+   "near+mel": 453
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "آنه أم الرواي الحاج باسم الكربلائي",
+   "beats": 1200,
+   "exact": 727,
+   "root": 727,
+   "near": 896,
+   "near+mel": 819
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "أريد أنساك ｜ الحاج باسم الكربلائي",
+   "beats": 840,
+   "exact": 551,
+   "root": 558,
+   "near": 706,
+   "near+mel": 675
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "إن شاء الله ｜ الحاج باسم الكربلائي [مجلس حسيني]",
+   "beats": 545,
+   "exact": 355,
+   "root": 355,
+   "near": 415,
+   "near+mel": 387
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "بَلى الحاج باسم الكربلائي",
+   "beats": 387,
+   "exact": 117,
+   "root": 117,
+   "near": 258,
+   "near+mel": 228
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "تكبير المَسَاجِد الحاج باسم الكربلائي",
+   "beats": 310,
+   "exact": 61,
+   "root": 72,
+   "near": 75,
+   "near+mel": 69
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "حرق الخيم ｜ الحاج باسم الكربلائي",
+   "beats": 686,
+   "exact": 549,
+   "root": 549,
+   "near": 549,
+   "near+mel": 549
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "خسرتك ｜ الحاج باسم الكربلائي",
+   "beats": 1053,
+   "exact": 874,
+   "root": 874,
+   "near": 1047,
+   "near+mel": 1001
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "خطار إجاني الحاج باسم الكربلائي [ مجلس حسيني ]",
+   "beats": 894,
+   "exact": 421,
+   "root": 421,
+   "near": 659,
+   "near+mel": 557
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "ريحانة السدرة الحاج باسم الكربلائي",
+   "beats": 326,
+   "exact": 247,
+   "root": 247,
+   "near": 289,
+   "near+mel": 278
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "سلام از خُراسان ｜ الحاج باسم الكربلائي",
+   "beats": 482,
+   "exact": 141,
+   "root": 141,
+   "near": 234,
+   "near+mel": 192
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "شال الهوى الهاب ｜ الحاج باسم الكربلائي",
+   "beats": 1046,
+   "exact": 364,
+   "root": 378,
+   "near": 636,
+   "near+mel": 548
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "شنهو صار ｜ الحاج باسم الكربلائي",
+   "beats": 541,
+   "exact": 94,
+   "root": 94,
+   "near": 268,
+   "near+mel": 198
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "طالع يباهل ｜ الحاج باسم الكربلائي",
+   "beats": 431,
+   "exact": 150,
+   "root": 150,
+   "near": 276,
+   "near+mel": 236
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "على الباب كوثر ｜ الحاج باسم الكربلائي",
+   "beats": 266,
+   "exact": 73,
+   "root": 75,
+   "near": 118,
+   "near+mel": 91
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "على صوتك ｜ الحاج باسم الكربلائي",
+   "beats": 482,
+   "exact": 273,
+   "root": 273,
+   "near": 451,
+   "near+mel": 395
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "عهداً أقطعُ ｜ الحاج باسم الكربلائي",
+   "beats": 820,
+   "exact": 171,
+   "root": 171,
+   "near": 412,
+   "near+mel": 369
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "عيني امن السطره حمرة ｜ الحاج باسم الكربلائي",
+   "beats": 591,
+   "exact": 374,
+   "root": 374,
+   "near": 400,
+   "near+mel": 388
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "فاطم تسأل ｜ الحاج باسم الكربلائي",
+   "beats": 965,
+   "exact": 457,
+   "root": 457,
+   "near": 555,
+   "near+mel": 509
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "فرقة ورد ｜ الحاج باسم الكربلائي",
+   "beats": 497,
+   "exact": 401,
+   "root": 401,
+   "near": 401,
+   "near+mel": 401
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "لا حول ولا قوة إلا بالله ｜ الحاج باسم الكربلائي",
+   "beats": 1347,
+   "exact": 759,
+   "root": 759,
+   "near": 903,
+   "near+mel": 844
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "لِمَ لا يُجيبُ الحاج باسم الكربلائي",
+   "beats": 740,
+   "exact": 352,
+   "root": 352,
+   "near": 488,
+   "near+mel": 454
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "ما الأمر يا بغداد الحاج باسم الكربلائي",
+   "beats": 178,
+   "exact": 47,
+   "root": 73,
+   "near": 89,
+   "near+mel": 78
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "ماحَسّبِت هالكثُر الحاج باسم الكربلائي",
+   "beats": 1236,
+   "exact": 621,
+   "root": 621,
+   "near": 1016,
+   "near+mel": 873
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "معذورة تنزل دمعتي ｜ الحاج باسم الكربلائي",
+   "beats": 919,
+   "exact": 370,
+   "root": 370,
+   "near": 511,
+   "near+mel": 449
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "معقولة إنت حسين الحاج باسم الكربلائي",
+   "beats": 803,
+   "exact": 344,
+   "root": 351,
+   "near": 510,
+   "near+mel": 466
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "موت مهيوب ｜ الحاج باسم الكربلائي [مجلس حسيني]",
+   "beats": 561,
+   "exact": 263,
+   "root": 263,
+   "near": 353,
+   "near+mel": 307
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "هذا التعرفه البطحاء الحاج باسم الكربلائي",
+   "beats": 413,
+   "exact": 38,
+   "root": 45,
+   "near": 270,
+   "near+mel": 179
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "وحشة قبر ｜ الحاج باسم الكربلائي",
+   "beats": 877,
+   "exact": 518,
+   "root": 518,
+   "near": 755,
+   "near+mel": 605
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "وين أروح ｜ الحاج باسم الكربلائي",
+   "beats": 784,
+   "exact": 454,
+   "root": 454,
+   "near": 640,
+   "near+mel": 602
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "يا سُلطان الروح ｜ الحاج باسم الكربلائي",
+   "beats": 789,
+   "exact": 502,
+   "root": 502,
+   "near": 610,
+   "near+mel": 563
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "يمضموني ｜ الحاج باسم الكربلائي",
+   "beats": 698,
+   "exact": 207,
+   "root": 207,
+   "near": 409,
+   "near+mel": 337
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "يمَه أطمنج عليَّه الحاج باسم الكربلائي",
+   "beats": 775,
+   "exact": 171,
+   "root": 217,
+   "near": 388,
+   "near+mel": 334
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "گوم ارويها الحاج باسم الكربلائي",
+   "beats": 326,
+   "exact": 198,
+   "root": 198,
+   "near": 231,
+   "near+mel": 224
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "الدنيا ما ترحم ｜ الحاج باسم الكربلائي",
+   "beats": 216,
+   "exact": 15,
+   "root": 55,
+   "near": 144,
+   "near+mel": 102
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "أتمنه أطير ابجنحين ｜ الحاج باسم الكربلائي",
+   "beats": 464,
+   "exact": 265,
+   "root": 265,
+   "near": 342,
+   "near+mel": 292
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "أوتار التكبير ｜ الحاج باسم الكربلائي",
+   "beats": 756,
+   "exact": 335,
+   "root": 335,
+   "near": 516,
+   "near+mel": 459
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "أيها الصَاحب العَجل ｜ الحاج باسم الكربلائي",
+   "beats": 96,
+   "exact": 10,
+   "root": 10,
+   "near": 14,
+   "near+mel": 13
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "إن شاء الله ｜ الحاج باسم الكربلائي",
+   "beats": 158,
+   "exact": 8,
+   "root": 8,
+   "near": 69,
+   "near+mel": 46
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "إنا لله وإنا إليه راجعون ｜ الحاج باسم الكربلائي",
+   "beats": 699,
+   "exact": 415,
+   "root": 415,
+   "near": 528,
+   "near+mel": 474
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "بعيونك حزن ينشاف ｜ الحاج باسم الكربلائي",
+   "beats": 195,
+   "exact": 31,
+   "root": 35,
+   "near": 98,
+   "near+mel": 77
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "بَلى ｜ الحاج باسم الكربلائي",
+   "beats": 378,
+   "exact": 122,
+   "root": 122,
+   "near": 262,
+   "near+mel": 234
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "تَكبير المَسَاجِد ｜ الحاج باسم الكربلائي",
+   "beats": 283,
+   "exact": 58,
+   "root": 71,
+   "near": 74,
+   "near+mel": 67
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "name": "شهود عيان ｜ الحاج باسم الكربلائي",
+   "beats": 238,
+   "exact": 206,
+   "root": 206,
+   "near": 235,
+   "near+mel": 221
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "name": "Mohammed Al-Halfi ｜محمد الحلفي ｜ شال سيفة｜ محرم الحرام 1446｜",
+   "beats": 139,
+   "exact": 24,
+   "root": 24,
+   "near": 139,
+   "near+mel": 98
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "name": "أربع جهات ｜ محمد الحلفي ｜ محرم الحرام 1448هـ 2026م",
+   "beats": 113,
+   "exact": 74,
+   "root": 74,
+   "near": 95,
+   "near+mel": 89
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "name": "اجاني الليل ｜ محمد الحلفي ｜ شور ｜ محرم الحرام 1448هـ 2026 م",
+   "beats": 283,
+   "exact": 25,
+   "root": 82,
+   "near": 241,
+   "near+mel": 174
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "name": "اريد حسين  ｜ محمد الحلفي ｜ video clip 2026 محرم 1448 هـ",
+   "beats": 150,
+   "exact": 43,
+   "root": 43,
+   "near": 64,
+   "near+mel": 54
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "name": "الجالية الحسينية ｜ محمد الحلفي ｜ video clip 2026 محرم 1448 هـ",
+   "beats": 302,
+   "exact": 110,
+   "root": 110,
+   "near": 184,
+   "near+mel": 161
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "name": "الخدمة الصدك ｜  محمد الحلفي ｜ محرم الحرام 1448هـ 2026م",
+   "beats": 199,
+   "exact": 77,
+   "root": 77,
+   "near": 94,
+   "near+mel": 84
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "name": "الرد الشيعي ｜ محمد الحلفي ｜ محرم1447 هجري",
+   "beats": 375,
+   "exact": 192,
+   "root": 192,
+   "near": 251,
+   "near+mel": 226
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "name": "الغيرة العباسية ｜ محمد الحلفي ｜ محرم الحرام 1448هـ 2026م",
+   "beats": 108,
+   "exact": 75,
+   "root": 75,
+   "near": 94,
+   "near+mel": 81
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "name": "القائد الميداني ｜  محمد الحلفي ｜ محرم الحرام 1448هـ 2026 مـ",
+   "beats": 236,
+   "exact": 101,
+   "root": 101,
+   "near": 148,
+   "near+mel": 137
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "name": "تاج اللطم ｜ محمد الحلفي｜ محرم الحرام 1448ه‍ 2026م",
+   "beats": 620,
+   "exact": 247,
+   "root": 247,
+   "near": 348,
+   "near+mel": 301
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "name": "زاير  ｜ محمد الحلفي ｜ محرم1447 هجري",
+   "beats": 506,
+   "exact": 207,
+   "root": 207,
+   "near": 258,
+   "near+mel": 248
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "name": "سيد العشرة ｜ محمد الحلفي ｜ Video Clip 2023",
+   "beats": 261,
+   "exact": 94,
+   "root": 95,
+   "near": 108,
+   "near+mel": 101
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "name": "عافوني كلهم ｜ محمد الحلفي ｜ محرم الحرام 1448هـ 2026م",
+   "beats": 84,
+   "exact": 24,
+   "root": 24,
+   "near": 80,
+   "near+mel": 59
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "name": "غريبة  ｜ محمد الحلفي ｜ شور ｜ محرم1447 هجري",
+   "beats": 238,
+   "exact": 158,
+   "root": 158,
+   "near": 183,
+   "near+mel": 170
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "name": "محمد الحلفي - عطر البقيع - (حصريا) - 2024 ｜ Mohammed Al-Hilfi - eitr albaqie",
+   "beats": 194,
+   "exact": 94,
+   "root": 94,
+   "near": 114,
+   "near+mel": 103
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "name": "محمد الحلفي ｜ عالم الخدمة ｜   #محرم 1446هـ 2024 م ｜ Mohammed Al-Hilfi - alam alkhdma",
+   "beats": 358,
+   "exact": 87,
+   "root": 87,
+   "near": 294,
+   "near+mel": 200
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "name": "محمد الحلفي ｜ عزيز انتَ ｜   #محرم 1446هـ 2024 م ｜ Mohammed Al-Hilfi - Azeez eanta",
+   "beats": 198,
+   "exact": 37,
+   "root": 37,
+   "near": 143,
+   "near+mel": 94
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "name": "نظرة عطف  ｜ محمد الحلفي ｜ video clip 2026 محرم 1448 هـ",
+   "beats": 206,
+   "exact": 55,
+   "root": 55,
+   "near": 129,
+   "near+mel": 96
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "name": "ولد حيدر ｜ محمد الحلفي ｜ محرم1447 هجري",
+   "beats": 462,
+   "exact": 164,
+   "root": 167,
+   "near": 171,
+   "near+mel": 167
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "name": "يهلنه ｜ محمد الحلفي ｜  1448هـ 2026 م",
+   "beats": 325,
+   "exact": 150,
+   "root": 150,
+   "near": 167,
+   "near+mel": 165
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "name": "Mohammed Al-Halfi ｜ اوبريت حلم مكتول محمد الحلفي واحمد الفتلاوي وعلي يوسف الكربلائي｜ 2022",
+   "beats": 280,
+   "exact": 151,
+   "root": 151,
+   "near": 209,
+   "near+mel": 189
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "name": "Mohammed Al-Halfi ｜ درس الحب ｜ محمد الحلفي ｜ Video Clip 1444هـ2022مـ",
+   "beats": 114,
+   "exact": 38,
+   "root": 38,
+   "near": 69,
+   "near+mel": 63
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "name": "Mohammed Al-Halfi ｜ شيعودكم - عباس العبادي وسجاد آل زيني ｜ Video Clip 2022",
+   "beats": 62,
+   "exact": 31,
+   "root": 31,
+   "near": 38,
+   "near+mel": 34
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "name": "Mohammed Al-Halfi ｜ محمد الحلفي - سفرة عشق",
+   "beats": 110,
+   "exact": 73,
+   "root": 73,
+   "near": 93,
+   "near+mel": 88
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "name": "Mohammed Al-Halfi ｜ وين رايح ｜ محمد الحلفي ｜ للراحل سيد ناجي المريانيVideo Clip 2022",
+   "beats": 106,
+   "exact": 48,
+   "root": 48,
+   "near": 74,
+   "near+mel": 60
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "name": "Mohammed Al-Halfi ｜1446  محمد الحلفي ｜ عوف العرس ｜ #محرم",
+   "beats": 917,
+   "exact": 329,
+   "root": 329,
+   "near": 464,
+   "near+mel": 429
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "name": "اول جرح ｜ محمد الحلفي ｜ عزاء مسجد السيد الشهيد الصدر - محرم1447 هجري",
+   "beats": 447,
+   "exact": 321,
+   "root": 321,
+   "near": 384,
+   "near+mel": 358
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "name": "اول حضارة  ｜ محمد الحلفي ｜ استقبال محرم ｜ 1448 هـ",
+   "beats": 289,
+   "exact": 39,
+   "root": 109,
+   "near": 131,
+   "near+mel": 95
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "name": "بندرية المعازيب ｜ محمد الحلفي ｜ مجالس #محرم  1445هـ 2023مـ",
+   "beats": 197,
+   "exact": 96,
+   "root": 96,
+   "near": 132,
+   "near+mel": 122
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "name": "بندرية خطاف المنايا ｜ محمد الحلفي ｜ مجالس #محرم  1445هـ 2023مـ",
+   "beats": 452,
+   "exact": 3,
+   "root": 16,
+   "near": 27,
+   "near+mel": 12
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "name": "حليمة الشهيدة ｜ احمد الساعدي- محمد الحلفي ｜ Video Clip 2023",
+   "beats": 130,
+   "exact": 34,
+   "root": 34,
+   "near": 80,
+   "near+mel": 53
+  },
+  {
+   "reciter": "Hussein Al-Abadi",
+   "name": "اقوى لطميات محرم حسين العبادي يايمه تعالي شوفي كربلاء سوت بحالي  2025 محرم عاشوراء",
+   "beats": 192,
+   "exact": 8,
+   "root": 13,
+   "near": 32,
+   "near+mel": 16
+  },
+  {
+   "reciter": "Hussein Al-Abadi",
+   "name": "أقوى لطميات محرم حسين من طاح الكفيل عباس حميد الخفاجي 2025محرم عاشوراء مهندس الصوت حسين العبادي",
+   "beats": 105,
+   "exact": 45,
+   "root": 45,
+   "near": 45,
+   "near+mel": 45
+  },
+  {
+   "reciter": "Hussein Al-Abadi",
+   "name": "جديد اقوى لطميات استشهاد الامام علي حسين العبادي انطبر راسك ياعلينه 2026حصريا",
+   "beats": 210,
+   "exact": 0,
+   "root": 0,
+   "near": 0,
+   "near+mel": 0
+  },
+  {
+   "reciter": "Hussein Al-Abadi",
+   "name": "جديد اقوى لطميات الكاظم على الجسر عباس حميد الخفاجي 2025) الهندسه الصوتيه حسين العبادي",
+   "beats": 274,
+   "exact": 11,
+   "root": 11,
+   "near": 76,
+   "near+mel": 36
+  },
+  {
+   "reciter": "Hussein Al-Abadi",
+   "name": "حسين العبادي  يا علي جن ونس ناحت عليك 2022 لطميات استشهاد الإمام علي عليه السلام",
+   "beats": 53,
+   "exact": 0,
+   "root": 53,
+   "near": 53,
+   "near+mel": 39
+  },
+  {
+   "reciter": "Hussein Al-Abadi",
+   "name": "حسين العبادي اسوالف بيك 2025",
+   "beats": 229,
+   "exact": 47,
+   "root": 47,
+   "near": 127,
+   "near+mel": 94
+  },
+  {
+   "reciter": "Hussein Al-Abadi",
+   "name": "حسين العبادي البس درعك وصول 2026 حصريا صفكات ومواليد الإمام العباس",
+   "beats": 26,
+   "exact": 2,
+   "root": 2,
+   "near": 6,
+   "near+mel": 4
+  },
+  {
+   "reciter": "Hussein Al-Abadi",
+   "name": "حسين العبادي راحت فاطمه 2025 استشهاد الصديقة فاطمة الزهراء",
+   "beats": 524,
+   "exact": 0,
+   "root": 246,
+   "near": 246,
+   "near+mel": 144
+  },
+  {
+   "reciter": "Hussein Al-Abadi",
+   "name": "حسين العبادي شباح الموت صدريات حماسية",
+   "beats": 2,
+   "exact": 0,
+   "root": 0,
+   "near": 0,
+   "near+mel": 0
+  },
+  {
+   "reciter": "Hussein Al-Abadi",
+   "name": "حسين العبادي شلون زينب ياابوفاضل حالة لطميات  حزينه محرم الحرام 2024 البوم اهات رقية ع",
+   "beats": 60,
+   "exact": 0,
+   "root": 0,
+   "near": 0,
+   "near+mel": 0
+  },
+  {
+   "reciter": "Hussein Al-Abadi",
+   "name": "حسين العبادي عكال راس شيوخها هلا هلا ام البنين  مواليد شعبان 2023 صفكات الشعبانية القنبلة الموقوتة",
+   "beats": 34,
+   "exact": 2,
+   "root": 2,
+   "near": 10,
+   "near+mel": 3
+  },
+  {
+   "reciter": "Hussein Al-Abadi",
+   "name": "حسين العبادي عل الكاظم نون 2025)لطميات الامام موسى الكاظم",
+   "beats": 42,
+   "exact": 0,
+   "root": 0,
+   "near": 1,
+   "near+mel": 1
+  },
+  {
+   "reciter": "Hussein Al-Abadi",
+   "name": "حسين العبادي مشتاكة روحي مواليد شعبان 2024لحن مواليد قديمة",
+   "beats": 126,
+   "exact": 0,
+   "root": 0,
+   "near": 0,
+   "near+mel": 0
+  },
+  {
+   "reciter": "Hussein Al-Abadi",
+   "name": "حسين العبادي وجر دليلي 2026مواليد شعبان",
+   "beats": 241,
+   "exact": 18,
+   "root": 18,
+   "near": 19,
+   "near+mel": 19
+  },
+  {
+   "reciter": "Hussein Al-Abadi",
+   "name": "حسين العبادي يا جسام يا يمه لطميات محرم 2024(البوم دمعة رقية ع)",
+   "beats": 27,
+   "exact": 0,
+   "root": 0,
+   "near": 0,
+   "near+mel": 0
+  },
+  {
+   "reciter": "Hussein Al-Abadi",
+   "name": "حسين العبادي ياصدر وسفه⧸2025 لطميات استشهاد السيد محمد الصدر",
+   "beats": 104,
+   "exact": 3,
+   "root": 3,
+   "near": 3,
+   "near+mel": 3
+  },
+  {
+   "reciter": "Hussein Al-Abadi",
+   "name": "حسين العبادي يافرحة الزهرة  مواليد أهل البيت",
+   "beats": 102,
+   "exact": 17,
+   "root": 17,
+   "near": 47,
+   "near+mel": 22
+  },
+  {
+   "reciter": "Hussein Al-Abadi",
+   "name": "حسين العبادي ياكريم انت الحسن 2023 صفكات ومواليد الإمام الحسن ع",
+   "beats": 155,
+   "exact": 4,
+   "root": 4,
+   "near": 4,
+   "near+mel": 4
+  },
+  {
+   "reciter": "Hussein Al-Abadi",
+   "name": "حسين العبادي يشيال العلم يزماط الحسين لطميات محرم2024 لطميات محرم فزاعية 1445 اصدار دمعة رقيه",
+   "beats": 2,
+   "exact": 0,
+   "root": 0,
+   "near": 0,
+   "near+mel": 0
+  },
+  {
+   "reciter": "Jaafar Al-Kashaami",
+   "name": "حملنا الراية ｜ جعفر القشعمي",
+   "beats": 35,
+   "exact": 35,
+   "root": 35,
+   "near": 35,
+   "near+mel": 35
+  },
+  {
+   "reciter": "Jaafar Al-Kashaami",
+   "name": "دنيا ｜ الرادود جعفر القشعمي",
+   "beats": 402,
+   "exact": 81,
+   "root": 81,
+   "near": 385,
+   "near+mel": 278
+  },
+  {
+   "reciter": "Jaafar Al-Kashaami",
+   "name": "عدت سيدي ｜ ملا جعفر القشعمي",
+   "beats": 123,
+   "exact": 8,
+   "root": 40,
+   "near": 72,
+   "near+mel": 34
+  },
+  {
+   "reciter": "Jaafar Al-Kashaami",
+   "name": "غفوة عارف ｜ الرادود جعفر القشعمي",
+   "beats": 311,
+   "exact": 176,
+   "root": 176,
+   "near": 184,
+   "near+mel": 181
+  },
+  {
+   "reciter": "Jaafar Al-Kashaami",
+   "name": "قم جدد الحزن ｜ جعفر القشعمي",
+   "beats": 49,
+   "exact": 0,
+   "root": 0,
+   "near": 4,
+   "near+mel": 1
+  },
+  {
+   "reciter": "Jaafar Al-Kashaami",
+   "name": "نادى المنادي ｜ جعفر القشعمي",
+   "beats": 895,
+   "exact": 13,
+   "root": 420,
+   "near": 420,
+   "near+mel": 179
+  },
+  {
+   "reciter": "Jaafar Al-Kashaami",
+   "name": "يا عارفاً ｜ الرادود جعفر القشعمي",
+   "beats": 342,
+   "exact": 170,
+   "root": 191,
+   "near": 217,
+   "near+mel": 197
+  },
+  {
+   "reciter": "Jaafar Al-Kashaami",
+   "name": "(مراجيح ) درب الصدر ｜ الرادود جعفر القشعمي",
+   "beats": 226,
+   "exact": 9,
+   "root": 70,
+   "near": 70,
+   "near+mel": 46
+  },
+  {
+   "reciter": "Jaafar Al-Kashaami",
+   "name": "العواصم ｜ جعفر القشعمي  ｜ محرم 1440",
+   "beats": 55,
+   "exact": 18,
+   "root": 18,
+   "near": 34,
+   "near+mel": 25
+  },
+  {
+   "reciter": "Jaafar Al-Kashaami",
+   "name": "القشعمي وتجربته مع #الكورونا ...",
+   "beats": 82,
+   "exact": 20,
+   "root": 20,
+   "near": 38,
+   "near+mel": 29
+  },
+  {
+   "reciter": "Jaafar Al-Kashaami",
+   "name": "أحلى الذكريات ｜ الرادود جعفر القشعمي بمشاركة الشبل صادق القشعمي",
+   "beats": 15,
+   "exact": 4,
+   "root": 4,
+   "near": 8,
+   "near+mel": 4
+  },
+  {
+   "reciter": "Jaafar Al-Kashaami",
+   "name": "أسد بغداد ｜ الرادود جعفر القشعمي",
+   "beats": 61,
+   "exact": 24,
+   "root": 26,
+   "near": 26,
+   "near+mel": 26
+  },
+  {
+   "reciter": "Jaafar Al-Kashaami",
+   "name": "أولاد مسلم ｜ الرادود جعفر القشعمي",
+   "beats": 64,
+   "exact": 14,
+   "root": 14,
+   "near": 38,
+   "near+mel": 31
+  },
+  {
+   "reciter": "Jaafar Al-Kashaami",
+   "name": "بين الكليمين ｜ ملا جعفر القشعمي",
+   "beats": 204,
+   "exact": 45,
+   "root": 45,
+   "near": 84,
+   "near+mel": 74
+  },
+  {
+   "reciter": "Jaafar Al-Kashaami",
+   "name": "ثقافتي ｜ الرادود جعفر القشعمي ｜ محرم 1439",
+   "beats": 83,
+   "exact": 11,
+   "root": 11,
+   "near": 38,
+   "near+mel": 31
+  },
+  {
+   "reciter": "Jaafar Al-Kashaami",
+   "name": "جيناهم ｜ جعفر القشعمي",
+   "beats": 246,
+   "exact": 179,
+   "root": 179,
+   "near": 227,
+   "near+mel": 215
+  },
+  {
+   "reciter": "Jaafar Al-Kashaami",
+   "name": "شاعر النيل ｜ جعفر القشعمي",
+   "beats": 630,
+   "exact": 222,
+   "root": 222,
+   "near": 304,
+   "near+mel": 262
+  },
+  {
+   "reciter": "Ahmed Al-Saidi",
+   "name": "على العليلة واويلاه ｜ احمد السعدي",
+   "beats": 554,
+   "exact": 118,
+   "root": 154,
+   "near": 229,
+   "near+mel": 200
+  },
+  {
+   "reciter": "Ahmed Al-Saidi",
+   "name": "غزر مشي  ｜ احمد السعدي _ قصيدة المشايه",
+   "beats": 267,
+   "exact": 130,
+   "root": 130,
+   "near": 144,
+   "near+mel": 140
+  },
+  {
+   "reciter": "Ahmed Al-Saidi",
+   "name": "محرم يلمنة｜ احمد السعدي",
+   "beats": 654,
+   "exact": 282,
+   "root": 282,
+   "near": 491,
+   "near+mel": 445
+  },
+  {
+   "reciter": "Ahmed Al-Saidi",
+   "name": "هجرة للحسين ｜ احمد السعدي ＂قصيده المشايه＂",
+   "beats": 603,
+   "exact": 414,
+   "root": 414,
+   "near": 596,
+   "near+mel": 549
+  },
+  {
+   "reciter": "Ahmed Al-Saidi",
+   "name": "ياجلالة الام ｜｜ احمد السعدي",
+   "beats": 381,
+   "exact": 98,
+   "root": 98,
+   "near": 215,
+   "near+mel": 182
+  },
+  {
+   "reciter": "Ahmed Al-Saidi",
+   "name": "احلى من الوطن  ｜  احمد السعدي ｜ هيئة الإمام الصادق ع_مخيم قصر الحسين ＂ سلام الله عليه＂",
+   "beats": 190,
+   "exact": 35,
+   "root": 35,
+   "near": 88,
+   "near+mel": 57
+  },
+  {
+   "reciter": "Ahmed Al-Saidi",
+   "name": "اذنب وردلك ｜｜ملا احمد السعدي ｜｜ هيئة ذبيح الله",
+   "beats": 28,
+   "exact": 16,
+   "root": 16,
+   "near": 16,
+   "near+mel": 16
+  },
+  {
+   "reciter": "Ahmed Al-Saidi",
+   "name": "الحب موش تعلوم ｜ احمد السعدي  ｜ عزاء ال بدير المركزي _هيئه 71 نورس",
+   "beats": 424,
+   "exact": 292,
+   "root": 292,
+   "near": 359,
+   "near+mel": 341
+  },
+  {
+   "reciter": "Ahmed Al-Saidi",
+   "name": "المحسن وعبد الله (شور)  ｜｜ملا احمد السعدي｜｜هيئه أنين الطف _البصره _الدير",
+   "beats": 81,
+   "exact": 3,
+   "root": 4,
+   "near": 13,
+   "near+mel": 7
+  },
+  {
+   "reciter": "Ahmed Al-Saidi",
+   "name": "تمنيت المنية ｜ الرادود احمد السعدي ｜ هيئة شباب العقيلة ع",
+   "beats": 688,
+   "exact": 382,
+   "root": 684,
+   "near": 684,
+   "near+mel": 546
+  },
+  {
+   "reciter": "Ahmed Al-Saidi",
+   "name": "حج كربلاء ｜ الرادود احمد السعدي ｜ هيئة شباب العقيلة ع",
+   "beats": 787,
+   "exact": 737,
+   "root": 737,
+   "near": 773,
+   "near+mel": 762
+  },
+  {
+   "reciter": "Ahmed Al-Saidi",
+   "name": "حرز اليحبونك ｜ احمد السعدي  ｜ عزاء الإمام الضامن المركزي _بغداد",
+   "beats": 165,
+   "exact": 64,
+   "root": 64,
+   "near": 115,
+   "near+mel": 105
+  },
+  {
+   "reciter": "Ahmed Al-Saidi",
+   "name": "طول السنة نخدم ｜ الرادود احمد السعدي ｜ هيئة قدم صدق",
+   "beats": 888,
+   "exact": 683,
+   "root": 683,
+   "near": 745,
+   "near+mel": 724
+  },
+  {
+   "reciter": "Mustafa Al-Sudani",
+   "name": "أتعلق بس بالمهدي #مصطفى_السوداني #جديد #2026",
+   "beats": 391,
+   "exact": 139,
+   "root": 139,
+   "near": 224,
+   "near+mel": 198
+  },
+  {
+   "reciter": "Mustafa Al-Sudani",
+   "name": "ثار ام الحسين ｜ #مصطفى_السوداني",
+   "beats": 154,
+   "exact": 41,
+   "root": 41,
+   "near": 129,
+   "near+mel": 93
+  },
+  {
+   "reciter": "Mustafa Al-Sudani",
+   "name": "ذكرياتج ｜#مصطفى_السوداني #جديد #2025",
+   "beats": 840,
+   "exact": 248,
+   "root": 248,
+   "near": 402,
+   "near+mel": 334
+  },
+  {
+   "reciter": "Mustafa Al-Sudani",
+   "name": "رد يبعد العافيه ｜ #مصطفى_السوداني ｜ #جديد #قصيدة صاحب الزمان (هم سامع بشر متعوب)",
+   "beats": 624,
+   "exact": 171,
+   "root": 171,
+   "near": 244,
+   "near+mel": 219
+  },
+  {
+   "reciter": "Mustafa Al-Sudani",
+   "name": "رسائل اشتياق ⧸⧸الرادود#مصطفى_السوداني _قصيدة الامام المهدي _جديد2024 -منو اسال ويكلي المهدي بيا صوب",
+   "beats": 447,
+   "exact": 104,
+   "root": 104,
+   "near": 214,
+   "near+mel": 172
+  },
+  {
+   "reciter": "Mustafa Al-Sudani",
+   "name": "شكرا لكم ｜ #ملا_مصطفى_السوداني｜  1445هـ⧸⧸بدلنا قبل شكم عام اسم الكرة الارضيه —-واحنه وعدنه ام حسين",
+   "beats": 842,
+   "exact": 508,
+   "root": 508,
+   "near": 650,
+   "near+mel": 603
+  },
+  {
+   "reciter": "Mustafa Al-Sudani",
+   "name": "ليش تروحين ｜ #مصطفى_السوداني   #2025  #جديد  (مو كلنه نبقى سوه)",
+   "beats": 682,
+   "exact": 481,
+   "root": 481,
+   "near": 518,
+   "near+mel": 503
+  },
+  {
+   "reciter": "Mustafa Al-Sudani",
+   "name": "محرم الذهب - ملا مصطفى السوداني - الكوفة- حي ميسان",
+   "beats": 613,
+   "exact": 403,
+   "root": 403,
+   "near": 500,
+   "near+mel": 479
+  },
+  {
+   "reciter": "Mustafa Al-Sudani",
+   "name": "مقتل وندبة ｜#مصطفى_السوداني #جديد #2025",
+   "beats": 479,
+   "exact": 309,
+   "root": 309,
+   "near": 389,
+   "near+mel": 374
+  },
+  {
+   "reciter": "Mustafa Al-Sudani",
+   "name": "من أجل المهدي ｜#مصطفى_السوداني #جديد #2025(بناتي مهدويات) (خذتني بعيد دنياي)",
+   "beats": 294,
+   "exact": 131,
+   "root": 132,
+   "near": 216,
+   "near+mel": 201
+  },
+  {
+   "reciter": "Muslim Al-Waeli",
+   "name": "ثوره وقائدها الدم ｜ الحاج مسلم الوائلي ｜ 1448هـ",
+   "beats": 490,
+   "exact": 152,
+   "root": 404,
+   "near": 455,
+   "near+mel": 381
+  },
+  {
+   "reciter": "Muslim Al-Waeli",
+   "name": "خلصن بچي اعيوني ｜ مسلم الوائلي ｜ 1447هـ ( اطوني راي اشلون بالله )",
+   "beats": 807,
+   "exact": 400,
+   "root": 400,
+   "near": 601,
+   "near+mel": 535
+  },
+  {
+   "reciter": "Muslim Al-Waeli",
+   "name": "دلالي راح الحاج مسلم الوائلي استشهاد فاطمة الزهراء (ع) 1448هـ",
+   "beats": 450,
+   "exact": 294,
+   "root": 294,
+   "near": 364,
+   "near+mel": 345
+  },
+  {
+   "reciter": "Muslim Al-Waeli",
+   "name": "زلم هيبه ارجالك يمولاي (ياراية الله) ｜ مسلم الوائلي ｜ 1447هـ",
+   "beats": 593,
+   "exact": 395,
+   "root": 397,
+   "near": 475,
+   "near+mel": 449
+  },
+  {
+   "reciter": "Muslim Al-Waeli",
+   "name": "سالفه فگدك چبيره ｜ مسلم الوائلي ｜ 1446هـ",
+   "beats": 285,
+   "exact": 164,
+   "root": 164,
+   "near": 198,
+   "near+mel": 188
+  },
+  {
+   "reciter": "Muslim Al-Waeli",
+   "name": "ليل يكضي ويبدي ليل ｜ الحاج مسلم الوائلي  ｜ 1448هـ ( اجيتك ناحره الحومه)",
+   "beats": 475,
+   "exact": 247,
+   "root": 247,
+   "near": 338,
+   "near+mel": 317
+  },
+  {
+   "reciter": "Muslim Al-Waeli",
+   "name": "يمة الدنيا ماتنراد ｜ مسلم الوائلي ｜ استشهاد فاطمة الزهراء (ع) ｜ 1447هـ",
+   "beats": 331,
+   "exact": 189,
+   "root": 189,
+   "near": 206,
+   "near+mel": 198
+  },
+  {
+   "reciter": "Hassan Al-Lawati",
+   "name": "فاطم روح طه ｜ حسن مرتضى اللواتي 1448 هـ",
+   "beats": 291,
+   "exact": 105,
+   "root": 109,
+   "near": 206,
+   "near+mel": 180
+  },
+  {
+   "reciter": "Hassan Al-Lawati",
+   "name": "يا درع الحسين ｜ الملا حسن مرتضى اللواتي",
+   "beats": 441,
+   "exact": 190,
+   "root": 190,
+   "near": 318,
+   "near+mel": 265
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "شهر الدمع ｜ الملا علي الساعدي - استقبال شهر #محرم_الحرام 1447 هـ",
+   "beats": 900,
+   "exact": 345,
+   "root": 345,
+   "near": 563,
+   "near+mel": 497
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "صلى الله عليك فاطمة ｜ الملا علي الساعدي",
+   "beats": 357,
+   "exact": 164,
+   "root": 164,
+   "near": 260,
+   "near+mel": 242
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "صورة علي ｜ الملا علي الساعدي",
+   "beats": 752,
+   "exact": 409,
+   "root": 409,
+   "near": 559,
+   "near+mel": 509
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "ضوه عيوني ｜ الملا علي الساعدي - استشهاد فاطمة الزهراء (ع)",
+   "beats": 101,
+   "exact": 50,
+   "root": 50,
+   "near": 61,
+   "near+mel": 57
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "ما راح انسى عيونك ｜ الملا علي الساعدي",
+   "beats": 226,
+   "exact": 57,
+   "root": 58,
+   "near": 139,
+   "near+mel": 101
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "مناجاة العشق ｜ الملا علي الساعدي",
+   "beats": 401,
+   "exact": 173,
+   "root": 173,
+   "near": 261,
+   "near+mel": 219
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "#ثورة ｜ الملا علي الساعدي - Video Clip",
+   "beats": 208,
+   "exact": 90,
+   "root": 90,
+   "near": 133,
+   "near+mel": 121
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "ابتي - بوية مادام رايح للابد ｜ الملا علي الساعدي - #محرم_الحرام 1448 هـ",
+   "beats": 638,
+   "exact": 402,
+   "root": 402,
+   "near": 448,
+   "near+mel": 432
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "اجمل انسان ｜ الملا علي الساعدي - افراح شهر شعبان",
+   "beats": 307,
+   "exact": 143,
+   "root": 143,
+   "near": 209,
+   "near+mel": 178
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "اجمل حكاية ｜ الملا علي الساعدي",
+   "beats": 717,
+   "exact": 258,
+   "root": 262,
+   "near": 518,
+   "near+mel": 427
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "اجمل درس ｜ الملا علي الساعدي - مجلس الاطفال",
+   "beats": 457,
+   "exact": 214,
+   "root": 214,
+   "near": 275,
+   "near+mel": 257
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "اجمل فارس ｜ الملا علي الساعدي - #محرم_الحرام 1447 هـ",
+   "beats": 1034,
+   "exact": 574,
+   "root": 574,
+   "near": 700,
+   "near+mel": 661
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "احلى شاب - اهلاً يا اجمل شيء بعيوني ｜ الملا علي الساعدي",
+   "beats": 280,
+   "exact": 105,
+   "root": 107,
+   "near": 236,
+   "near+mel": 199
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "اخر الاضلاع ｜ الملا علي الساعدي - استشهاد الامام الحسن العسكري (ع)",
+   "beats": 344,
+   "exact": 214,
+   "root": 214,
+   "near": 222,
+   "near+mel": 221
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "اخر كلمة ｜ الملا علي الساعدي - استشهاد فاطمة الزهراء (ع)",
+   "beats": 556,
+   "exact": 202,
+   "root": 202,
+   "near": 383,
+   "near+mel": 303
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "اخر هلي ｜ الملا علي الساعدي - #محرم_الحرام 1448 هـ",
+   "beats": 1098,
+   "exact": 84,
+   "root": 1033,
+   "near": 1036,
+   "near+mel": 630
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "اخر ورقة ｜ الملا علي الساعدي - #محرم_الحرام 1447 هـ",
+   "beats": 769,
+   "exact": 310,
+   "root": 310,
+   "near": 446,
+   "near+mel": 387
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "اخلوا سبيله ｜ الملا علي الساعدي - استشهاد الامام الكاظم (ع)",
+   "beats": 231,
+   "exact": 77,
+   "root": 116,
+   "near": 128,
+   "near+mel": 106
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "اعترافات الروح ｜ الملا علي الساعدي",
+   "beats": 355,
+   "exact": 132,
+   "root": 136,
+   "near": 214,
+   "near+mel": 191
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "الحل الوحيد ｜ الملا علي الساعدي",
+   "beats": 77,
+   "exact": 57,
+   "root": 58,
+   "near": 58,
+   "near+mel": 57
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "الحمد لله زينب ｜ الملا علي الساعدي - استشهاد السيدة زينب (ع)",
+   "beats": 409,
+   "exact": 203,
+   "root": 259,
+   "near": 327,
+   "near+mel": 284
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "السيدة العظيمة ｜ الملا علي الساعدي",
+   "beats": 546,
+   "exact": 302,
+   "root": 302,
+   "near": 467,
+   "near+mel": 381
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "الشوق للرضا ｜ الملا علي الساعدي - Video Clip",
+   "beats": 98,
+   "exact": 8,
+   "root": 8,
+   "near": 55,
+   "near+mel": 29
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "الطاهرات ｜ الملا علي الساعدي - Video Clip",
+   "beats": 120,
+   "exact": 84,
+   "root": 84,
+   "near": 98,
+   "near+mel": 94
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "المعركة الاولى ｜ الملا علي الساعدي #محرم_الحرام 1448 هـ",
+   "beats": 702,
+   "exact": 252,
+   "root": 252,
+   "near": 434,
+   "near+mel": 376
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "الموت القادم ｜ الملا علي الساعدي - #محرم_الحرام 1447 هـ",
+   "beats": 271,
+   "exact": 149,
+   "root": 149,
+   "near": 218,
+   "near+mel": 204
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "النار وجت ｜ الملا علي الساعدي - استشهاد فاطمة الزهراء (ع)",
+   "beats": 279,
+   "exact": 156,
+   "root": 164,
+   "near": 273,
+   "near+mel": 230
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "الهادي الامين ｜ الملا علي الساعدي - استشهاد النبي محمد (ص)",
+   "beats": 267,
+   "exact": 114,
+   "root": 114,
+   "near": 161,
+   "near+mel": 148
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "ام الحزن ｜ الملا علي الساعدي - #محرم_الحرام 1448 هـ",
+   "beats": 393,
+   "exact": 115,
+   "root": 166,
+   "near": 257,
+   "near+mel": 205
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "امان ｜ الملا علي الساعدي - استشهاد فاطمة الزهراء (ع)",
+   "beats": 406,
+   "exact": 261,
+   "root": 261,
+   "near": 301,
+   "near+mel": 283
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "انا غديري ｜ الملا علي الساعدي - افراح #عيد_الغدير 1447",
+   "beats": 429,
+   "exact": 55,
+   "root": 55,
+   "near": 199,
+   "near+mel": 156
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "انه وعلي ｜ الملا علي الساعدي",
+   "beats": 809,
+   "exact": 518,
+   "root": 518,
+   "near": 661,
+   "near+mel": 582
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "اه يا لوعة زينب ｜ الملا علي الساعدي",
+   "beats": 587,
+   "exact": 129,
+   "root": 129,
+   "near": 309,
+   "near+mel": 261
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "أنيس أحساسي ｜ الملا علي الساعدي",
+   "beats": 663,
+   "exact": 255,
+   "root": 255,
+   "near": 367,
+   "near+mel": 329
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "باب الحوائج ｜ الملا علي الساعدي - استشهاد الامام الكاظم (ع)",
+   "beats": 700,
+   "exact": 292,
+   "root": 292,
+   "near": 497,
+   "near+mel": 413
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "برقية محرم ｜ الملا علي الساعدي - استقبال #محرم_الحرام",
+   "beats": 440,
+   "exact": 164,
+   "root": 166,
+   "near": 420,
+   "near+mel": 378
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "بطاقتي الشخصية ｜ الملا علي الساعدي - #محرم_الحرام 1448 هـ",
+   "beats": 802,
+   "exact": 636,
+   "root": 710,
+   "near": 748,
+   "near+mel": 723
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "جنازة المسموم ｜ الملا علي الساعدي - استشهاد الامام الكاظم (ع)",
+   "beats": 83,
+   "exact": 45,
+   "root": 45,
+   "near": 50,
+   "near+mel": 45
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "جوهرة بغداد ｜ الملا علي الساعدي - استشهاد الامام الكاظم (ع)",
+   "beats": 583,
+   "exact": 267,
+   "root": 267,
+   "near": 358,
+   "near+mel": 325
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "حكاية جدتي ｜ الملا علي الساعدي",
+   "beats": 330,
+   "exact": 35,
+   "root": 35,
+   "near": 149,
+   "near+mel": 124
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "حلم عيوني ｜ الملا علي الساعدي #اللهم_عجل_لوليك_الفرج",
+   "beats": 404,
+   "exact": 209,
+   "root": 209,
+   "near": 267,
+   "near+mel": 243
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "name": "حن الگلب ｜ الملا علي الساعدي",
+   "beats": 475,
+   "exact": 192,
+   "root": 192,
+   "near": 270,
+   "near+mel": 232
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "أحسب بالهوادج ｜｜ حيدر الفريجي #جديد محرم 1448 #video #views",
+   "beats": 162,
+   "exact": 58,
+   "root": 74,
+   "near": 109,
+   "near+mel": 79
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "ابوجن مات ｜｜ حيدر الفريجي #جديد محرم 1448 #views #video",
+   "beats": 359,
+   "exact": 167,
+   "root": 167,
+   "near": 281,
+   "near+mel": 239
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "الميامين ｜｜ حيدر الفريجي #جديد محرم 1448 #video #views",
+   "beats": 503,
+   "exact": 235,
+   "root": 235,
+   "near": 282,
+   "near+mel": 268
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "حقيقة الحب ｜｜ حيدر الفريجي #جديد محرم 1448 #video #views",
+   "beats": 355,
+   "exact": 124,
+   "root": 124,
+   "near": 178,
+   "near+mel": 156
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "لبيك يافاطمه  ｜｜ حيدر الفريجي #جديد محرم 1448 #video #views",
+   "beats": 211,
+   "exact": 100,
+   "root": 100,
+   "near": 126,
+   "near+mel": 122
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "مشتاكين    ｜｜ حيدر الفريجي #جديد  1448 #video #views",
+   "beats": 276,
+   "exact": 168,
+   "root": 168,
+   "near": 240,
+   "near+mel": 208
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "منين ما اندار اموت  ｜｜ حيدر الفريجي #جديد محرم 1448 #video #views",
+   "beats": 350,
+   "exact": 112,
+   "root": 174,
+   "near": 211,
+   "near+mel": 166
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "وجه الحسين  ｜｜ حيدر الفريجي #جديد # 1448 #views #video",
+   "beats": 344,
+   "exact": 141,
+   "root": 141,
+   "near": 253,
+   "near+mel": 235
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "يا موالين   ｜｜ حيدر الفريجي #جديد محرم 1448 #video #views",
+   "beats": 383,
+   "exact": 172,
+   "root": 174,
+   "near": 244,
+   "near+mel": 207
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "#الحقيقة ｜｜ حيدر الفريجي #جديد2025",
+   "beats": 310,
+   "exact": 188,
+   "root": 188,
+   "near": 208,
+   "near+mel": 196
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "اتلكو زينب  ｜｜ حيدر الفريجي #جديد محرم 1448 #video #views",
+   "beats": 167,
+   "exact": 118,
+   "root": 118,
+   "near": 136,
+   "near+mel": 127
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "الخيمة  الرادود حيدر الفريجي Haider Al Fraiji  عزاء السيدة الرباب ـ بغداد",
+   "beats": 622,
+   "exact": 44,
+   "root": 51,
+   "near": 310,
+   "near+mel": 168
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "الدولة المهدوية ｜｜ حيدر الفريجي ｜｜ محرم ١٤٤٧هـ 2025#جديد",
+   "beats": 253,
+   "exact": 92,
+   "root": 178,
+   "near": 178,
+   "near+mel": 140
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "الرايه الهاشميه ｜｜ حيدر الفريجي ｜｜ 2025_1446هـ #جديد",
+   "beats": 177,
+   "exact": 157,
+   "root": 159,
+   "near": 159,
+   "near+mel": 157
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "الفارك ابوه｜｜#حيدر_الفريجي ｜｜2024_1444ه‍",
+   "beats": 269,
+   "exact": 102,
+   "root": 102,
+   "near": 162,
+   "near+mel": 144
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "المقالات _ الملا حيدر الفريجي _ 2023-1445هـ",
+   "beats": 191,
+   "exact": 44,
+   "root": 89,
+   "near": 103,
+   "near+mel": 90
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "انسي｜｜ حيدر الفريجي #صفر 1447 #جديد2025",
+   "beats": 18,
+   "exact": 0,
+   "root": 3,
+   "near": 3,
+   "near+mel": 3
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "انيس  العاشقين ｜｜ حيدر الفريجي #جديد2026",
+   "beats": 192,
+   "exact": 125,
+   "root": 125,
+   "near": 130,
+   "near+mel": 128
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "ايدي على كلبي ｜｜ حيدر الفريجي محرم الحرام 1447 ه #جديد2025",
+   "beats": 918,
+   "exact": 465,
+   "root": 465,
+   "near": 585,
+   "near+mel": 526
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "أثر｜｜حيدر الفريجي｜｜2024_1445ه‍",
+   "beats": 377,
+   "exact": 139,
+   "root": 139,
+   "near": 166,
+   "near+mel": 151
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "أخاف ｜｜ حيدر الفريجي ｜｜ هيئة لواء زينب عليها السلام 1445هـ",
+   "beats": 653,
+   "exact": 315,
+   "root": 335,
+   "near": 455,
+   "near+mel": 409
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "أعطى و كفى ｜｜ حيدر الفريجي ｜｜2025_1446هـ",
+   "beats": 248,
+   "exact": 96,
+   "root": 96,
+   "near": 189,
+   "near+mel": 170
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "أنتقالاتي｜ #حيدر_الفريجي  ｜ 2024_ 1445ه‍",
+   "beats": 215,
+   "exact": 45,
+   "root": 102,
+   "near": 125,
+   "near+mel": 91
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "بالمقدمة｜｜حيدر الفريجي｜｜ محرم الحرام_١٤٤٦ه‍",
+   "beats": 109,
+   "exact": 35,
+   "root": 61,
+   "near": 61,
+   "near+mel": 55
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "بدأت كربلاء ｜ حيدر الفريجي #جديد2025 Haider Al Fariji ｜ Karbala began",
+   "beats": 360,
+   "exact": 143,
+   "root": 143,
+   "near": 252,
+   "near+mel": 214
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "بقية الله ｜ حيدر الفريجي 2025_1446ه Haider Al Fariji ｜ Baqiat Allah",
+   "beats": 267,
+   "exact": 142,
+   "root": 154,
+   "near": 243,
+   "near+mel": 211
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "بنات الفي ｜  حيدر الفريجي   محرم الحرام #2025_جديد 1447هـ",
+   "beats": 629,
+   "exact": 316,
+   "root": 316,
+   "near": 425,
+   "near+mel": 402
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "تعبانة ｜ حيدر الفريجي #جديد2026 #اكسبلور #video #views",
+   "beats": 627,
+   "exact": 58,
+   "root": 58,
+   "near": 58,
+   "near+mel": 58
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "تعبني الركض ـ ملا حيدر الفريجي Haider Al-Fariji ـ مجالس شهادة الامام علي ع 2023م",
+   "beats": 292,
+   "exact": 56,
+   "root": 56,
+   "near": 239,
+   "near+mel": 162
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "ثالث ابن ｜｜ حيدر الفريجي #جديد2025",
+   "beats": 483,
+   "exact": 147,
+   "root": 147,
+   "near": 277,
+   "near+mel": 252
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "ثم اهتديت ｜｜حيدر الفريجي｜｜2024_1445ه‍",
+   "beats": 285,
+   "exact": 125,
+   "root": 125,
+   "near": 134,
+   "near+mel": 131
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "ثورة المواكب ـ الرادود حيدر الفريجي Haider Al-Fariji ـ محرم 1445 هـ",
+   "beats": 319,
+   "exact": 188,
+   "root": 188,
+   "near": 202,
+   "near+mel": 199
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "حج الشام _ حيدر الفريجي _ ١٤٤٤هـ",
+   "beats": 362,
+   "exact": 70,
+   "root": 70,
+   "near": 157,
+   "near+mel": 141
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "حنا خوالو ｜ حيدر الفريجي ｜ محرم الحرام 1446ه‍",
+   "beats": 85,
+   "exact": 58,
+   "root": 59,
+   "near": 75,
+   "near+mel": 68
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "name": "حنيتلك ｜ حيدر الفريجي ｜ 2024 _ 1445هـ",
+   "beats": 375,
+   "exact": 161,
+   "root": 161,
+   "near": 214,
+   "near+mel": 189
+  },
+  {
+   "reciter": "Husain Al-Akraf",
+   "name": "جابر يا جابر  ｜ الشيخ حسين الأكرف ｜ إصدار توادعنا ｜ محرم 1445 هــ",
+   "beats": 88,
+   "exact": 48,
+   "root": 48,
+   "near": 68,
+   "near+mel": 59
+  },
+  {
+   "reciter": "Husain Al-Akraf",
+   "name": "قل هو ｜ الشيخ حسين الأكرف",
+   "beats": 241,
+   "exact": 105,
+   "root": 105,
+   "near": 196,
+   "near+mel": 172
+  },
+  {
+   "reciter": "Husain Al-Akraf",
+   "name": "لن تمحو ذكرا ｜ الشيخ حسين الأكرف",
+   "beats": 53,
+   "exact": 19,
+   "root": 19,
+   "near": 33,
+   "near+mel": 25
+  },
+  {
+   "reciter": "Husain Al-Akraf",
+   "name": "مو شهر ｜ الشيخ حسين الأكرف",
+   "beats": 114,
+   "exact": 63,
+   "root": 63,
+   "near": 103,
+   "near+mel": 98
+  },
+  {
+   "reciter": "Husain Al-Akraf",
+   "name": "موعد قريب ｜ الشيخ حسين الأكرف",
+   "beats": 233,
+   "exact": 133,
+   "root": 133,
+   "near": 180,
+   "near+mel": 167
+  },
+  {
+   "reciter": "Husain Al-Akraf",
+   "name": "وَ سَارِعُوا  ｜ الشيخ حسين الأكرف",
+   "beats": 316,
+   "exact": 116,
+   "root": 129,
+   "near": 226,
+   "near+mel": 189
+  },
+  {
+   "reciter": "Husain Al-Akraf",
+   "name": "اسمح لي ｜ الشيخ حسين الأكرف ｜ محرم 1446 هـ",
+   "beats": 557,
+   "exact": 242,
+   "root": 242,
+   "near": 316,
+   "near+mel": 294
+  },
+  {
+   "reciter": "Husain Al-Akraf",
+   "name": "الجبين ｜ الشيخ حسين الأكرف ｜ إصدار أي جرح ｜ 1426 هـ",
+   "beats": 274,
+   "exact": 133,
+   "root": 133,
+   "near": 187,
+   "near+mel": 162
+  },
+  {
+   "reciter": "Husain Al-Akraf",
+   "name": "الرأس ｜ الشيخ حسين الأكرف ｜ إصدار أي جرح ｜ 1426 هـ",
+   "beats": 360,
+   "exact": 126,
+   "root": 126,
+   "near": 169,
+   "near+mel": 154
+  },
+  {
+   "reciter": "Husain Al-Akraf",
+   "name": "السهام ｜ الشيخ حسين الأكرف ｜ إصدار أي جرح ｜ 1426 هـ",
+   "beats": 192,
+   "exact": 68,
+   "root": 84,
+   "near": 115,
+   "near+mel": 100
+  },
+  {
+   "reciter": "Husain Al-Akraf",
+   "name": "الضلوع ｜ الشيخ حسين الأكرف ｜ إصدار أي جرح ｜ 1426 هـ",
+   "beats": 179,
+   "exact": 48,
+   "root": 53,
+   "near": 86,
+   "near+mel": 67
+  },
+  {
+   "reciter": "Husain Al-Akraf",
+   "name": "العطش ｜ الشيخ حسين الأكرف ｜ إصدار أي جرح ｜ 1426 هـ",
+   "beats": 45,
+   "exact": 19,
+   "root": 19,
+   "near": 28,
+   "near+mel": 25
+  },
+  {
+   "reciter": "Husain Al-Akraf",
+   "name": "الله يزيدك ｜ الشيخ حسين الأكرف ｜ يوم 16 صفر 1446 هـ",
+   "beats": 245,
+   "exact": 28,
+   "root": 72,
+   "near": 199,
+   "near+mel": 141
+  },
+  {
+   "reciter": "Husain Al-Akraf",
+   "name": "الوحدة ｜ الشيخ حسين الأكرف ｜ إصدار أي جرح ｜ 1426 هـ",
+   "beats": 14,
+   "exact": 1,
+   "root": 1,
+   "near": 8,
+   "near+mel": 7
+  },
+  {
+   "reciter": "Husain Al-Akraf",
+   "name": "انا على العهد ｜ الشيخ حسين الأكرف ｜ 1 محرم 1446هـــ",
+   "beats": 138,
+   "exact": 39,
+   "root": 41,
+   "near": 92,
+   "near+mel": 78
+  },
+  {
+   "reciter": "Husain Al-Akraf",
+   "name": "انشر الراية ｜ الشيخ حسين الأكرف ｜ ليلة 22 صفر 1447 هـــ",
+   "beats": 79,
+   "exact": 0,
+   "root": 0,
+   "near": 0,
+   "near+mel": 0
+  },
+  {
+   "reciter": "Husain Al-Akraf",
+   "name": "آخر طلب ｜ الشيخ حسين الأكرف ｜ ليلة 22 صفر 1447 هـــ",
+   "beats": 22,
+   "exact": 0,
+   "root": 0,
+   "near": 2,
+   "near+mel": 2
+  },
+  {
+   "reciter": "Husain Al-Akraf",
+   "name": "أبدأ بالطف حياتي ｜ الشيخ حسين الأكرف ｜ 2 محرم 1446هـــ",
+   "beats": 428,
+   "exact": 186,
+   "root": 186,
+   "near": 287,
+   "near+mel": 254
+  },
+  {
+   "reciter": "Husain Al-Akraf",
+   "name": "أنا مع الكاظم  ｜ الشيخ حسين الأكرف ｜ 1446هــــ",
+   "beats": 185,
+   "exact": 24,
+   "root": 26,
+   "near": 70,
+   "near+mel": 49
+  },
+  {
+   "reciter": "Husain Al-Akraf",
+   "name": "تعال ｜ الشيخ حسين الأكرف",
+   "beats": 337,
+   "exact": 131,
+   "root": 135,
+   "near": 228,
+   "near+mel": 198
+  },
+  {
+   "reciter": "Husain Al-Akraf",
+   "name": "جاك المهر  ｜ الشيخ حسين الأكرف ｜ محرم 1446 هـ",
+   "beats": 383,
+   "exact": 181,
+   "root": 181,
+   "near": 253,
+   "near+mel": 236
+  },
+  {
+   "reciter": "Husain Al-Akraf",
+   "name": "جراح الشام ｜ الشيخ حسين الأكرف ｜ يوم 20 صفر 1447 هـــ",
+   "beats": 356,
+   "exact": 47,
+   "root": 47,
+   "near": 150,
+   "near+mel": 122
+  },
+  {
+   "reciter": "Husain Al-Akraf",
+   "name": "جيت أشكرك ｜ الشيخ حسين الأكرف ｜ يوم ٢٠ صفر ١٤٤٨ هـ",
+   "beats": 439,
+   "exact": 135,
+   "root": 135,
+   "near": 225,
+   "near+mel": 193
+  },
+  {
+   "reciter": "Husain Al-Akraf",
+   "name": "حبيبي حسين ｜ الشيخ حسين الأكرف",
+   "beats": 244,
+   "exact": 62,
+   "root": 73,
+   "near": 116,
+   "near+mel": 96
+  },
+  {
+   "reciter": "Husain Al-Akraf",
+   "name": "حلم الأنبياء ｜ الشيخ حسين الأكرف",
+   "beats": 352,
+   "exact": 165,
+   "root": 171,
+   "near": 225,
+   "near+mel": 203
+  },
+  {
+   "reciter": "Nazar Al-Qatari",
+   "name": "اشقروا خدام أبو الأكبر ｜ أداء استثنائي ｜ Nazar Al Qatari ｜ New ｜ جديد",
+   "beats": 288,
+   "exact": 166,
+   "root": 166,
+   "near": 256,
+   "near+mel": 221
+  },
+  {
+   "reciter": "Nazar Al-Qatari",
+   "name": "جديد - زلزال وادي كربلاء ｜ The Earthquake of the valley of Karbala",
+   "beats": 252,
+   "exact": 82,
+   "root": 82,
+   "near": 179,
+   "near+mel": 165
+  },
+  {
+   "reciter": "Nazar Al-Qatari",
+   "name": "جديد ｜ NEW ｜ احنا انصارك يا بو اليمه ｜ We Are Your Supporters ｜ نزار القطري ｜ مقاطع الذكاء：أمير ياسر",
+   "beats": 189,
+   "exact": 118,
+   "root": 118,
+   "near": 123,
+   "near+mel": 121
+  },
+  {
+   "reciter": "Nazar Al-Qatari",
+   "name": "جديد ｜ NEW ｜ خليني أخدم كل سنة ｜ نزار القطري ｜ Let me serve you every year ｜ Nazar Al Qatari",
+   "beats": 157,
+   "exact": 87,
+   "root": 87,
+   "near": 143,
+   "near+mel": 125
+  },
+  {
+   "reciter": "Nazar Al-Qatari",
+   "name": "يالماشين ارحموني ｜ نزار القطري ｜ English subtitle ｜ Nazar Al Qatari",
+   "beats": 255,
+   "exact": 122,
+   "root": 122,
+   "near": 211,
+   "near+mel": 192
+  },
+  {
+   "reciter": "Nazar Al-Qatari",
+   "name": "The Shia Voice, Season one, Abbas ali Muraj, Nazar Al Qatari",
+   "beats": 10,
+   "exact": 0,
+   "root": 0,
+   "near": 9,
+   "near+mel": 4
+  },
+  {
+   "reciter": "Nazar Al-Qatari",
+   "name": "The Shia Voice, Season one, Mohsen Abbas Shah, Nazar Al Qatari",
+   "beats": 18,
+   "exact": 4,
+   "root": 4,
+   "near": 6,
+   "near+mel": 6
+  },
+  {
+   "reciter": "Nazar Al-Qatari",
+   "name": "The Shia Voice, Season one, Sayed Ali reza Bokhari, Nazar Al Qatari",
+   "beats": 16,
+   "exact": 1,
+   "root": 1,
+   "near": 6,
+   "near+mel": 3
+  },
+  {
+   "reciter": "Nazar Al-Qatari",
+   "name": "The Shia Voice, Season one, Sayyed Montazar Mahdi, Nazar Al Qatari",
+   "beats": 31,
+   "exact": 6,
+   "root": 6,
+   "near": 23,
+   "near+mel": 13
+  },
+  {
+   "reciter": "Nazar Al-Qatari",
+   "name": "Yeppi Ay ｜ یپي آي I كوثر نزار القطري ｜ Kawthar Nazar Al Qatari",
+   "beats": 247,
+   "exact": 163,
+   "root": 163,
+   "near": 163,
+   "near+mel": 163
+  },
+  {
+   "reciter": "Nazar Al-Qatari",
+   "name": "الله ربي ｜ سفينة النجاة ｜ نزار القطري ｜ The Ark of Salvation ｜ Nazar Al Qatari",
+   "beats": 346,
+   "exact": 284,
+   "root": 284,
+   "near": 288,
+   "near+mel": 286
+  },
+  {
+   "reciter": "Nazar Al-Qatari",
+   "name": "الله يا حامي الشريعة ｜ نزار القطري ｜ رائعة للصغار ｜ Nazar Al Qatari",
+   "beats": 230,
+   "exact": 72,
+   "root": 72,
+   "near": 151,
+   "near+mel": 129
+  },
+  {
+   "reciter": "Nazar Al-Qatari",
+   "name": "المهد خالي ｜ حزينة جداً ｜ نزار القطري ｜ أبو كرار البدراوي",
+   "beats": 627,
+   "exact": 376,
+   "root": 388,
+   "near": 520,
+   "near+mel": 394
+  },
+  {
+   "reciter": "Nazar Al-Qatari",
+   "name": "امرأة محجبة ｜ قصيدة حزينة جداً ｜ زن محجوب ｜ نزار القطري ｜ فاطمية ｜ بسيار محزون",
+   "beats": 52,
+   "exact": 41,
+   "root": 41,
+   "near": 47,
+   "near+mel": 43
+  },
+  {
+   "reciter": "Nazar Al-Qatari",
+   "name": "اولُهُم محمدٌ (بدون موسيقى) ｜ نزار القطري ｜ Nazar Al Qatari",
+   "beats": 488,
+   "exact": 365,
+   "root": 365,
+   "near": 369,
+   "near+mel": 365
+  },
+  {
+   "reciter": "Nazar Al-Qatari",
+   "name": "اولُهُم محمدٌ (بموسيقى) ｜ نزار القطري ｜ Nazar Al Qatari",
+   "beats": 467,
+   "exact": 334,
+   "root": 334,
+   "near": 340,
+   "near+mel": 336
+  },
+  {
+   "reciter": "Nazar Al-Qatari",
+   "name": "آية الله ｜ نزار القطري وسيد محمد الحسيني ｜ رائعة في حق أمير المؤمنين ｜ Nazar Al Qatari ｜ سلطان النجف",
+   "beats": 1,
+   "exact": 0,
+   "root": 0,
+   "near": 0,
+   "near+mel": 0
+  },
+  {
+   "reciter": "Nazar Al-Qatari",
+   "name": "أشهد أن عليا ولي الله ｜ نزار القطري ｜ Ali Wali Allah ｜ Nazar Al Qatari",
+   "beats": 416,
+   "exact": 196,
+   "root": 196,
+   "near": 277,
+   "near+mel": 246
+  },
+  {
+   "reciter": "Nazar Al-Qatari",
+   "name": "أميرة قم ｜ الرادود نزار القطري ｜ The princess of Qom",
+   "beats": 233,
+   "exact": 147,
+   "root": 147,
+   "near": 197,
+   "near+mel": 178
+  },
+  {
+   "reciter": "Nazar Al-Qatari",
+   "name": "أنا الحسيني ｜ نزار القطري ｜ Ana Al Hussaini ｜ Nazar Alqatari",
+   "beats": 253,
+   "exact": 110,
+   "root": 110,
+   "near": 146,
+   "near+mel": 137
+  },
+  {
+   "reciter": "Nazar Al-Qatari",
+   "name": "تاج سرم ｜ عربي، فارسي، آذري، لُري ｜ عزاء الزهراء عليها السلام ｜ نزار القطري",
+   "beats": 198,
+   "exact": 86,
+   "root": 86,
+   "near": 140,
+   "near+mel": 101
+  },
+  {
+   "reciter": "Nazar Al-Qatari",
+   "name": "تخميس قصيدة لا عذب الله ｜ نزار القطري ｜ A beautiful Poem about Imam Ali as ｜ Nazar Al Qatari",
+   "beats": 263,
+   "exact": 0,
+   "root": 82,
+   "near": 115,
+   "near+mel": 67
+  },
+  {
+   "reciter": "Nazar Al-Qatari",
+   "name": "حجنجلي بجنجلي ｜ Hajanjali, Bajanjali ｜ Nazar Al Qatari ｜ نزار القطري",
+   "beats": 172,
+   "exact": 48,
+   "root": 48,
+   "near": 121,
+   "near+mel": 93
+  },
+  {
+   "reciter": "Nazar Al-Qatari",
+   "name": "حجنجلي بدون موسيقى ｜ نزار القطري ｜ Hajanjali without music ｜ Nazar Al Qatari",
+   "beats": 191,
+   "exact": 52,
+   "root": 52,
+   "near": 116,
+   "near+mel": 89
+  },
+  {
+   "reciter": "Saleh Al-Durazi",
+   "name": "آخر شمعة ｜ صالح الدرازي ｜ محرم 1447 هـ",
+   "beats": 481,
+   "exact": 276,
+   "root": 276,
+   "near": 298,
+   "near+mel": 291
+  },
+  {
+   "reciter": "Saleh Al-Durazi",
+   "name": "اويلاه يكربله ｜ الرادود صالح الدرازي",
+   "beats": 246,
+   "exact": 68,
+   "root": 68,
+   "near": 121,
+   "near+mel": 107
+  },
+  {
+   "reciter": "Saleh Al-Durazi",
+   "name": "ذكريات والدي ｜ صالح الدرازي ｜ محرم 1447 هـ",
+   "beats": 230,
+   "exact": 96,
+   "root": 105,
+   "near": 119,
+   "near+mel": 110
+  },
+  {
+   "reciter": "Saleh Al-Durazi",
+   "name": "زينب آنه زينب ｜ الرادود صالح الدرازي",
+   "beats": 217,
+   "exact": 85,
+   "root": 85,
+   "near": 121,
+   "near+mel": 110
+  },
+  {
+   "reciter": "Saleh Al-Durazi",
+   "name": "شيعوا الشمس l الرادود صالح الدرازي - 2025",
+   "beats": 468,
+   "exact": 162,
+   "root": 172,
+   "near": 243,
+   "near+mel": 209
+  },
+  {
+   "reciter": "Saleh Al-Durazi",
+   "name": "صوت العقيلة ｜ صالح الدرازي 2025 ( من جسمه طاح اعله الترايب فاح عطر الصبر )",
+   "beats": 292,
+   "exact": 113,
+   "root": 121,
+   "near": 144,
+   "near+mel": 133
+  },
+  {
+   "reciter": "Saleh Al-Durazi",
+   "name": "عِدكم العباس ｜ الرادود صالح الدرازي ｜ محرم 1447 هـ",
+   "beats": 460,
+   "exact": 129,
+   "root": 129,
+   "near": 222,
+   "near+mel": 194
+  },
+  {
+   "reciter": "Saleh Al-Durazi",
+   "name": "قال الراوي ｜ الرادود صالح الدرازي ｜ محرم 1447 هـ",
+   "beats": 205,
+   "exact": 104,
+   "root": 108,
+   "near": 115,
+   "near+mel": 109
+  },
+  {
+   "reciter": "Saleh Al-Durazi",
+   "name": "قدر المستطاع ｜ صالح الدرازي ｜ محرم 1447 هـ",
+   "beats": 316,
+   "exact": 116,
+   "root": 116,
+   "near": 185,
+   "near+mel": 159
+  },
+  {
+   "reciter": "Saleh Al-Durazi",
+   "name": "مُسافرٌ فيكِ ｜ صالح الدرازي 2026",
+   "beats": 155,
+   "exact": 44,
+   "root": 44,
+   "near": 68,
+   "near+mel": 55
+  },
+  {
+   "reciter": "Saleh Al-Durazi",
+   "name": "أهل الجود ｜ صالح الدرازي ｜ عيد الفطر 2023",
+   "beats": 422,
+   "exact": 81,
+   "root": 81,
+   "near": 221,
+   "near+mel": 197
+  },
+  {
+   "reciter": "Hussein Al-Miqdad",
+   "name": "HSEIN EL MOKDAD (offocial audio✅)حسين الشيخ المقداد-يا غايب-",
+   "beats": 44,
+   "exact": 15,
+   "root": 15,
+   "near": 24,
+   "near+mel": 19
+  },
+  {
+   "reciter": "Hussein Al-Miqdad",
+   "name": "HSEIN EL MOKDAD(official audio✅)حسين الشيخ المقداد-رشّوا الورد-",
+   "beats": 122,
+   "exact": 71,
+   "root": 71,
+   "near": 93,
+   "near+mel": 84
+  },
+  {
+   "reciter": "Hussein Al-Miqdad",
+   "name": "HSEIN EL MOKDAD(official audio✅)حسين الشيخ المقداد-يا خسارة زينة الرجال-",
+   "beats": 207,
+   "exact": 102,
+   "root": 102,
+   "near": 147,
+   "near+mel": 135
+  },
+  {
+   "reciter": "Hussein Al-Miqdad",
+   "name": "Hsein el Mokdad(✅official audio)حسين الشيخ المقداد- يا حسرة",
+   "beats": 249,
+   "exact": 114,
+   "root": 116,
+   "near": 163,
+   "near+mel": 148
+  },
+  {
+   "reciter": "Hussein Al-Miqdad",
+   "name": "Hsein el Mokdad(✅official audio)حسين الشيخ المقداد.حلمي البعيد💔",
+   "beats": 117,
+   "exact": 31,
+   "root": 31,
+   "near": 51,
+   "near+mel": 45
+  },
+  {
+   "reciter": "Hussein Al-Miqdad",
+   "name": "Hsein el mokdad (✅official audio)حسين الشيخ المقداد",
+   "beats": 210,
+   "exact": 94,
+   "root": 94,
+   "near": 107,
+   "near+mel": 101
+  },
+  {
+   "reciter": "Hussein Al-Miqdad",
+   "name": "Hsein el mokdad(✅official audio)حسين الشيخ المقداد⧸حلم الماضي🖤",
+   "beats": 235,
+   "exact": 124,
+   "root": 124,
+   "near": 173,
+   "near+mel": 154
+  },
+  {
+   "reciter": "Hussein Al-Miqdad",
+   "name": "HSEIN EL MOKDAD(official audio✅)حسين الشيخ المقداد (allah maak-الله معك)",
+   "beats": 202,
+   "exact": 101,
+   "root": 101,
+   "near": 129,
+   "near+mel": 119
+  },
+  {
+   "reciter": "Hussein Al-Miqdad",
+   "name": "Hsein El Mokdad(official audio✅)حسين الشيخ المقداد(عريس عريس)",
+   "beats": 170,
+   "exact": 65,
+   "root": 65,
+   "near": 89,
+   "near+mel": 80
+  },
+  {
+   "reciter": "Sayyed Salam Al-Husseini",
+   "name": "باب الساعات ｜ سيد سلام الحسيني [ شهادة مولاتي زينب الكبرى 1446 هجري ]",
+   "beats": 540,
+   "exact": 241,
+   "root": 241,
+   "near": 437,
+   "near+mel": 358
+  },
+  {
+   "reciter": "Sayyed Salam Al-Husseini",
+   "name": "ثاري الهجر ذباح ｜  سيد سلام الحسيني",
+   "beats": 920,
+   "exact": 335,
+   "root": 335,
+   "near": 588,
+   "near+mel": 492
+  },
+  {
+   "reciter": "Sayyed Salam Al-Husseini",
+   "name": "شيعة علي منصورة ｜ سيد سلام الحسيني",
+   "beats": 199,
+   "exact": 164,
+   "root": 164,
+   "near": 173,
+   "near+mel": 171
+  },
+  {
+   "reciter": "Sayyed Salam Al-Husseini",
+   "name": "غريبة هالحكاية ｜ سيد سلام الحسيني",
+   "beats": 566,
+   "exact": 211,
+   "root": 239,
+   "near": 313,
+   "near+mel": 283
+  },
+  {
+   "reciter": "Adel Al-Kinani",
+   "name": "قصيدة المشاية عادل الكناني｜شد حيلك｜محرم 1444هجري",
+   "beats": 347,
+   "exact": 272,
+   "root": 272,
+   "near": 304,
+   "near+mel": 288
+  },
+  {
+   "reciter": "Adel Al-Kinani",
+   "name": "شفتك احلى ثياب لابس ياعراق ｜ الرادود احمد جابر الشرع ｜ الرادود عادل الكناني",
+   "beats": 434,
+   "exact": 301,
+   "root": 301,
+   "near": 319,
+   "near+mel": 307
+  },
+  {
+   "reciter": "Murtadha Harb",
+   "name": "شهر الحزن قادم｜ مرتضى حرب｜ استقبال محرم",
+   "beats": 618,
+   "exact": 529,
+   "root": 529,
+   "near": 529,
+   "near+mel": 529
+  },
+  {
+   "reciter": "Murtadha Harb",
+   "name": "مرتضى حرب  ｜ يالماشي لبعيد ｜ جديد2025",
+   "beats": 393,
+   "exact": 293,
+   "root": 293,
+   "near": 328,
+   "near+mel": 310
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "اخر صفر ｜ حيدر البياتي النجفي ｜ 1448 هـ",
+   "beats": 1442,
+   "exact": 585,
+   "root": 585,
+   "near": 873,
+   "near+mel": 754
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "اسمع يعباس",
+   "beats": 674,
+   "exact": 457,
+   "root": 457,
+   "near": 531,
+   "near+mel": 518
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "اشتكي احزاني ｜ حيدر البياتي النجفي 1448 هـ",
+   "beats": 869,
+   "exact": 340,
+   "root": 343,
+   "near": 568,
+   "near+mel": 465
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "انتِ لو مو انتِ زينب ｜ حيدر البياتي النجفي ｜ #محرم  1448 هـ",
+   "beats": 1034,
+   "exact": 368,
+   "root": 368,
+   "near": 595,
+   "near+mel": 515
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "تروي لنا اسماء ｜ حيدر البياتي النجفي 1448 هـ",
+   "beats": 1182,
+   "exact": 448,
+   "root": 451,
+   "near": 700,
+   "near+mel": 602
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "زاير علي ｜ حيدر البياتي 1444 هـ",
+   "beats": 1033,
+   "exact": 558,
+   "root": 558,
+   "near": 846,
+   "near+mel": 757
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "سفره إلى الله ｜ سألنه الكرة الارضية ｜ حيدر البياتي 1444 هـ",
+   "beats": 742,
+   "exact": 409,
+   "root": 409,
+   "near": 679,
+   "near+mel": 591
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "قائد الجيش الإلهي ｜ حيدر البياتي 1445 هـ",
+   "beats": 475,
+   "exact": 212,
+   "root": 212,
+   "near": 317,
+   "near+mel": 294
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "من هو العباس ｜ حيدر البياتي 1444 هـ",
+   "beats": 736,
+   "exact": 264,
+   "root": 264,
+   "near": 610,
+   "near+mel": 473
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "وين يروح ｜ حيدر البياتي النجفي 1448 هـ",
+   "beats": 1215,
+   "exact": 476,
+   "root": 476,
+   "near": 848,
+   "near+mel": 700
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "يارفيدة الأسلمية ｜ حيدر البياتي النجفي 1447 هـ",
+   "beats": 1272,
+   "exact": 240,
+   "root": 409,
+   "near": 814,
+   "near+mel": 565
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "ابكي غريبا ⧸⧸ الرادود حيدر البياتي",
+   "beats": 299,
+   "exact": 80,
+   "root": 130,
+   "near": 198,
+   "near+mel": 162
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "ابويه رحل ｜ حيدر البياتي النجفي ｜ محرم 1448 هـ",
+   "beats": 719,
+   "exact": 371,
+   "root": 373,
+   "near": 497,
+   "near+mel": 453
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "احلى من العسل ｜ حيدر البياتي ｜ لطميات محرم 1447 هـ",
+   "beats": 403,
+   "exact": 170,
+   "root": 189,
+   "near": 296,
+   "near+mel": 244
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "اختيارك راقي ｜ حيدر البياتي النجفي ｜ شهادة ام البنين ع 1448 هـ",
+   "beats": 1032,
+   "exact": 614,
+   "root": 614,
+   "near": 811,
+   "near+mel": 715
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "اخذني الهواك ｜ حيدر البياتي النجفي 1448 هـ",
+   "beats": 426,
+   "exact": 197,
+   "root": 213,
+   "near": 262,
+   "near+mel": 246
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "اخر وداع ｜ حيدر البياتي النجفي ｜ لطميات محرم 1448 هـ",
+   "beats": 1193,
+   "exact": 322,
+   "root": 477,
+   "near": 607,
+   "near+mel": 480
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "ادبني ربي ｜ حيدر البياتي 1447 هـ",
+   "beats": 293,
+   "exact": 140,
+   "root": 141,
+   "near": 176,
+   "near+mel": 161
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "اذان رافضي ｜ مشاية الكاظمية ｜ حيدر البياتي 1447هـ",
+   "beats": 506,
+   "exact": 175,
+   "root": 175,
+   "near": 267,
+   "near+mel": 247
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "اربع جراحات ｜ حيدر البياتي النجفي 1448 هـ",
+   "beats": 947,
+   "exact": 384,
+   "root": 387,
+   "near": 582,
+   "near+mel": 520
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "اسرع من الصوت ｜ حيدر البياتي ｜ يوم السابع - لطميات محرم 1447 هـ",
+   "beats": 358,
+   "exact": 173,
+   "root": 173,
+   "near": 228,
+   "near+mel": 200
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "اسمع يعباس ｜ حيدر البياتي النجفي ｜ لطميات محرم 1448 هـ",
+   "beats": 665,
+   "exact": 457,
+   "root": 457,
+   "near": 526,
+   "near+mel": 514
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "اعد سلامك  ｜ حيدر البياتي 1447 هـ",
+   "beats": 750,
+   "exact": 473,
+   "root": 514,
+   "near": 672,
+   "near+mel": 595
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "اغلى شي عندي ｜ حيدر البياتي 1447 هـ",
+   "beats": 118,
+   "exact": 40,
+   "root": 40,
+   "near": 86,
+   "near+mel": 77
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "اقرأ ياعلي ｜ حيدر البياتي النجفي ｜ محرم 1448 هـ",
+   "beats": 877,
+   "exact": 517,
+   "root": 517,
+   "near": 793,
+   "near+mel": 722
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "الحر الشيعي ｜ حيدر البياتي 1447 هـ",
+   "beats": 300,
+   "exact": 75,
+   "root": 75,
+   "near": 137,
+   "near+mel": 103
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "الصداره ｜ حيدر البياتي 1447 هـ",
+   "beats": 533,
+   "exact": 248,
+   "root": 248,
+   "near": 355,
+   "near+mel": 317
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "الطف مستمر  ｜ حيدر البياتي النجفي ｜ محرم 1448 هـ",
+   "beats": 323,
+   "exact": 187,
+   "root": 187,
+   "near": 236,
+   "near+mel": 217
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "اللهم ارزقني الاشتياق  ｜ حيدر البياتي النجفي 1448 هـ",
+   "beats": 1224,
+   "exact": 455,
+   "root": 455,
+   "near": 746,
+   "near+mel": 652
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "انه المحسن  ｜ حيدر البياتي النجفي 1448 هـ",
+   "beats": 1015,
+   "exact": 455,
+   "root": 455,
+   "near": 627,
+   "near+mel": 558
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "انه جنة ｜ حيدر البياتي 1447 هـ",
+   "beats": 731,
+   "exact": 324,
+   "root": 324,
+   "near": 435,
+   "near+mel": 388
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "اين انا من صاحب الزمان ｜ حيدر البياتي 1447 هـ",
+   "beats": 223,
+   "exact": 49,
+   "root": 49,
+   "near": 118,
+   "near+mel": 91
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "أربع نساء ｜ حيدر البياتي النجفي 1448 هـ",
+   "beats": 994,
+   "exact": 451,
+   "root": 451,
+   "near": 623,
+   "near+mel": 553
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "أرحم عقول الناس ｜ مواليد شعبان ｜ حيدر البياتي 1447 هـ",
+   "beats": 328,
+   "exact": 221,
+   "root": 221,
+   "near": 259,
+   "near+mel": 255
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "باب الطف الاول ｜ حيدر البياتي النجفي ｜ لطميات محرم 1448 هـ",
+   "beats": 708,
+   "exact": 416,
+   "root": 416,
+   "near": 496,
+   "near+mel": 466
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "بدمعتي على الناگه ｜ حيدر البياتي النجفي ｜ لطميات محرم 1448 هـ",
+   "beats": 426,
+   "exact": 67,
+   "root": 67,
+   "near": 185,
+   "near+mel": 136
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "بسملة الطف ｜ حيدر البياتي ｜ لطميات محرم 1447 هـ",
+   "beats": 236,
+   "exact": 181,
+   "root": 181,
+   "near": 182,
+   "near+mel": 182
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "بيض الله وجوهكم اهل المواكب ｜ حيدر البياتي النجفي ｜ 1448 هـ",
+   "beats": 205,
+   "exact": 133,
+   "root": 133,
+   "near": 140,
+   "near+mel": 138
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "جعفر الصادق عليه السلام ｜ حيدر البياتي النجفي 1447 هـ",
+   "beats": 526,
+   "exact": 176,
+   "root": 192,
+   "near": 274,
+   "near+mel": 235
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "جمال الله ｜ حيدر البياتي ｜ لطميات محرم 1447 هـ",
+   "beats": 555,
+   "exact": 417,
+   "root": 417,
+   "near": 490,
+   "near+mel": 460
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "حبيبتي رقية ｜ مواليد شعبان ｜ حيدر البياتي 1447 هـ ⧸ 2026 م",
+   "beats": 335,
+   "exact": 137,
+   "root": 137,
+   "near": 212,
+   "near+mel": 192
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "name": "حيدر حيدر ｜ ساقي الكوثر ｜ حيدر البياتي 1447 هـ",
+   "beats": 296,
+   "exact": 146,
+   "root": 146,
+   "near": 155,
+   "near+mel": 154
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "سَلُوني - علي بوحمد Salooni - Ali Bouhamad",
+   "beats": 261,
+   "exact": 74,
+   "root": 74,
+   "near": 163,
+   "near+mel": 124
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "هو الحسين - علي بوحمد",
+   "beats": 533,
+   "exact": 128,
+   "root": 128,
+   "near": 260,
+   "near+mel": 226
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "اذن الدخول - علي بوحمد",
+   "beats": 614,
+   "exact": 65,
+   "root": 65,
+   "near": 265,
+   "near+mel": 217
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "افتح أبوابك - علي بوحمد ｜ Open your doors - Ali Bouhamad",
+   "beats": 193,
+   "exact": 23,
+   "root": 23,
+   "near": 76,
+   "near+mel": 66
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "الأربعين - علي بوحمد",
+   "beats": 209,
+   "exact": 22,
+   "root": 81,
+   "near": 84,
+   "near+mel": 51
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "الكلمة الأخيرة - علي بوحمد",
+   "beats": 154,
+   "exact": 69,
+   "root": 69,
+   "near": 102,
+   "near+mel": 95
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "الله ياحامي الشريعة - علي بوحمد",
+   "beats": 233,
+   "exact": 145,
+   "root": 145,
+   "near": 171,
+   "near+mel": 155
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "النفس تبكي - علي بوحمد ｜ The soul weeps - Ali Bouhamad",
+   "beats": 164,
+   "exact": 47,
+   "root": 47,
+   "near": 100,
+   "near+mel": 92
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "آخر كلام - علي بوحمد",
+   "beats": 416,
+   "exact": 160,
+   "root": 160,
+   "near": 195,
+   "near+mel": 181
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "آية العفة - علي بوحمد ｜  Verse of Chastity - Ali Bouhamad",
+   "beats": 254,
+   "exact": 25,
+   "root": 25,
+   "near": 149,
+   "near+mel": 114
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "أبا عبدالله - علي بوحمد",
+   "beats": 291,
+   "exact": 48,
+   "root": 48,
+   "near": 143,
+   "near+mel": 116
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "أتمسك - علي بوحمد",
+   "beats": 161,
+   "exact": 44,
+   "root": 56,
+   "near": 99,
+   "near+mel": 82
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "أصول الدين - علي بوحمد",
+   "beats": 172,
+   "exact": 52,
+   "root": 52,
+   "near": 108,
+   "near+mel": 90
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "أعظم عريسين - علي بوحمد",
+   "beats": 146,
+   "exact": 39,
+   "root": 39,
+   "near": 62,
+   "near+mel": 56
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "أول مره أودعك - علي بوحمد",
+   "beats": 389,
+   "exact": 160,
+   "root": 160,
+   "near": 261,
+   "near+mel": 221
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "إحساس آدم - علي بوحمد ｜  Adam’s Guilt - Ali Bouhamad",
+   "beats": 286,
+   "exact": 139,
+   "root": 143,
+   "near": 194,
+   "near+mel": 182
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "إمشي - علي بوحمد ｜ Walk - Ali Bouhamad",
+   "beats": 146,
+   "exact": 60,
+   "root": 60,
+   "near": 108,
+   "near+mel": 100
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "بالطيف اجاني - علي بوحمد",
+   "beats": 694,
+   "exact": 157,
+   "root": 157,
+   "near": 509,
+   "near+mel": 468
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "بنتك رقية - علي بوحمد",
+   "beats": 274,
+   "exact": 95,
+   "root": 97,
+   "near": 133,
+   "near+mel": 118
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "بيدي وردة - I Hold A Flower  ｜ مهدي بوحمد - يوسف بوحمد - حسين بوحمد",
+   "beats": 119,
+   "exact": 54,
+   "root": 80,
+   "near": 80,
+   "near+mel": 64
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "بيض الله لك الوجه - علي بوحمد ｜ Luminous Faces - Ali Bouhamad",
+   "beats": 232,
+   "exact": 72,
+   "root": 73,
+   "near": 123,
+   "near+mel": 106
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "بين الخيم والمشرعة - علي بوحمد",
+   "beats": 382,
+   "exact": 138,
+   "root": 148,
+   "near": 210,
+   "near+mel": 176
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "بين حسين والعباس - علي بوحمد",
+   "beats": 160,
+   "exact": 104,
+   "root": 104,
+   "near": 109,
+   "near+mel": 107
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "تتمنه روحي - علي بوحمد",
+   "beats": 434,
+   "exact": 128,
+   "root": 128,
+   "near": 296,
+   "near+mel": 252
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "تركت الخلق - علي بوحمد",
+   "beats": 171,
+   "exact": 20,
+   "root": 26,
+   "near": 70,
+   "near+mel": 52
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "حبيبي الأولي - علي بوحمد ｜ My First Love - Ali Bouhamad",
+   "beats": 155,
+   "exact": 108,
+   "root": 108,
+   "near": 110,
+   "near+mel": 108
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "حبيبي الإلهي - علي بوحمد ｜  My Divine Beloved  - Ali Bouhamad",
+   "beats": 420,
+   "exact": 91,
+   "root": 91,
+   "near": 184,
+   "near+mel": 149
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "حسين هل تسمعنا - علي بوحمد",
+   "beats": 238,
+   "exact": 72,
+   "root": 74,
+   "near": 130,
+   "near+mel": 104
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "حكاية - علي بوحمد ｜ The Story - Ali Bouhamad",
+   "beats": 75,
+   "exact": 7,
+   "root": 7,
+   "near": 27,
+   "near+mel": 19
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "حياة و موت - علي بوحمد ｜ Life & Death - Ali Bouhamad",
+   "beats": 196,
+   "exact": 76,
+   "root": 77,
+   "near": 122,
+   "near+mel": 113
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "حيدر ياعلي - علي بوحمد ｜  Haidar Ya Ali - Ali Bouhamad",
+   "beats": 99,
+   "exact": 60,
+   "root": 60,
+   "near": 83,
+   "near+mel": 77
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "لا تونين - علي بوحمد",
+   "beats": 155,
+   "exact": 69,
+   "root": 69,
+   "near": 110,
+   "near+mel": 94
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "name": "منامٌ كالحقيقة - علي بوحمد",
+   "beats": 546,
+   "exact": 235,
+   "root": 235,
+   "near": 291,
+   "near+mel": 282
+  },
+  {
+   "reciter": "Abather Al-Halwachi",
+   "name": "المظلة العجيبة ｜ أباذر الحلواجي وابنه سلمان - محرم 1447",
+   "beats": 259,
+   "exact": 118,
+   "root": 124,
+   "near": 156,
+   "near+mel": 146
+  },
+  {
+   "reciter": "Abather Al-Halwachi",
+   "name": "زلزال - أباذر الحلواجي ｜ محرم 1447 - 2025",
+   "beats": 261,
+   "exact": 83,
+   "root": 83,
+   "near": 117,
+   "near+mel": 104
+  },
+  {
+   "reciter": "Abather Al-Halwachi",
+   "name": "عزاء الملائكة - محرم 1448 أباذر الحلواجي وسلمان الحلواجي",
+   "beats": 248,
+   "exact": 120,
+   "root": 120,
+   "near": 161,
+   "near+mel": 150
+  },
+  {
+   "reciter": "Abather Al-Halwachi",
+   "name": "هزة أرضية، كربلائية ｜ أباذر الحلواجي 7 محرم 1447",
+   "beats": 477,
+   "exact": 251,
+   "root": 251,
+   "near": 338,
+   "near+mel": 312
+  },
+  {
+   "reciter": "Abather Al-Halwachi",
+   "name": "احتفال في المستشفى - ناصفة حلاوة ｜ أباذر الحلواجي والطفل سلمان",
+   "beats": 427,
+   "exact": 297,
+   "root": 297,
+   "near": 297,
+   "near+mel": 297
+  },
+  {
+   "reciter": "Abather Al-Halwachi",
+   "name": "استجرتُ بك ｜ انشودة خاشعة في تأدية مناسك الحج 1444 هـ - أباذر الحلواجي",
+   "beats": 197,
+   "exact": 86,
+   "root": 90,
+   "near": 132,
+   "near+mel": 120
+  },
+  {
+   "reciter": "Abather Al-Halwachi",
+   "name": "الأذان والإقامة ｜ بلحن جديد - أباذر الحلواجي  Azan & Iqamah",
+   "beats": 293,
+   "exact": 180,
+   "root": 180,
+   "near": 218,
+   "near+mel": 206
+  },
+  {
+   "reciter": "Abather Al-Halwachi",
+   "name": "الصلاة على النبي محمد (ص) ｜ الحاج أباذر الحلواجي - Salawat upon Muhammad (PBUH)",
+   "beats": 102,
+   "exact": 48,
+   "root": 48,
+   "near": 52,
+   "near+mel": 50
+  },
+  {
+   "reciter": "Abather Al-Halwachi",
+   "name": "المولود الجديد ｜ أباذر الحلواجي - محرم 1445هـ - رباه مدد",
+   "beats": 270,
+   "exact": 143,
+   "root": 143,
+   "near": 163,
+   "near+mel": 159
+  },
+  {
+   "reciter": "Abather Al-Halwachi",
+   "name": "انشودة روحانية في الحج - بلغني مناي - أباذر الحلواجي",
+   "beats": 243,
+   "exact": 97,
+   "root": 97,
+   "near": 154,
+   "near+mel": 128
+  },
+  {
+   "reciter": "Abather Al-Halwachi",
+   "name": "أجمل خبر ｜ أباذر الحلواجي - تغاريد الفرح 11 - جديد 2026",
+   "beats": 324,
+   "exact": 160,
+   "root": 160,
+   "near": 215,
+   "near+mel": 212
+  },
+  {
+   "reciter": "Abather Al-Halwachi",
+   "name": "أحبك .. يا حسين ｜ أباذر الحلواجي - تغاريد الفرح 11 - جديد 2026",
+   "beats": 277,
+   "exact": 169,
+   "root": 187,
+   "near": 220,
+   "near+mel": 205
+  },
+  {
+   "reciter": "Abather Al-Halwachi",
+   "name": "أربعة أيمة ｜ أباذر الحلواجي وأبنائه عمار - مقداد - سلمان",
+   "beats": 316,
+   "exact": 106,
+   "root": 106,
+   "near": 213,
+   "near+mel": 170
+  },
+  {
+   "reciter": "Abather Al-Halwachi",
+   "name": "أنا قاسمي وأنا اكبري - أباذر الحلواجي وسلمان الحلواجي",
+   "beats": 77,
+   "exact": 41,
+   "root": 41,
+   "near": 42,
+   "near+mel": 41
+  },
+  {
+   "reciter": "Abather Al-Halwachi",
+   "name": "أنشودة التخرج - قبعة النجاح ｜ أباذر الحلواجي",
+   "beats": 243,
+   "exact": 179,
+   "root": 179,
+   "near": 185,
+   "near+mel": 183
+  },
+  {
+   "reciter": "Abather Al-Halwachi",
+   "name": "أولاً سلامي ｜ أباذر الحلواجي - تغاريد الفرح 11 - جديد 2026",
+   "beats": 231,
+   "exact": 93,
+   "root": 93,
+   "near": 117,
+   "near+mel": 107
+  },
+  {
+   "reciter": "Abather Al-Halwachi",
+   "name": "أين الحجيج؟؟ فيديو كليب مؤثر للحج في زمن الكورونا 2020 ｜ أباذر الحلواجي",
+   "beats": 167,
+   "exact": 85,
+   "root": 87,
+   "near": 105,
+   "near+mel": 93
+  },
+  {
+   "reciter": "Abather Al-Halwachi",
+   "name": "إلهي طالما نامت عيناي ｜ مناجاة الإمام السجاد (ع) - الحاج أباذر الحلواجي",
+   "beats": 300,
+   "exact": 93,
+   "root": 93,
+   "near": 144,
+   "near+mel": 125
+  },
+  {
+   "reciter": "Abather Al-Halwachi",
+   "name": "تسايل ｜ أباذر الحلواجي والطفل مقداد جديد محرم 1442هـ",
+   "beats": 226,
+   "exact": 81,
+   "root": 81,
+   "near": 123,
+   "near+mel": 107
+  },
+  {
+   "reciter": "Abather Al-Halwachi",
+   "name": "تعقيب صلاة الصبح ｜ أباذر الحلواجي - Dua After Subh Namaz",
+   "beats": 193,
+   "exact": 54,
+   "root": 54,
+   "near": 100,
+   "near+mel": 89
+  },
+  {
+   "reciter": "Abather Al-Halwachi",
+   "name": "تعقيب صلاة العشاء ｜ أباذر الحلواجي - Dua After Isha Namaz",
+   "beats": 288,
+   "exact": 118,
+   "root": 118,
+   "near": 151,
+   "near+mel": 137
+  },
+  {
+   "reciter": "Abather Al-Halwachi",
+   "name": "تعقيب صلاة العصر ｜ أباذر الحلواجي - Dua After Asr Namaz",
+   "beats": 224,
+   "exact": 61,
+   "root": 61,
+   "near": 105,
+   "near+mel": 91
+  },
+  {
+   "reciter": "Abather Al-Halwachi",
+   "name": "تعقيبات عامة لكل الصلوات ｜ أباذر الحلواجي - Dua After Every Namaz",
+   "beats": 1393,
+   "exact": 401,
+   "root": 401,
+   "near": 726,
+   "near+mel": 614
+  },
+  {
+   "reciter": "Abather Al-Halwachi",
+   "name": "حديث الدم ｜ أباذر الحلواجي وعمار الحلواجي ｜ دم تفجر - محرم 1442",
+   "beats": 163,
+   "exact": 99,
+   "root": 99,
+   "near": 146,
+   "near+mel": 131
+  },
+  {
+   "reciter": "Abather Al-Halwachi",
+   "name": "حديث الكساء - الحاج أباذر الحلواجي ｜ HADITH AL-KESAA",
+   "beats": 719,
+   "exact": 231,
+   "root": 251,
+   "near": 335,
+   "near+mel": 298
+  },
+  {
+   "reciter": "Mohammad Al-Hojairat",
+   "name": "اول يتيمه ｜ محمد الحجيرات ｜ 1448",
+   "beats": 65,
+   "exact": 22,
+   "root": 22,
+   "near": 22,
+   "near+mel": 22
+  },
+  {
+   "reciter": "Mohammad Al-Hojairat",
+   "name": "بالله استعدي ｜ محمد الحجيرات ｜ 1448",
+   "beats": 396,
+   "exact": 198,
+   "root": 198,
+   "near": 228,
+   "near+mel": 217
+  },
+  {
+   "reciter": "Mohammad Al-Hojairat",
+   "name": "تشتكي ｜ محمد الحجيرات ｜ 1447",
+   "beats": 83,
+   "exact": 66,
+   "root": 66,
+   "near": 80,
+   "near+mel": 78
+  },
+  {
+   "reciter": "Mohammad Al-Hojairat",
+   "name": "جئنا لأرض كربلاء ｜ محمد الحجيرات ｜ 1448",
+   "beats": 282,
+   "exact": 110,
+   "root": 110,
+   "near": 210,
+   "near+mel": 184
+  },
+  {
+   "reciter": "Mohammad Al-Hojairat",
+   "name": "عالرملة يا رملة ｜ محمد الحجيرات ｜ 1448",
+   "beats": 533,
+   "exact": 236,
+   "root": 236,
+   "near": 416,
+   "near+mel": 362
+  },
+  {
+   "reciter": "Mohammad Al-Hojairat",
+   "name": "مع الزهراء ｜ محمد الحجيرات ｜ 1447",
+   "beats": 77,
+   "exact": 29,
+   "root": 30,
+   "near": 49,
+   "near+mel": 40
+  },
+  {
+   "reciter": "Mohammad Al-Hojairat",
+   "name": "وأنا من حسين ｜ محمد الحجيرات ｜ 1448",
+   "beats": 267,
+   "exact": 83,
+   "root": 83,
+   "near": 137,
+   "near+mel": 120
+  },
+  {
+   "reciter": "Mohammad Al-Hojairat",
+   "name": "وقار ومعالي ｜ محمد الحجيرات ｜ 1448",
+   "beats": 269,
+   "exact": 108,
+   "root": 230,
+   "near": 230,
+   "near+mel": 137
+  },
+  {
+   "reciter": "Mohammad Al-Hojairat",
+   "name": "1442 - 2020 فاجده الراى ｜ محمد الحجيرات",
+   "beats": 209,
+   "exact": 78,
+   "root": 78,
+   "near": 132,
+   "near+mel": 107
+  },
+  {
+   "reciter": "Mohammad Al-Hojairat",
+   "name": "1442 - 2020 لا تحلمي أني أعود ｜ محمد الحجيرات",
+   "beats": 145,
+   "exact": 79,
+   "root": 86,
+   "near": 108,
+   "near+mel": 98
+  },
+  {
+   "reciter": "Mohammad Al-Hojairat",
+   "name": "The Expat مُغترب ｜ محمد الحجيرات 2021",
+   "beats": 243,
+   "exact": 55,
+   "root": 55,
+   "near": 140,
+   "near+mel": 118
+  },
+  {
+   "reciter": "Mohammad Al-Hojairat",
+   "name": "العترة الهاشمية ｜ محمد الحجيرات ｜ 2025-1447",
+   "beats": 109,
+   "exact": 74,
+   "root": 74,
+   "near": 79,
+   "near+mel": 77
+  },
+  {
+   "reciter": "Mohammad Al-Hojairat",
+   "name": "الله في السماء ｜ محمد الحجيرات ｜ 1448",
+   "beats": 3,
+   "exact": 0,
+   "root": 0,
+   "near": 0,
+   "near+mel": 0
+  },
+  {
+   "reciter": "Mohammad Al-Hojairat",
+   "name": "اللهُ أي دمٍ ｜ محمد الحجيرات ｜ محرم 1446 هـ",
+   "beats": 272,
+   "exact": 42,
+   "root": 42,
+   "near": 147,
+   "near+mel": 120
+  },
+  {
+   "reciter": "Mohammad Al-Hojairat",
+   "name": "آخر كلام ｜ محمد الحجيرات ｜ 1448",
+   "beats": 144,
+   "exact": 53,
+   "root": 54,
+   "near": 127,
+   "near+mel": 98
+  },
+  {
+   "reciter": "Mohammad Al-Hojairat",
+   "name": "آدمُ الأولُ ｜ محمد الحجيرات",
+   "beats": 180,
+   "exact": 86,
+   "root": 104,
+   "near": 117,
+   "near+mel": 101
+  },
+  {
+   "reciter": "Mohammad Al-Hojairat",
+   "name": "آية النوح ｜ محمد الحجيرات",
+   "beats": 57,
+   "exact": 26,
+   "root": 26,
+   "near": 40,
+   "near+mel": 37
+  },
+  {
+   "reciter": "Mohammad Al-Hojairat",
+   "name": "أروي إليكم ＂منظومة المولد النبوي الشريف＂ ｜ محمد الحجيرات｜  2025-1447",
+   "beats": 286,
+   "exact": 241,
+   "root": 241,
+   "near": 271,
+   "near+mel": 268
+  },
+  {
+   "reciter": "Mohammad Al-Hojairat",
+   "name": "أشرق كالشمس ｜ محمد الحجيرات ｜ 2024",
+   "beats": 265,
+   "exact": 112,
+   "root": 122,
+   "near": 159,
+   "near+mel": 148
+  },
+  {
+   "reciter": "Mohammad Al-Hojairat",
+   "name": "ألائمتي ｜ محمد الحجيرات ｜ 1448",
+   "beats": 541,
+   "exact": 323,
+   "root": 342,
+   "near": 389,
+   "near+mel": 375
+  },
+  {
+   "reciter": "Mohammad Al-Hojairat",
+   "name": "أيا عيوني فاسكُبي ｜ محمد الحجيرات ｜ 1447 هـ",
+   "beats": 68,
+   "exact": 60,
+   "root": 60,
+   "near": 60,
+   "near+mel": 60
+  },
+  {
+   "reciter": "Mohammad Al-Hojairat",
+   "name": "بك يا الله ｜ محمد الحجيرات ｜ 1447",
+   "beats": 376,
+   "exact": 54,
+   "root": 62,
+   "near": 215,
+   "near+mel": 167
+  },
+  {
+   "reciter": "Mohammad Al-Hojairat",
+   "name": "تشتكي ｜ محمد الحجيرات ｜ 1444-2022",
+   "beats": 93,
+   "exact": 62,
+   "root": 62,
+   "near": 69,
+   "near+mel": 68
+  },
+  {
+   "reciter": "Ali Saeed Al-Waeli",
+   "name": "اجعلني خادمها ｜ الرادود علي سعيد الوائلي",
+   "beats": 533,
+   "exact": 149,
+   "root": 149,
+   "near": 372,
+   "near+mel": 287
+  },
+  {
+   "reciter": "Ali Saeed Al-Waeli",
+   "name": "اجمل حب ｜｜ علي سعيد الوائلي ｜｜ استشهاد امير المؤمنين (ع) 2025",
+   "beats": 575,
+   "exact": 296,
+   "root": 297,
+   "near": 397,
+   "near+mel": 353
+  },
+  {
+   "reciter": "Ali Saeed Al-Waeli",
+   "name": "اهل حسين ｜ الرادود علي سعيد الوائلي ｜ الليالي الفاطمية 2026",
+   "beats": 421,
+   "exact": 178,
+   "root": 181,
+   "near": 297,
+   "near+mel": 272
+  },
+  {
+   "reciter": "Ali Saeed Al-Waeli",
+   "name": "اول خليفة ｜ علي سعيد الوائلي  حصريا 2024….｜ منو مثلك منو منو ｜ كفو حيدر كفو كفو",
+   "beats": 426,
+   "exact": 247,
+   "root": 247,
+   "near": 349,
+   "near+mel": 318
+  },
+  {
+   "reciter": "Ali Saeed Al-Waeli",
+   "name": "دم عراقي ｜الرادود علي سعيد الوائلي ｜#جديد  #2025   قصيدة المشايه_ع_ ١٤٤٧",
+   "beats": 583,
+   "exact": 54,
+   "root": 56,
+   "near": 209,
+   "near+mel": 139
+  },
+  {
+   "reciter": "Ali Saeed Al-Waeli",
+   "name": "دولة محرم ــ علي سعيد الوائلي _قصيدة استقبال محرم#2025",
+   "beats": 476,
+   "exact": 299,
+   "root": 299,
+   "near": 390,
+   "near+mel": 354
+  },
+  {
+   "reciter": "Ali Saeed Al-Waeli",
+   "name": "عاشور بروحي ｜ الملا علي سعيد الوائلي _استقبال محرم الحرام",
+   "beats": 511,
+   "exact": 157,
+   "root": 157,
+   "near": 370,
+   "near+mel": 290
+  },
+  {
+   "reciter": "Ali Saeed Al-Waeli",
+   "name": "قل للمغيب ｜ #علي_سعيد_الوائلي ｜#جديد #2025",
+   "beats": 101,
+   "exact": 66,
+   "root": 66,
+   "near": 91,
+   "near+mel": 82
+  },
+  {
+   "reciter": "Ali Saeed Al-Waeli",
+   "name": "موقف ｜ علي سعيد الوائلي ｜ الفاطمية المقدسة ١٤٤٨ هـ",
+   "beats": 287,
+   "exact": 120,
+   "root": 120,
+   "near": 166,
+   "near+mel": 139
+  },
+  {
+   "reciter": "Ali Saeed Al-Waeli",
+   "name": "ياليتنا ｜ الرادود #علي_سعيد_الوائلي ｜ جديد #2025",
+   "beats": 164,
+   "exact": 105,
+   "root": 107,
+   "near": 136,
+   "near+mel": 123
+  },
+  {
+   "reciter": "Ali Saeed Al-Waeli",
+   "name": "يبوية ماتت امنه ｜ الرادود علي سعيد الوائلي",
+   "beats": 1035,
+   "exact": 738,
+   "root": 738,
+   "near": 769,
+   "near+mel": 766
+  },
+  {
+   "reciter": "Ali Salman Al-Khaykani",
+   "name": "تايب أبنيتي  ｜ علي سلمان الخيكاني",
+   "beats": 282,
+   "exact": 107,
+   "root": 107,
+   "near": 149,
+   "near+mel": 127
+  },
+  {
+   "reciter": "Ali Salman Al-Khaykani",
+   "name": "قصتي وي الزمن ｜ علي سلمان الخيكاني",
+   "beats": 121,
+   "exact": 39,
+   "root": 39,
+   "near": 70,
+   "near+mel": 56
+  },
+  {
+   "reciter": "Ali Salman Al-Khaykani",
+   "name": "لمة وداع ｜ علي سلمان الخيكاني",
+   "beats": 791,
+   "exact": 406,
+   "root": 406,
+   "near": 502,
+   "near+mel": 474
+  },
+  {
+   "reciter": "Ali Salman Al-Khaykani",
+   "name": "يعطش ماي للماي ｜｜ علي سلمان الخيكاني",
+   "beats": 513,
+   "exact": 205,
+   "root": 205,
+   "near": 324,
+   "near+mel": 281
+  },
+  {
+   "reciter": "Ali Salman Al-Khaykani",
+   "name": "الزهراء من بعد النبي ｜ علي سلمان الخيكاني ｜ الليالي الفاطمية 1446هـ",
+   "beats": 617,
+   "exact": 422,
+   "root": 427,
+   "near": 487,
+   "near+mel": 453
+  },
+  {
+   "reciter": "Ali Salman Al-Khaykani",
+   "name": "الليل هود ｜ علي سلمان الخيكاني",
+   "beats": 631,
+   "exact": 423,
+   "root": 423,
+   "near": 471,
+   "near+mel": 448
+  },
+  {
+   "reciter": "Ali Salman Al-Khaykani",
+   "name": "اني علي يافاطمه ｜ علي سلمان الخيكاني ｜ الليالي الفاطمية 1446هـ",
+   "beats": 502,
+   "exact": 108,
+   "root": 108,
+   "near": 186,
+   "near+mel": 153
+  },
+  {
+   "reciter": "Ali Salman Al-Khaykani",
+   "name": "ربنا لا تزغ قلوبنا _ علي سلمان الخيكاني _ خيمة عزاء السيدة زينب _ ميسان",
+   "beats": 436,
+   "exact": 143,
+   "root": 143,
+   "near": 273,
+   "near+mel": 223
+  },
+  {
+   "reciter": "Ali Salman Al-Khaykani",
+   "name": "غمض عن غيرك عيني_ علي سلمان الخيكاني _ خيمة عزاء السيدة زينب - ميسان",
+   "beats": 736,
+   "exact": 193,
+   "root": 268,
+   "near": 509,
+   "near+mel": 397
+  },
+  {
+   "reciter": "Sajad Al-Muhmadawi",
+   "name": "مو مثل أي ليل - سجاد المحمداوي 1448ه‍",
+   "beats": 897,
+   "exact": 305,
+   "root": 305,
+   "near": 580,
+   "near+mel": 477
+  },
+  {
+   "reciter": "Sajad Al-Muhmadawi",
+   "name": "أريد ادموع للغربة ｜ سجاد المحمداوي - حسينية لواء ابا الفضل",
+   "beats": 341,
+   "exact": 45,
+   "root": 45,
+   "near": 63,
+   "near+mel": 51
+  },
+  {
+   "reciter": "Sajad Al-Muhmadawi",
+   "name": "أني اخوك ｜ سجاد المحمداوي ｜ 1448ه‍",
+   "beats": 134,
+   "exact": 0,
+   "root": 0,
+   "near": 2,
+   "near+mel": 1
+  },
+  {
+   "reciter": "Sajad Al-Muhmadawi",
+   "name": "تلكوني (دخولية كربلاء المقدسة) سجاد المحمداوي",
+   "beats": 322,
+   "exact": 75,
+   "root": 75,
+   "near": 128,
+   "near+mel": 101
+  },
+  {
+   "reciter": "Sajad Al-Muhmadawi",
+   "name": "جيتك جرح مشاي - سجاد المحمداوي 1448ه‍",
+   "beats": 303,
+   "exact": 170,
+   "root": 170,
+   "near": 223,
+   "near+mel": 211
+  },
+  {
+   "reciter": "Sajad Al-Muhmadawi",
+   "name": "حسين بكلبي بس ｜ سجاد المحمداوي - موكب الامام الرضا عليه السلام",
+   "beats": 229,
+   "exact": 83,
+   "root": 83,
+   "near": 132,
+   "near+mel": 105
+  },
+  {
+   "reciter": "Sajad Al-Muhmadawi",
+   "name": "حصني ونجاتي ｜ سجاد المحمداوي - مأتم الشبيه الأشبه",
+   "beats": 100,
+   "exact": 34,
+   "root": 43,
+   "near": 69,
+   "near+mel": 62
+  },
+  {
+   "reciter": "Mahdi Sahwan",
+   "name": "الأرض تعرفني - مهدي سهوان",
+   "beats": 235,
+   "exact": 93,
+   "root": 93,
+   "near": 140,
+   "near+mel": 126
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "اخرج الينا ｜ محمد الجنامي ｜ شهر محرم الحرام 1448",
+   "beats": 900,
+   "exact": 434,
+   "root": 434,
+   "near": 847,
+   "near+mel": 770
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "اعظم دره ｜ محمد الجنامي ｜ الليالي الفاطمية 1447",
+   "beats": 814,
+   "exact": 394,
+   "root": 394,
+   "near": 508,
+   "near+mel": 491
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "الشجاعة الزينبية ｜ محمد الجنامي ｜ مشايه الاربعين",
+   "beats": 759,
+   "exact": 303,
+   "root": 303,
+   "near": 507,
+   "near+mel": 453
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "بويه تعبنه ｜ محمد الجنامي",
+   "beats": 780,
+   "exact": 617,
+   "root": 617,
+   "near": 628,
+   "near+mel": 621
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "درب العشك محمد الجنامي",
+   "beats": 308,
+   "exact": 115,
+   "root": 116,
+   "near": 213,
+   "near+mel": 186
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "درب الله درب حسين ｜ محمد الجنامي ｜ مشاية الاربعين",
+   "beats": 513,
+   "exact": 292,
+   "root": 292,
+   "near": 333,
+   "near+mel": 314
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "دمعة الطف ｜ محمد الجنامي ｜ شهر محرم الحرام 1448",
+   "beats": 265,
+   "exact": 151,
+   "root": 151,
+   "near": 189,
+   "near+mel": 180
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "سادة العشرة ｜ محمد الجنامي ｜ شهر محرم الحرام 1448",
+   "beats": 7,
+   "exact": 0,
+   "root": 3,
+   "near": 3,
+   "near+mel": 3
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "شدوا الحيل ｜ محمد الجنامي ｜ مشاية الاربعين",
+   "beats": 159,
+   "exact": 16,
+   "root": 49,
+   "near": 52,
+   "near+mel": 42
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "ضاعوا ｜ محمد الجنامي ｜ شهر محرم الحرام 1448",
+   "beats": 378,
+   "exact": 202,
+   "root": 202,
+   "near": 249,
+   "near+mel": 235
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "طافت على المحامل ｜ محمد الجنامي ｜ شهر محرم الحرام 1448",
+   "beats": 702,
+   "exact": 418,
+   "root": 418,
+   "near": 477,
+   "near+mel": 466
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "عشت بخيرك ｜ محمد الجنامي ｜ شهر محرم الحرام 1448",
+   "beats": 653,
+   "exact": 286,
+   "root": 286,
+   "near": 397,
+   "near+mel": 356
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "قاصدين كربلاء ｜ محمد الجنامي ｜ شهر محرم الحرام 1448",
+   "beats": 888,
+   "exact": 477,
+   "root": 477,
+   "near": 595,
+   "near+mel": 551
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "كلمن عنده دوره ｜ محمد الجنامي ｜ استقبال محرم الحرام 1448 هـ",
+   "beats": 722,
+   "exact": 412,
+   "root": 412,
+   "near": 617,
+   "near+mel": 553
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "ماتت فاطمة ｜ محمد الجنامي ｜ الليالي الفاطمية",
+   "beats": 1101,
+   "exact": 724,
+   "root": 724,
+   "near": 956,
+   "near+mel": 881
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "محور الكون ｜ محمد الجنامي ｜ الليالي الفاطمية",
+   "beats": 289,
+   "exact": 79,
+   "root": 79,
+   "near": 222,
+   "near+mel": 176
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "مسافر حسيني ｜ محمد الجنامي ｜ مشاية الاربعين",
+   "beats": 1094,
+   "exact": 319,
+   "root": 319,
+   "near": 506,
+   "near+mel": 432
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "وصل عاشورك ｜ محمد الجنامي ｜ استقبال محرم الحرام 1448",
+   "beats": 67,
+   "exact": 41,
+   "root": 56,
+   "near": 56,
+   "near+mel": 43
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "اجه العيد ｜ محمد الجنامي ｜ شهادة الامام علي ع",
+   "beats": 380,
+   "exact": 235,
+   "root": 235,
+   "near": 295,
+   "near+mel": 279
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "اجه شهرك ｜ محمد الجنامي ｜ محرم الحرام 1447",
+   "beats": 572,
+   "exact": 361,
+   "root": 361,
+   "near": 407,
+   "near+mel": 391
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "احساسي عاشوري ｜ محمد الجنامي",
+   "beats": 981,
+   "exact": 500,
+   "root": 503,
+   "near": 792,
+   "near+mel": 702
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "احساسي ｜ محمد الجنامي ｜ السيدة ام البنين سلام الله علیها",
+   "beats": 1099,
+   "exact": 244,
+   "root": 325,
+   "near": 545,
+   "near+mel": 443
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "احله اسم ｜ محمد الجنامي ｜ محرم الحرام 1447هـ",
+   "beats": 644,
+   "exact": 379,
+   "root": 379,
+   "near": 512,
+   "near+mel": 438
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "اخر خرابه ｜ محمد الجنامي ｜ شهادة السيده رقيه سلام الله علیها",
+   "beats": 919,
+   "exact": 425,
+   "root": 425,
+   "near": 501,
+   "near+mel": 461
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "ارجع ｜ محمد الجنامي ｜ وفاة ام البنين عليها السلام",
+   "beats": 711,
+   "exact": 130,
+   "root": 130,
+   "near": 350,
+   "near+mel": 267
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "اشفعيلي ｜ محمد الجنامي ｜ الليالي الفاطمية",
+   "beats": 103,
+   "exact": 60,
+   "root": 60,
+   "near": 73,
+   "near+mel": 69
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "اطلعت للباب ｜ محمد الجنامي",
+   "beats": 87,
+   "exact": 47,
+   "root": 47,
+   "near": 53,
+   "near+mel": 52
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "اعلن حدادك ｜ محمد الجنامي",
+   "beats": 1145,
+   "exact": 507,
+   "root": 507,
+   "near": 637,
+   "near+mel": 587
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "اكتب رسالة ｜ محمد الجنامي",
+   "beats": 530,
+   "exact": 292,
+   "root": 292,
+   "near": 406,
+   "near+mel": 350
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "الجنه تجمعنه ｜ محمد الجنامي",
+   "beats": 568,
+   "exact": 199,
+   "root": 203,
+   "near": 334,
+   "near+mel": 297
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "المن بعدني عايش ｜ محمد الجنامي",
+   "beats": 858,
+   "exact": 361,
+   "root": 361,
+   "near": 593,
+   "near+mel": 492
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "اموادع اخوان وإخت ｜ محمد الجنامي ｜ مشايه الاربعين",
+   "beats": 589,
+   "exact": 268,
+   "root": 268,
+   "near": 433,
+   "near+mel": 366
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "انا رايح ｜ محمد الجنامي ｜ اصدار محرم الحرام 1447هـ",
+   "beats": 419,
+   "exact": 180,
+   "root": 189,
+   "near": 242,
+   "near+mel": 228
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "انت الاول ｜ محمد الجنامي ｜ شهادة الامام علي ع",
+   "beats": 652,
+   "exact": 430,
+   "root": 430,
+   "near": 576,
+   "near+mel": 557
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "بأبي أنت و امي ｜ محمد الجنامي ｜ شور",
+   "beats": 344,
+   "exact": 121,
+   "root": 121,
+   "near": 259,
+   "near+mel": 225
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "بجيني لجلك ｜ محمد الجنامي",
+   "beats": 1111,
+   "exact": 583,
+   "root": 583,
+   "near": 791,
+   "near+mel": 721
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "بنت من ｜ محمد الجنامي",
+   "beats": 382,
+   "exact": 113,
+   "root": 113,
+   "near": 148,
+   "near+mel": 131
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "ثامن جروحي ｜ محمد الجنامي ｜ عربي فارسي",
+   "beats": 908,
+   "exact": 250,
+   "root": 250,
+   "near": 451,
+   "near+mel": 386
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "ثوب حسين ｜ محمد الجنامي ｜ محرم الحرام 1447",
+   "beats": 580,
+   "exact": 229,
+   "root": 328,
+   "near": 366,
+   "near+mel": 319
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "جرحي ماطاب ｜ محمد الجنامي ｜ شهادة الامام الصادق ع",
+   "beats": 31,
+   "exact": 7,
+   "root": 7,
+   "near": 7,
+   "near+mel": 7
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "دفنّه امنه ｜ محمد الجنامي ｜ الليالي الفاطميه",
+   "beats": 574,
+   "exact": 403,
+   "root": 411,
+   "near": 425,
+   "near+mel": 415
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "name": "ما اجاني الغالي ｜ محمد الجنامي ｜ السيدة ام البنين سلام الله علیها",
+   "beats": 626,
+   "exact": 183,
+   "root": 183,
+   "near": 190,
+   "near+mel": 187
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "بروح بدم ｜ سيد فاقد الموسوي ｜ 1448 هـ",
+   "beats": 594,
+   "exact": 464,
+   "root": 464,
+   "near": 532,
+   "near+mel": 500
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "بنظرة عيني ｜ سيد فاقد الموسوي",
+   "beats": 309,
+   "exact": 140,
+   "root": 140,
+   "near": 185,
+   "near+mel": 178
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "حي الله اخوانك عباس ｜ سيد فاقد الموسوي ｜ 1448 هـ",
+   "beats": 501,
+   "exact": 56,
+   "root": 111,
+   "near": 312,
+   "near+mel": 240
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "فراگج صعب ｜ سيد فاقد الموسوي",
+   "beats": 574,
+   "exact": 256,
+   "root": 263,
+   "near": 394,
+   "near+mel": 370
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "كلهن عباس ｜ سيد فاقد الموسوي ｜ 1448 هـ",
+   "beats": 686,
+   "exact": 365,
+   "root": 365,
+   "near": 466,
+   "near+mel": 442
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "لا تروحين ｜ سيد فاقد الموسوي",
+   "beats": 578,
+   "exact": 252,
+   "root": 252,
+   "near": 410,
+   "near+mel": 363
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "هيبة الرجال ｜ سيد فاقد الموسوي ｜ 1448 هـ",
+   "beats": 443,
+   "exact": 231,
+   "root": 231,
+   "near": 262,
+   "near+mel": 257
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "يا حلمي ｜ سيد فاقد الموسوي ｜ 1448 هـ",
+   "beats": 808,
+   "exact": 546,
+   "root": 546,
+   "near": 575,
+   "near+mel": 567
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "ياعلي وحشه بدونك كربلاء ｜ سيد فاقد الموسوي ｜ 1448 هـ",
+   "beats": 431,
+   "exact": 158,
+   "root": 158,
+   "near": 246,
+   "near+mel": 212
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "ابدي العشرة ｜ سيد فاقد الموسوي ｜ اصدار محرم الحرام 1447 هـ",
+   "beats": 382,
+   "exact": 159,
+   "root": 162,
+   "near": 223,
+   "near+mel": 204
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "اربع ولد ｜ سيد فاقد الموسوي ｜ محرم الحرام ｜ 1447هـ",
+   "beats": 536,
+   "exact": 281,
+   "root": 281,
+   "near": 331,
+   "near+mel": 318
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "اسال روحك ｜ سيد فاقد الموسوي",
+   "beats": 586,
+   "exact": 505,
+   "root": 505,
+   "near": 532,
+   "near+mel": 522
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "اصعب هجر ｜ سيد فاقد الموسوي",
+   "beats": 520,
+   "exact": 161,
+   "root": 172,
+   "near": 272,
+   "near+mel": 225
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "الحب من دونك ｜ سيد فاقد الموسوي  ｜ 1448 هـ",
+   "beats": 1001,
+   "exact": 692,
+   "root": 692,
+   "near": 713,
+   "near+mel": 706
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "الخوة الشيعية ｜ سيد فاقد الموسوي ｜ مشاية الأربعين ｜ 1448 هـ",
+   "beats": 465,
+   "exact": 308,
+   "root": 308,
+   "near": 358,
+   "near+mel": 352
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "اللهم ارزقني  حب الحسين ｜ سيد فاقد الموسوي  ｜ 1448 هـ",
+   "beats": 638,
+   "exact": 251,
+   "root": 257,
+   "near": 330,
+   "near+mel": 312
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "الى الحسين ｜ سيد فاقد الموسوي ｜ مشاية الأربعين ｜ 1448 هـ",
+   "beats": 11,
+   "exact": 0,
+   "root": 0,
+   "near": 1,
+   "near+mel": 1
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "امنتك ｜ سيد فاقد الموسوي ｜ محرم الحرام ｜ 1447هـ",
+   "beats": 933,
+   "exact": 393,
+   "root": 396,
+   "near": 538,
+   "near+mel": 473
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "انا علي ｜ سيد فاقد الموسوي",
+   "beats": 1070,
+   "exact": 547,
+   "root": 548,
+   "near": 681,
+   "near+mel": 638
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "اهل الغيرة ｜ سيد فاقد الموسوي ｜ 1448 هـ",
+   "beats": 484,
+   "exact": 222,
+   "root": 222,
+   "near": 370,
+   "near+mel": 332
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "أول فرض ｜ سيد فاقد الموسوي ｜ Video Clip 2026",
+   "beats": 343,
+   "exact": 147,
+   "root": 155,
+   "near": 236,
+   "near+mel": 204
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "بدت اجمل مسيرة ｜ سيد فاقد الموسوي ｜  مشاية الاربعين",
+   "beats": 409,
+   "exact": 126,
+   "root": 129,
+   "near": 259,
+   "near+mel": 242
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "بروحي ماشيته ｜ سيد فاقد الموسوي ｜ محرم الحرام ｜ 1447هـ",
+   "beats": 212,
+   "exact": 87,
+   "root": 87,
+   "near": 174,
+   "near+mel": 158
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "بعازة خوان ｜ سيد فاقد الموسوي ｜ شهادة السيدة زينب (ع)",
+   "beats": 311,
+   "exact": 107,
+   "root": 107,
+   "near": 145,
+   "near+mel": 132
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "بويه شلون ｜ سيد فاقد الموسوي  ｜ 1448 هـ",
+   "beats": 391,
+   "exact": 259,
+   "root": 259,
+   "near": 281,
+   "near+mel": 277
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "بياض العين ｜ سيد فاقد الموسوي ｜ محرم الحرام ｜ 1447هـ",
+   "beats": 513,
+   "exact": 308,
+   "root": 308,
+   "near": 360,
+   "near+mel": 341
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "تسوة العشك ｜ سيد فاقد الموسوي  ｜ محرم الحرام ｜ 1447هـ",
+   "beats": 952,
+   "exact": 271,
+   "root": 271,
+   "near": 402,
+   "near+mel": 352
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "تشبهني كربلا ｜ سيد فاقد الموسوي ｜ 1448 هـ",
+   "beats": 730,
+   "exact": 410,
+   "root": 410,
+   "near": 534,
+   "near+mel": 472
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "تلكو اختكم ｜ سيد فاقد الموسوي ｜ 1448 هـ",
+   "beats": 171,
+   "exact": 68,
+   "root": 68,
+   "near": 88,
+   "near+mel": 82
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "جبل فوك المهر ｜ سيد فاقد الموسوي ｜ محرم الحرام ｜ 1447هـ",
+   "beats": 598,
+   "exact": 352,
+   "root": 352,
+   "near": 518,
+   "near+mel": 482
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "حبيب الملايين ｜ سيد فاقد الموسوي",
+   "beats": 113,
+   "exact": 101,
+   "root": 106,
+   "near": 106,
+   "near+mel": 102
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "name": "حرز للخايف ｜ سيد فاقد الموسوي ｜ محرم الحرام ｜ 1447هـ",
+   "beats": 521,
+   "exact": 219,
+   "root": 219,
+   "near": 311,
+   "near+mel": 276
+  },
+  {
+   "reciter": "Hussein Kheir Eddine",
+   "name": "ارزقني لقاك ｜ حسين خير الدين",
+   "beats": 410,
+   "exact": 188,
+   "root": 188,
+   "near": 286,
+   "near+mel": 261
+  },
+  {
+   "reciter": "Hussein Kheir Eddine",
+   "name": "ام الوفاء ｜ حسين خير الدين",
+   "beats": 357,
+   "exact": 156,
+   "root": 187,
+   "near": 284,
+   "near+mel": 247
+  },
+  {
+   "reciter": "Hussein Kheir Eddine",
+   "name": "حزني لا يفي ｜ حسين خير الدين",
+   "beats": 467,
+   "exact": 234,
+   "root": 237,
+   "near": 364,
+   "near+mel": 328
+  },
+  {
+   "reciter": "Hussein Kheir Eddine",
+   "name": "فداك يا أمي ｜ حسين خير الدين",
+   "beats": 664,
+   "exact": 301,
+   "root": 301,
+   "near": 433,
+   "near+mel": 400
+  },
+  {
+   "reciter": "Hussein Kheir Eddine",
+   "name": "قصة ألم ｜ حسين خير الدين",
+   "beats": 242,
+   "exact": 118,
+   "root": 126,
+   "near": 186,
+   "near+mel": 175
+  },
+  {
+   "reciter": "Hussein Kheir Eddine",
+   "name": "قطب الحياة ｜ حسين خير الدين",
+   "beats": 564,
+   "exact": 223,
+   "root": 223,
+   "near": 344,
+   "near+mel": 303
+  },
+  {
+   "reciter": "Hussein Kheir Eddine",
+   "name": "كلميني ｜ حسين خير الدين",
+   "beats": 105,
+   "exact": 39,
+   "root": 39,
+   "near": 66,
+   "near+mel": 52
+  },
+  {
+   "reciter": "Hussein Kheir Eddine",
+   "name": "لا ترحلي ｜ حسين خير الدين",
+   "beats": 243,
+   "exact": 71,
+   "root": 71,
+   "near": 174,
+   "near+mel": 150
+  },
+  {
+   "reciter": "Hussein Kheir Eddine",
+   "name": "ما الحب يا حسين ｜ حسين خير الدين",
+   "beats": 247,
+   "exact": 162,
+   "root": 162,
+   "near": 196,
+   "near+mel": 190
+  },
+  {
+   "reciter": "Hussein Kheir Eddine",
+   "name": "هي الزهراء ｜ حسين خير الدين",
+   "beats": 395,
+   "exact": 123,
+   "root": 123,
+   "near": 263,
+   "near+mel": 241
+  },
+  {
+   "reciter": "Hussein Kheir Eddine",
+   "name": "وا فاطمتاه ｜ حسين خير الدين",
+   "beats": 442,
+   "exact": 147,
+   "root": 147,
+   "near": 247,
+   "near+mel": 219
+  },
+  {
+   "reciter": "Hussein Kheir Eddine",
+   "name": "يا باب ｜ حسين خير الدين",
+   "beats": 391,
+   "exact": 184,
+   "root": 184,
+   "near": 287,
+   "near+mel": 266
+  },
+  {
+   "reciter": "Hussein Kheir Eddine",
+   "name": "ابدا ابدا ｜ حسين خير الدين",
+   "beats": 240,
+   "exact": 144,
+   "root": 144,
+   "near": 212,
+   "near+mel": 203
+  },
+  {
+   "reciter": "Hussein Kheir Eddine",
+   "name": "ارث اجدادي ｜ حسين خير الدين",
+   "beats": 238,
+   "exact": 115,
+   "root": 121,
+   "near": 190,
+   "near+mel": 167
+  },
+  {
+   "reciter": "Hussein Kheir Eddine",
+   "name": "اصغر الخدم ｜ حسين خير الدين",
+   "beats": 148,
+   "exact": 82,
+   "root": 82,
+   "near": 129,
+   "near+mel": 118
+  },
+  {
+   "reciter": "Hussein Kheir Eddine",
+   "name": "اغيثينا ｜ بالحسين و بالمحسن - حسين خير الدين",
+   "beats": 69,
+   "exact": 45,
+   "root": 45,
+   "near": 52,
+   "near+mel": 52
+  },
+  {
+   "reciter": "Hussein Kheir Eddine",
+   "name": "الجنوب يتلو المأتم ｜ حسين خير الدين",
+   "beats": 363,
+   "exact": 165,
+   "root": 165,
+   "near": 304,
+   "near+mel": 273
+  },
+  {
+   "reciter": "Hussein Kheir Eddine",
+   "name": "الصلاة الأخيرة ｜ حسين خير الدين",
+   "beats": 196,
+   "exact": 85,
+   "root": 85,
+   "near": 144,
+   "near+mel": 122
+  },
+  {
+   "reciter": "Hussein Kheir Eddine",
+   "name": "انا الاكبر ｜ حسين خير الدين",
+   "beats": 104,
+   "exact": 59,
+   "root": 59,
+   "near": 71,
+   "near+mel": 68
+  },
+  {
+   "reciter": "Hussein Kheir Eddine",
+   "name": "انا لاحزانه راجعون ｜ حسين خير الدين",
+   "beats": 377,
+   "exact": 214,
+   "root": 214,
+   "near": 359,
+   "near+mel": 302
+  },
+  {
+   "reciter": "Hussein Kheir Eddine",
+   "name": "ايا الرضا ｜ حسين خير الدين",
+   "beats": 255,
+   "exact": 92,
+   "root": 92,
+   "near": 184,
+   "near+mel": 144
+  },
+  {
+   "reciter": "Hussein Kheir Eddine",
+   "name": "أخبرني ⧸ حسين خير الدين",
+   "beats": 99,
+   "exact": 25,
+   "root": 25,
+   "near": 59,
+   "near+mel": 55
+  },
+  {
+   "reciter": "Hussein Kheir Eddine",
+   "name": "ببابك جئنا ｜ حسين خير الدين",
+   "beats": 213,
+   "exact": 115,
+   "root": 116,
+   "near": 160,
+   "near+mel": 141
+  },
+  {
+   "reciter": "Hussein Kheir Eddine",
+   "name": "بحب علي ｜ حسين خير الدين",
+   "beats": 54,
+   "exact": 16,
+   "root": 18,
+   "near": 26,
+   "near+mel": 20
+  },
+  {
+   "reciter": "Hussein Kheir Eddine",
+   "name": "تملكت من بكوا ｜ حسين خير الدين",
+   "beats": 108,
+   "exact": 31,
+   "root": 31,
+   "near": 58,
+   "near+mel": 51
+  },
+  {
+   "reciter": "Hussein Kheir Eddine",
+   "name": "تناديك روحي ｜ حسين خير الدين",
+   "beats": 244,
+   "exact": 121,
+   "root": 121,
+   "near": 164,
+   "near+mel": 155
+  },
+  {
+   "reciter": "Hussein Kheir Eddine",
+   "name": "جئت الى مثواك ｜ حسين خير الدين",
+   "beats": 140,
+   "exact": 51,
+   "root": 51,
+   "near": 76,
+   "near+mel": 73
+  },
+  {
+   "reciter": "Hussein Kheir Eddine",
+   "name": "حبيبي الحسين ｜ حسين خير الدين",
+   "beats": 282,
+   "exact": 128,
+   "root": 140,
+   "near": 194,
+   "near+mel": 168
+  },
+  {
+   "reciter": "Hussein Kheir Eddine",
+   "name": "حنين بقلبي ｜ حسين خير الدين",
+   "beats": 148,
+   "exact": 81,
+   "root": 81,
+   "near": 107,
+   "near+mel": 101
+  },
+  {
+   "reciter": "Hussain Faisal",
+   "name": "خلوني ｜ حسين فيصل 1439 هـ",
+   "beats": 195,
+   "exact": 21,
+   "root": 50,
+   "near": 71,
+   "near+mel": 54
+  },
+  {
+   "reciter": "Hussain Faisal",
+   "name": "4K آنه الغريبه ｜ حسين فيصل ｜ محرم 1441",
+   "beats": 188,
+   "exact": 79,
+   "root": 79,
+   "near": 98,
+   "near+mel": 94
+  },
+  {
+   "reciter": "Hussain Faisal",
+   "name": "4K زفة موت ｜ حسين فيصل ｜ محرم 1441",
+   "beats": 126,
+   "exact": 37,
+   "root": 37,
+   "near": 58,
+   "near+mel": 51
+  },
+  {
+   "reciter": "Hussain Faisal",
+   "name": "استأذن العباس ｜ حسين فيصل 1446 هـ",
+   "beats": 74,
+   "exact": 21,
+   "root": 35,
+   "near": 43,
+   "near+mel": 38
+  },
+  {
+   "reciter": "Hussain Faisal",
+   "name": "الأكبر ما يرد ｜ حسين فيصل 1446 هـ",
+   "beats": 118,
+   "exact": 29,
+   "root": 32,
+   "near": 78,
+   "near+mel": 67
+  },
+  {
+   "reciter": "Hussain Faisal",
+   "name": "الله أكبر ｜ حسين فيصل ｜ محرم 1448 هـ",
+   "beats": 98,
+   "exact": 6,
+   "root": 24,
+   "near": 37,
+   "near+mel": 25
+  },
+  {
+   "reciter": "Hussain Faisal",
+   "name": "آني مكلف بثار ｜ حسين فيصل ｜ محرم 1443",
+   "beats": 210,
+   "exact": 32,
+   "root": 40,
+   "near": 101,
+   "near+mel": 70
+  },
+  {
+   "reciter": "Hussain Faisal",
+   "name": "أعظم إنسان  ｜ حسين فيصل ｜ إستشهاد الصادق (ع)",
+   "beats": 188,
+   "exact": 63,
+   "root": 63,
+   "near": 92,
+   "near+mel": 83
+  },
+  {
+   "reciter": "Hussain Faisal",
+   "name": "أميرات الشام ｜ حسين فيصل 2025 - 1446 هـ",
+   "beats": 100,
+   "exact": 49,
+   "root": 54,
+   "near": 67,
+   "near+mel": 65
+  },
+  {
+   "reciter": "Hussain Faisal",
+   "name": "إسمه بشراييني ｜ حسين فيصل ｜ محرم 1446",
+   "beats": 118,
+   "exact": 63,
+   "root": 63,
+   "near": 77,
+   "near+mel": 72
+  },
+  {
+   "reciter": "Hussain Faisal",
+   "name": "بحق الحسين ｜ حسين فيصل ｜ 2020",
+   "beats": 139,
+   "exact": 36,
+   "root": 40,
+   "near": 75,
+   "near+mel": 65
+  },
+  {
+   "reciter": "Hussain Faisal",
+   "name": "بعد ساعات ｜ حسين فيصل ｜ محرم 1445",
+   "beats": 49,
+   "exact": 2,
+   "root": 2,
+   "near": 5,
+   "near+mel": 5
+  },
+  {
+   "reciter": "Hussain Faisal",
+   "name": "تخلص الغربه شوكت؟ ｜ حسين فيصل 1446 هـ",
+   "beats": 357,
+   "exact": 193,
+   "root": 193,
+   "near": 213,
+   "near+mel": 208
+  },
+  {
+   "reciter": "Hussain Faisal",
+   "name": "تراب القبور  ｜ حسين فيصل ｜ جمادى 1447",
+   "beats": 334,
+   "exact": 119,
+   "root": 119,
+   "near": 213,
+   "near+mel": 181
+  },
+  {
+   "reciter": "Hussain Faisal",
+   "name": "تشتاق روحي ｜ حسين فيصل ｜ 2020",
+   "beats": 117,
+   "exact": 25,
+   "root": 25,
+   "near": 33,
+   "near+mel": 31
+  },
+  {
+   "reciter": "Hussain Faisal",
+   "name": "حبي فاطمة ｜ حسين فيصل ｜ 2021",
+   "beats": 181,
+   "exact": 31,
+   "root": 31,
+   "near": 73,
+   "near+mel": 65
+  },
+  {
+   "reciter": "Hussain Faisal",
+   "name": "حبيبة عمري (بدون توزيع) ｜ حسين فيصل ｜ 2024",
+   "beats": 32,
+   "exact": 10,
+   "root": 10,
+   "near": 17,
+   "near+mel": 15
+  },
+  {
+   "reciter": "Hussain Faisal",
+   "name": "حبيبة عمري ｜ حسين فيصل ｜ الليالي الفاطمية 1441",
+   "beats": 132,
+   "exact": 25,
+   "root": 26,
+   "near": 64,
+   "near+mel": 53
+  },
+  {
+   "reciter": "Hussain Faisal",
+   "name": "حنيت يا يمه ｜ حسين فيصل ｜ محرم 1442",
+   "beats": 95,
+   "exact": 22,
+   "root": 40,
+   "near": 46,
+   "near+mel": 36
+  },
+  {
+   "reciter": "Hussain Faisal",
+   "name": "حي على الفلاح ｜ حسين فيصل ｜ محرم 1442",
+   "beats": 91,
+   "exact": 40,
+   "root": 40,
+   "near": 50,
+   "near+mel": 49
+  },
+  {
+   "reciter": "Hussain Faisal",
+   "name": "غيرة الله أغضبي ｜ حسين فيصل ｜ محرم 1448 هـ",
+   "beats": 205,
+   "exact": 16,
+   "root": 30,
+   "near": 55,
+   "near+mel": 39
+  },
+  {
+   "reciter": "Ali Al-Delfi",
+   "name": "الأربعين جرح ｜ علي الدلفي ｜ فيديو كليب 2018",
+   "beats": 245,
+   "exact": 58,
+   "root": 70,
+   "near": 149,
+   "near+mel": 124
+  },
+  {
+   "reciter": "Ali Al-Delfi",
+   "name": "Ali Al Delfe - Antah Al Iraq [ EXCLUSIVE MUSIC VIDEO]  علي الدلفي- انت العراق",
+   "beats": 287,
+   "exact": 14,
+   "root": 110,
+   "near": 110,
+   "near+mel": 64
+  },
+  {
+   "reciter": "Ali Al-Delfi",
+   "name": "Ali Aldelfe -  Hub Aqil ( Official Audio Excluisve)  2023｜ علي الدلفي - حب عاقل ( حصريا)",
+   "beats": 159,
+   "exact": 38,
+   "root": 40,
+   "near": 80,
+   "near+mel": 63
+  },
+  {
+   "reciter": "Ali Al-Delfi",
+   "name": "Ali Aldelfe - Sahla [Official Music Video]  2022- علي الدلفي سهلة",
+   "beats": 197,
+   "exact": 38,
+   "root": 47,
+   "near": 78,
+   "near+mel": 59
+  },
+  {
+   "reciter": "Ali Al-Delfi",
+   "name": "Ali Aldelfi - Alf Mabruk ｜ Official Video lyrics｜ علي الدلفي - الف مبروك｜(حصريا) ｜2020",
+   "beats": 215,
+   "exact": 41,
+   "root": 45,
+   "near": 96,
+   "near+mel": 74
+  },
+  {
+   "reciter": "Ali Al-Delfi",
+   "name": "Ali Aldifi Fatwa Al-3asir -  2020 ｜ علي الدلفي فتوى العصر",
+   "beats": 175,
+   "exact": 96,
+   "root": 96,
+   "near": 131,
+   "near+mel": 118
+  },
+  {
+   "reciter": "Ali Al-Delfi",
+   "name": "العايش بروحي I علي الدلفي Offical Audio 2018",
+   "beats": 134,
+   "exact": 0,
+   "root": 0,
+   "near": 0,
+   "near+mel": 0
+  },
+  {
+   "reciter": "Ali Al-Delfi",
+   "name": "العراق انته  ｜ علي الدلفي والشاعر فاضل حسن 2017",
+   "beats": 17,
+   "exact": 8,
+   "root": 8,
+   "near": 10,
+   "near+mel": 9
+  },
+  {
+   "reciter": "Ali Al-Delfi",
+   "name": "المنشدين علي الدلفي وعلي يوسف قصيدة الصدر الامين كلمات السيد مقتدى الصدر اعزه الله",
+   "beats": 192,
+   "exact": 46,
+   "root": 100,
+   "near": 109,
+   "near+mel": 91
+  },
+  {
+   "reciter": "Ali Al-Delfi",
+   "name": "أوبريت السيد الوالد ｜ علي الدلفي ونخبه من المنشدينAli aldelfi alseed alwald [ EXCLUSIVE MUSIC VIDEO]",
+   "beats": 494,
+   "exact": 218,
+   "root": 221,
+   "near": 310,
+   "near+mel": 261
+  },
+  {
+   "reciter": "Ali Al-Delfi",
+   "name": "ثورة شعبانية ｜ سيد فاقد الموسوي & علي الدلفي ｜ 2026 New ( افراح شعبانية ) حصرياً",
+   "beats": 226,
+   "exact": 91,
+   "root": 91,
+   "near": 161,
+   "near+mel": 137
+  },
+  {
+   "reciter": "Ali Al-Delfi",
+   "name": "علي الدلفي - العالمية الثالثة ｜ Ali Aldelfi ( دعم المظاهره المليونية ) 2026 alalmia althaltha New",
+   "beats": 217,
+   "exact": 132,
+   "root": 132,
+   "near": 162,
+   "near+mel": 153
+  },
+  {
+   "reciter": "Ali Al-Delfi",
+   "name": "علي الدلفي - ملح البصرة ｜ Ali Aldelfi melh albsra 2026 Exclusive audio",
+   "beats": 246,
+   "exact": 94,
+   "root": 97,
+   "near": 116,
+   "near+mel": 107
+  },
+  {
+   "reciter": "Qahtan Al-Budairi",
+   "name": "ابواب الحوائج｜ قحطان البديري",
+   "beats": 491,
+   "exact": 199,
+   "root": 199,
+   "near": 276,
+   "near+mel": 246
+  },
+  {
+   "reciter": "Qahtan Al-Budairi",
+   "name": "بحب علي ｜ قحطان البديري",
+   "beats": 748,
+   "exact": 291,
+   "root": 293,
+   "near": 549,
+   "near+mel": 467
+  },
+  {
+   "reciter": "Qahtan Al-Budairi",
+   "name": "رحلة ｜ قحطان البديري ｜ (مشاية الأربعين) 1444",
+   "beats": 354,
+   "exact": 175,
+   "root": 178,
+   "near": 230,
+   "near+mel": 206
+  },
+  {
+   "reciter": "Qahtan Al-Budairi",
+   "name": "ساقي المشاية ｜ قحطان البديري ｜ مشاية الاربعين 1445 هـ",
+   "beats": 139,
+   "exact": 57,
+   "root": 65,
+   "near": 87,
+   "near+mel": 79
+  },
+  {
+   "reciter": "Qahtan Al-Budairi",
+   "name": "شيعوها براية ｜ قحطان البديري",
+   "beats": 538,
+   "exact": 228,
+   "root": 228,
+   "near": 357,
+   "near+mel": 293
+  },
+  {
+   "reciter": "Qahtan Al-Budairi",
+   "name": "مولاي بس نظرة ｜ قحطان البديري",
+   "beats": 316,
+   "exact": 214,
+   "root": 226,
+   "near": 227,
+   "near+mel": 220
+  },
+  {
+   "reciter": "Qahtan Al-Budairi",
+   "name": "يلمنه وطن ｜ قحطان البديري",
+   "beats": 255,
+   "exact": 99,
+   "root": 99,
+   "near": 142,
+   "near+mel": 134
+  },
+  {
+   "reciter": "Qahtan Al-Budairi",
+   "name": "يمه ام حسن يمه ｜ قحطان البديري",
+   "beats": 347,
+   "exact": 237,
+   "root": 237,
+   "near": 258,
+   "near+mel": 245
+  },
+  {
+   "reciter": "Mohammad Baqir Al-Khaqani",
+   "name": "رب امامي وربي - محمد باقر الخاقاني",
+   "beats": 368,
+   "exact": 127,
+   "root": 136,
+   "near": 272,
+   "near+mel": 216
+  },
+  {
+   "reciter": "Mohammad Baqir Al-Khaqani",
+   "name": "علي وفاطمة ｜ الملا محمد باقر الخاقاني والملا ذوالفقار الكعبي",
+   "beats": 258,
+   "exact": 107,
+   "root": 107,
+   "near": 208,
+   "near+mel": 177
+  },
+  {
+   "reciter": "Mohammad Baqir Al-Khaqani",
+   "name": "نعم يحبني الحسين ｜ محمد باقر الخاقاني",
+   "beats": 400,
+   "exact": 181,
+   "root": 181,
+   "near": 255,
+   "near+mel": 234
+  },
+  {
+   "reciter": "Mohammad Baqir Al-Khaqani",
+   "name": "يا اسماء ٣ ｜ محمد باقر الخاقاني",
+   "beats": 532,
+   "exact": 259,
+   "root": 261,
+   "near": 373,
+   "near+mel": 349
+  },
+  {
+   "reciter": "Ali Al-Rubaie",
+   "name": "دوسة فرس ｜｜ الرادود علي الربيعي ｜｜ الشاعر الاديب عباس فليح الشميسي ｜｜ محرم الحرام 1448 ه‍",
+   "beats": 494,
+   "exact": 49,
+   "root": 320,
+   "near": 338,
+   "near+mel": 162
+  },
+  {
+   "reciter": "Ali Al-Rubaie",
+   "name": "التقرير الطبي ｜｜ الرادود علي الربيعي ｜｜ عزاء رابطة رواديد ميسان _ استشهاد فاطمة الزهراء ع",
+   "beats": 479,
+   "exact": 211,
+   "root": 211,
+   "near": 235,
+   "near+mel": 225
+  },
+  {
+   "reciter": "Ali Al-Rubaie",
+   "name": "الرادود علي الربيعي،،،،، قصيدة في الثالث الميمون",
+   "beats": 27,
+   "exact": 0,
+   "root": 1,
+   "near": 1,
+   "near+mel": 1
+  },
+  {
+   "reciter": "own production",
+   "name": "أيها الراجي نجاة",
+   "beats": 103,
+   "exact": 41,
+   "root": 63,
+   "near": 81,
+   "near+mel": 71
+  }
+ ]
+}

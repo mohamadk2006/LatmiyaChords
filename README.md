@@ -31,8 +31,8 @@ Test set: 29 songs by 6 reciters the model never heard.
 - The labels are automatic (pads and bass stems), so these numbers are agreement with imperfect labels.
 - Only 62% of the label chords contain the note sung most on that beat: the same melody often fits
   several chords, which caps exact-match accuracy.
-- More data (992 / 2,034 songs), a wider model, stricter label filters and sub-beat inputs gave no clear
-  gain; see the lab log below.
+- A wider model, stricter label filters and sub-beat inputs gave no clear gain. More data (2,034 songs) looked
+  worse on these 29 songs but helps by +2.8 points under cross-validation (below); see the lab log.
 - 95% range of the test score by resampling songs: about 47-60%: 29 songs from 6 reciters is a small test.
 
 ### Cross-validation by reciter (every song tested once)
@@ -51,6 +51,18 @@ heard its reciter (each fold trains on ~570 songs). 759 songs have labelled beat
 - Accuracy depends strongly on the reciter: from ~50% (e.g. Ammar Al-Kinani, Basim Karbalaei) to under 25%
   (Ali Bouhamad, Jaafar Al-Kashaami, Hussein Al-Abadi 9%).
 - The model stays 23-25 points above the no-learning baselines under every rule.
+
+**More data helps.** Same folds and same test songs, but each fold trained on ~1,550 songs of the 2,034-song set:
+
+| Rule (same 759 songs) | ~570 training songs | ~1,550 training songs | Gain (95% range, by reciters) |
+|---|---|---|---|
+| Exact chord | 41.2% | **44.0%** | +2.8 (+1.8 to +4.1) |
+| Acceptable | 55.8% | **58.0%** | +2.2 (+1.5 to +2.9) |
+| Right chord among the top 3 | 69.7% | **76.6%** | +6.9 |
+
+- Better on 445 songs, worse on 230; 35 of 41 reciters improve.
+- The original 29 test songs barely move (51.3% -> 51.6%), which is why the earlier single test said "no gain":
+  those 6 reciters are the exception, not the rule.
 
 ## Repository layout
 
@@ -406,5 +418,21 @@ src/separate.sh
   have noisier labels.
 - Per reciter (exact): 9-87%; small reciters vary most. Hussein Al-Abadi (19 songs, 8.9%) is an outlier
   worth a listen (labels or tuning).
-- Next: the same folds with the 2,034-song training set (`data/cv/fold<k>_v5.json`, identical val/test
-  songs; trained on the Mac Studio) to settle whether more data helps.
+- Next: the same folds with the 2,034-song training set (below).
+
+### 29 Nov: cross-validation by reciter, 2,034-song training set (`src/run_cv_pool.py`, `src/cv_compare.py`)
+- Folds `data/cv/fold<k>_v5.json`: identical val and test songs to the 723-song folds; train = every song of
+  split_v5 whose reciter is not in that fold's val or test (1,461-1,643 songs). Same recipe, 3 seeds per fold.
+- Training: 15 runs on the Mac Studio (M2 Ultra, 12 at a time x 2 threads, run from the SSD), 55 min-1h46 each,
+  about 2 h 15 min in all. Seed val per fold (723 -> 2,034): f0 0.49 -> 0.51, f1 0.39 -> 0.41, f2 0.44 -> 0.44,
+  f3 0.42 -> 0.45, f4 0.43 -> 0.46. Fold 3 no longer stops early (14-16 epochs).
+- Results (model + progression, all 759 songs, our labels): exact 44.0% (95% by songs 42.4-45.6, by reciters
+  41.1-46.3), root 46.2, near 65.6, acceptable 58.0; per beat: exact 44.8, top-2 64.0, top-3 76.6.
+  Consensus labels (145 songs): exact 48.1% (was 46.0).
+- Paired with the 723-song run on the same songs (`outputs/cv723_vs_cv2034.json`): exact +2.8 (95% by songs
+  +2.1 to +3.7, by reciters +1.8 to +4.1), root +2.6, near +1.9, acceptable +2.2; 445 songs better, 230 worse,
+  84 equal; 35 of 41 reciters better (largest: Mohammad Al-Hojairat +16.5, Ali Saeed Al-Waeli +15.4).
+- The original 29 test songs: 51.3% -> 51.6%. The 28 Nov decision ("gcev3 stays", from those 29 songs) is
+  overturned: on 759 songs and 41 reciters, more data clearly helps. The 6 original test reciters happen to be
+  ones that do not gain.
+- Hussein Al-Abadi stays the worst (8.9% -> 6.3%): a label or tuning problem, not lack of data.

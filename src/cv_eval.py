@@ -4,7 +4,8 @@ chosen on the fold's val reciters; transitions fit on the fold's training labels
 acceptable.py, on consensus beats (and all trusted beats). 95% ranges by resampling songs and reciters.
 Main yardstick: our own labels ("all_trusted"), which exist for every song (on the original test songs they
 gave 53.0% vs 53.2% on consensus); consensus is reported on the songs that have it (the first 145).
-Usage: python src/cv_eval.py [tag prefix=cv723] [K=5]
+Usage: python src/cv_eval.py [tag prefix=cv723] [K=5] [split suffix: "" for cv723, "_v5" for cv2034]
+(the _v5 folds have the same val/test songs and a larger train set, so the two runs compare song by song)
 """
 import json
 import os
@@ -23,6 +24,7 @@ import train_chords as T
 
 P = sys.argv[1] if len(sys.argv) > 1 else "cv723"
 K = int(sys.argv[2]) if len(sys.argv) > 2 else 5
+SUF = sys.argv[3] if len(sys.argv) > 3 else ("_v5" if P.startswith("cv2034") else "")
 RULES = ["exact", "root", "near", "near+mel", "top2", "top3"]
 ORIG_TEST = {T.nf(t["track"]) for t in json.loads((T.ROOT / "data" / "split_v3.json").read_text())["test"]}
 
@@ -74,7 +76,7 @@ def main():
     res = {"prog": defaultdict(list), "beat": defaultdict(list), "tonic": defaultdict(list), "local_mel": defaultdict(list)}
     meta = []
     for k in range(K):
-        split = f"cv/fold{k}.json"
+        split = f"cv/fold{k}{SUF}.json"
         old, cons, v3 = get("labels", split), get("labels_consensus", split), get("labels_v3", split)
         ms = F.models(f"{P}_f{k}")
         assert len(ms) == 3, f"fold {k}: {len(ms)} models"
