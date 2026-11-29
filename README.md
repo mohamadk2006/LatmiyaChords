@@ -33,8 +33,24 @@ Test set: 29 songs by 6 reciters the model never heard.
   several chords, which caps exact-match accuracy.
 - More data (992 / 2,034 songs), a wider model, stricter label filters and sub-beat inputs gave no clear
   gain; see the lab log below.
-- 95% range of the test score by resampling songs: about 47-60%. A 5-fold cross-validation by reciter
-  (every song tested once) is in progress.
+- 95% range of the test score by resampling songs: about 47-60%: 29 songs from 6 reciters is a small test.
+
+### Cross-validation by reciter (every song tested once)
+
+5 folds over all 766 songs of the 723-song set (41 reciters); each song is predicted by a model that never
+heard its reciter (each fold trains on ~570 songs). 759 songs have labelled beats.
+
+| Rule (all 759 songs, our labels) | Model | 95% range (songs) | Best no-learning baseline |
+|---|---|---|---|
+| Exact chord | **41.2%** | 39.5-42.8 | 18.6% |
+| Acceptable | **55.8%** | 54.4-57.3 | 31.5% |
+| Right chord among the top 3 | **69.7%** | – | – |
+
+- The original 29 test songs score 51.3% here (53.0% for the final model, same labels): the original test
+  reciters are easier than average, so 53% was optimistic; ~41% is the fairer all-reciter figure.
+- Accuracy depends strongly on the reciter: from ~50% (e.g. Ammar Al-Kinani, Basim Karbalaei) to under 25%
+  (Ali Bouhamad, Jaafar Al-Kashaami, Hussein Al-Abadi 9%).
+- The model stays 23-25 points above the no-learning baselines under every rule.
 
 ## Repository layout
 
@@ -370,3 +386,25 @@ src/separate.sh
   (as on validation since 26 Nov); the plugin keeps the progression model for steadier chords.
 - Suggested report wording: exact 53.2%; acceptable (exact or a close chord containing the sung note) 67.1%;
   the right chord is among the plugin's top 3 suggestions 84.1% of the time.
+
+### 29 Nov: cross-validation by reciter, 723-song set (`src/make_cv.py`, `src/run_cv.sh`, `src/cv_eval.py`)
+- Why: the fixed test set is 29 songs / 6 reciters (95% range about 47-60%), and validation is 14 songs /
+  2 reciters (about +-10 points), too small to rank models that differ by 1 point.
+- Folds: the 766 songs of split_v3 (train + val + test), 41 reciters dealt into 5 folds of ~153 songs
+  (largest reciter first, into the smallest fold). Per fold: test = its reciters, val = whole reciters from
+  the other folds (39-52 songs; early stopping, major offset, progression lambda), train = the rest
+  (561-574 songs). Same recipe as gcev3 (gce, 3 seeds per fold, `night.py`).
+- Training: 15 runs, 8-25 min each on the MacBook. Seed val per fold: f0 0.49-0.50, f1 0.38-0.40,
+  f2 0.43-0.45, f3 0.42 (stopped after 7-9 epochs, train 0.39), f4 0.42-0.44.
+- Scoring: consensus labels exist only for the first 145 songs, so all songs are scored on our own labels
+  (on those 145 songs: consensus 46.0% vs ours 46.4%, so the yardstick barely matters).
+- Results (model + progression, all 759 songs with labelled beats): exact 41.2% (95% by songs 39.5-42.8,
+  by reciters 37.9-43.9), root 43.6, near 63.6, acceptable 55.8; per beat: exact 41.9, top-2 59.4,
+  top-3 69.7. Baselines: tonic 17.5 / local melody 18.6 exact, 27.7 / 31.5 acceptable.
+- The original 29 test songs under cross-validation: 51.3% (gcev3, trained on all 723: 53.0%, same labels).
+  The drop from ~51 to ~41 is the songs, not the yardstick: the newer songs and reciters are harder or
+  have noisier labels.
+- Per reciter (exact): 9-87%; small reciters vary most. Hussein Al-Abadi (19 songs, 8.9%) is an outlier
+  worth a listen (labels or tuning).
+- Next: the same folds with the 2,034-song training set (`data/cv/fold<k>_v5.json`, identical val/test
+  songs; trained on the Mac Studio) to settle whether more data helps.
