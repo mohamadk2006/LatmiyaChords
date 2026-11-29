@@ -81,7 +81,7 @@ private:
     juce::TooltipWindow tooltips { this, 600 };
     juce::TextButton captureButton { "Capture" }, analyseButton { "Analyse" }, saveButton { "Save MIDI" },
                      unlockButton { "Unlock all" }, undoButton { "Undo" };
-    juce::ToggleButton playAlong { "Play along" }, smoothVL { "Smooth" }, newModel { "New model" };
+    juce::ToggleButton playAlong { "Play along" }, smoothVL { "Smooth" }, newModel { "Previous model" };
     juce::ComboBox voicingBox;
     juce::Slider stability, variety;
     juce::Label stabilityLabel { {}, "Changes" }, varietyLabel { {}, "Variety" }, voicingLabel { {}, "Voicing" },

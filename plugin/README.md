@@ -97,5 +97,14 @@ metre, tempo. Saved with the project. Host test checks the estimate exists and w
 Off = current model (`models/gce_s*.pt`). On = same recipe retrained on 723 songs (27 Nov; was 22 more reciters / gcev2)
 (`models/gcev3_s*.pt`, major offset 1.0, `models/progression_v3.json`); press Analyse again after switching
 (this clears locks). Saved with the project. The status line starts with [Current model] or [New model].
-HostTest: set `LATMIYA_NEW_MODEL=1` to analyse with the new model. On a test song (Qahtan Al-Budairi) the two
+HostTest: set `LATMIYA_NEW_MODEL=1` to analyse with the toggle's model (since 29 Nov: the previous model). On a test song (Qahtan Al-Budairi) the two
 models differ on 47 of 149 bars; Python/C++ parity 149/149 for both.
+
+### 29 Nov: plugin switched to gcev5 (2,034 training songs)
+Default model = `models/gcev5_s*.pt` (major offset 1.0 chosen on validation, `models/progression_v5.json` fit on
+the split_v5 training songs; `src/export_gcev5.py`). Reason: reciter cross-validation on 759 songs / 41 reciters
+gives +2.8 points exact over the 723-song recipe (44.0% vs 41.2%), 35 of 41 reciters better
+(`outputs/cv723_vs_cv2034.json`). The "New model" switch is now **"Previous model"** (gcev3, 723 songs) for A/B
+listening; it is saved as `previous_model`, so old projects that had "New model" on open on the current model.
+Checked: HostTest passes end to end on 4 test songs; Python/C++ parity 81/81 bars; the helper reports
+"gce x3, 2,034 songs (gcev5)" by default and gcev3 with the switch on.

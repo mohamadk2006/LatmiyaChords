@@ -336,13 +336,13 @@ LatmiyaEditor::LatmiyaEditor (LatmiyaProcessor& p) : AudioProcessorEditor (&p), 
     playAlong.setToggleState (proc.playAlong.load(), juce::dontSendNotification);
     playAlong.onClick = [this] { proc.playAlong = playAlong.getToggleState(); };
     addAndMakeVisible (playAlong);
-    newModel.setTooltip ("Listening test: the model retrained on 723 songs (30 more reciters, 3x the data). "
-                         "Press Analyse again after switching. Off = the current model.");
+    newModel.setTooltip ("A/B listening test: the previous model (723 training songs). Off = the current model "
+                         "(2,034 training songs, +2.8 points in cross-validation). Press Analyse again after switching.");
     newModel.setToggleState (proc.useNewModel.load(), juce::dontSendNotification);
     newModel.onClick = [this]
     {
         proc.useNewModel = newModel.getToggleState();
-        status.setText (juce::String ("Press Analyse to hear the ") + (proc.useNewModel ? "new" : "current")
+        status.setText (juce::String ("Press Analyse to hear the ") + (proc.useNewModel ? "previous" : "current")
                         + " model (this clears locked bars).", juce::dontSendNotification);
     };
     addAndMakeVisible (newModel);

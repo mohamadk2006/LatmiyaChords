@@ -18,9 +18,13 @@ bar by bar (with two alternatives per bar), drag the MIDI onto an instrument tra
 | 8. Evaluation | exact, root, "acceptable" (a close chord containing the sung note), top-3; baselines; McNemar; cross-validation by reciter | `src/night_final.py`, `src/acceptable.py`, `src/cv_eval.py` |
 | 9. Plugin | JUCE VST3; runs the same model through a helper | `plugin/`, `src/plugin_helper.py` |
 
-## Results (final model: 723 training songs, 33 reciters)
+## Results
 
-Test set: 29 songs by 6 reciters the model never heard.
+**Plugin model (29 Nov): gcev5, trained on 2,034 songs.** Fair accuracy (reciter cross-validation, 759 songs,
+41 reciters, see below): **44.0% exact, 58.0% acceptable, 76.6% top-3**, about 25 points above the baselines.
+
+First evaluation (gcev3, 723 training songs, 33 reciters) on the fixed test set: 29 songs by 6 reciters the
+model never heard. These reciters turned out easier than average, so these numbers are optimistic.
 
 | Rule | Model | Best no-learning baseline | Random |
 |---|---|---|---|
@@ -69,7 +73,7 @@ heard its reciter (each fold trains on ~570 songs). 759 songs have labelled beat
 ```
 src/        all scripts (pipeline, training, evaluation, plugin helper); each file starts with a docstring
 plugin/     JUCE VST3 source (Source/, Tests/, CMakeLists.txt); JUCE itself is not included
-models/     trained models used by the plugin (gcev3_s*.pt = final, gce_s*.pt = previous) + decoder tables
+models/     trained models (gcev5_s*.pt = plugin model, gcev3_s*.pt = previous / A-B switch, gce_s*.pt = first) + decoder tables
 data/       split*.json (train/val/test by reciter), cv/ (cross-validation folds), dataset.csv (song survey)
 outputs/    evaluation results (*.json, evaluation.md)
 reports/    related work and experiment reports
@@ -436,3 +440,5 @@ src/separate.sh
   overturned: on 759 songs and 41 reciters, more data clearly helps. The 6 original test reciters happen to be
   ones that do not gain.
 - Hussein Al-Abadi stays the worst (8.9% -> 6.3%): a label or tuning problem, not lack of data.
+- Decision: the plugin now uses gcev5 (trained on all 2,034 songs, `src/export_gcev5.py`: major offset 1.0 by
+  validation macro F1, transitions fit on the split_v5 training songs). Its "Previous model" switch gives gcev3.

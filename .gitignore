@@ -17,9 +17,10 @@
 !/data/cv/
 /data/cv/_tmp_*
 
-# models: final (gcev3) and previous (gce) models + decoder tables used by the plugin
+# models: plugin model (gcev5), previous (gcev3, gce) models + decoder tables used by the plugin
 /models/*
 !/models/gcev3_s*.pt
+!/models/gcev5_s*.pt
 !/models/gce_s*.pt
 !/models/*.json
 

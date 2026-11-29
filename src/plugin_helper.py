@@ -37,27 +37,28 @@ from evaluate import load_model
 
 NAMES = [T.PCS[c // 2] + ("m" if c % 2 else "") for c in range(24)]
 
-# Model (24 Nov): ensemble of 3 GRUs trained with the noise-robust GCE loss (src/night.py gce),
-# chosen on the validation reciters; on the 6 test reciters 50.4% exact / 80.6% top-3 vs 45.4% /
-# 77.4% for the previous model (McNemar p < 1e-36, 21 of 29 songs better). Major offset 0 (chosen on
-# validation); progression weight kept at 0.25 so the plugin's change-rate slider has an effect
-# (costs 0.1 point on validation vs 0). Delete models/gce_s*.pt to go back to models/gru.pt.
-GCE_MODELS = sorted(T.MODELS.glob("gce_s*.pt"))
-# 26 Nov, for a listening test only: same recipe retrained on 102 + 128 songs (22 new reciters,
-# data/split_v2.json). Validation 48.3 vs 47.1, test 50.1 vs 50.4 (18 of 29 test songs better).
-# Major offset 1.0 (chosen on validation), its own transition table.
-NEW_MODELS = sorted(T.MODELS.glob("gcev3_s*.pt"))   # 27 Nov: 723 train songs (gcev2: 230, not adopted)
+# Model (29 Nov): gcev5, an ensemble of 3 GRUs trained with the noise-robust GCE loss (src/night.py gce) on the
+# 2,034-song set (data/split_v5.json). Reciter cross-validation (759 songs, 41 reciters, src/cv_compare.py):
+# +2.8 points exact over the 723-song recipe (41.2 -> 44.0%), 35 of 41 reciters better. Major offset 1.0 and
+# transition table chosen / fit on validation and training songs only (src/export_gcev5.py). Progression weight
+# kept at 0.25 so the plugin's change-rate slider has an effect (costs ~0.9 point on validation vs 0).
+# "--model previous" = gcev3 (723 songs, 27 Nov), for an A/B listening test. Without gcev5 files: gce, then gru.
+MODELS = {"current": ("gcev5", 1.0, "progression_v5.json", "gce x3, 2,034 songs (gcev5)"),
+          "previous": ("gcev3", 1.0, "progression_v3.json", "gce x3, 723 songs (gcev3)")}
 WHICH = "current"
 
 
 def chord_model():
-    """(predictor with .logits(t), major offset, progression weight)."""
-    if WHICH == "new" and NEW_MODELS:
-        return ensemble(NEW_MODELS), 1.0, 0.25
+    """(predictor with .logits(t), major offset, progression weight, transition file, model name)."""
+    tag, off, prog, name = MODELS[WHICH]
+    paths = sorted(T.MODELS.glob(f"{tag}_s*.pt"))
+    if paths:
+        return ensemble(paths), off, 0.25, prog, name
+    gce = sorted(T.MODELS.glob("gce_s*.pt"))   # fallback: 24 Nov model (102 songs)
+    if gce:
+        return ensemble(gce), 0.0, 0.25, "progression.json", "gce x3, 102 songs (fallback)"
     cal = json.loads((T.MODELS / "calibration.json").read_text())
-    if not GCE_MODELS:
-        return load_model("gru"), cal["major_offset"], cal.get("progression_lambda", 0.25)
-    return ensemble(GCE_MODELS), 0.0, 0.25
+    return load_model("gru"), cal["major_offset"], cal.get("progression_lambda", 0.25), "progression.json", "gru"
 
 
 def ensemble(paths):
@@ -121,9 +122,8 @@ def analyse(audio, s):
     h = h / (h.sum(1, keepdims=True) + 1e-6)
     x = np.concatenate([h, voiced[:, None], level[:, None]], 1).astype(np.float32)
     t = {"name": "capture", "x": x, "root": np.zeros(len(x), int)}
-    model, offset, lam = chord_model()
+    model, offset, lam, prog, name = chord_model()
     logp = G.model_logp(model, t, offset)                                # (beats, 24)
-    prog = "progression_v3.json" if WHICH == "new" and NEW_MODELS else "progression.json"
     P = np.array(json.loads((T.MODELS / prog).read_text())["P"])
     bpm = 60.0 / np.diff(beat_times) * beat_len if len(beat_times) > 1 else np.array([s["bpm"]])
     return {"names": NAMES, "num": s["num"], "den": s["den"], "beat_len_ppq": beat_len,
@@ -131,8 +131,7 @@ def analyse(audio, s):
             "hist": h.round(3).tolist(),             # per-beat vocal pitch-class histogram: finds repeated sections
             "repeats": json.loads((T.MODELS / "repeats.json").read_text()),
             "logp": logp.round(4).tolist(), "transition": G.matrix(P).round(4).tolist(),
-            "lambda": lam, "major_offset": offset, "model": ("new: gce x3, 723 songs (+30 reciters)" if WHICH == "new" and NEW_MODELS
-                                                       else "current: gce x3" if GCE_MODELS else "gru"),
+            "lambda": lam, "major_offset": offset, "model": name,
             "tempo_min": float(np.min(bpm)), "tempo_max": float(np.max(bpm)),
             "maqam": maqam.estimate(h, voiced, logp),   # rule of thumb (src/maqam.py): tonic 19/32, maqam 6/10 vs hand notes
             "seconds": round(time.time() - t0, 1), "voiced_share": float(voiced.mean())}
@@ -143,9 +142,9 @@ if __name__ == "__main__":
     ap.add_argument("--audio", required=True)
     ap.add_argument("--session", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--model", choices=["current", "new"], default="current")
+    ap.add_argument("--model", choices=["current", "previous", "new"], default="current")  # "new": old name of previous
     a = ap.parse_args()
-    WHICH = a.model
+    WHICH = "previous" if a.model == "new" else a.model
     try:
         res = analyse(a.audio, json.loads(Path(a.session).read_text()))
     except Exception as e:                                     # the plugin shows this message

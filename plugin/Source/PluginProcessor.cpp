@@ -26,7 +26,7 @@ public:
                                  "--audio", audioFile.getFullPathName(),
                                  "--session", sessionFile.getFullPathName(),
                                  "--out", outFile.getFullPathName(),
-                                 "--model", useNew ? "new" : "current" };
+                                 "--model", useNew ? "previous" : "current" };
         if (! proc.start (args))
         {
             message = "Could not start Python";
@@ -283,7 +283,7 @@ void LatmiyaProcessor::analyse()
     analysisThread = std::make_unique<AnalysisThread> (captureFile, session, out, useNewModel.load());
     analysisThread->startThread();
     state = State::analysing;
-    setStatus (juce::String ("Analysing the vocal (pitch tracking + ") + (useNewModel ? "new" : "current") + " model)...");
+    setStatus (juce::String ("Analysing the vocal (pitch tracking + ") + (useNewModel ? "previous" : "current") + " model)...");
 }
 
 void LatmiyaProcessor::shiftBars (int delta)
@@ -406,7 +406,7 @@ void LatmiyaProcessor::timerCallback()
         model.variety = variety;
         model.decode (stability);
         state = State::ready;
-        setStatus (juce::String (useNewModel ? "[New model] " : "[Current model] ")
+        setStatus (juce::String (useNewModel ? "[Previous model] " : "[Current model] ")
                    + juce::String ((int) model.bars.size()) + " bars analysed. Click an alternative to choose it (it locks); "
                    "right-click to unlock. Drag chords and bass to instrument tracks at bar 1.");
     }
@@ -419,7 +419,7 @@ void LatmiyaProcessor::getStateInformation (juce::MemoryBlock& dest)
     o->setProperty ("model", model.toVar());
     o->setProperty ("stability", stability);
     o->setProperty ("variety", variety);
-    o->setProperty ("new_model", useNewModel.load());
+    o->setProperty ("previous_model", useNewModel.load());
     const auto text = juce::JSON::toString (juce::var (o), true);
     dest.replaceAll (text.toRawUTF8(), text.getNumBytesAsUTF8());
 }
@@ -430,7 +430,7 @@ void LatmiyaProcessor::setStateInformation (const void* data, int size)
     if (! v.isObject()) return;
     stability = v.hasProperty ("stability") ? (float) (double) v["stability"] : 1.0f;
     variety = v.hasProperty ("variety") ? (float) (double) v["variety"] : 0.5f;
-    useNewModel = v.hasProperty ("new_model") && (bool) v["new_model"];
+    useNewModel = v.hasProperty ("previous_model") && (bool) v["previous_model"];   // 29 Nov: old "new_model" (gcev3) sessions open on the current model
     model.fromVar (v["model"]);
     model.variety = variety;
     if (! model.empty() && model.shift != 0)
