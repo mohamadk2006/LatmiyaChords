@@ -1,6 +1,6 @@
 # Latmiya chords stand nearly alone in research
 
-**Bottom line.** In our search we found **no other system that suggests chords from a sung Arabic (quarter-tone) vocal**. We also found no system of any kind that reports a measured chord accuracy from sung audio on singers it has never heard. The closest relative is Microsoft's MySong (2008). It uses almost the same recipe as ours (a pitch histogram per bar, a chord HMM, Viterbi, and sharing across the 12 keys), but it was judged only by listeners, with no accuracy number ([MSR](https://www.microsoft.com/en-us/research/?p=145410); [AAAI 2008](https://microsoft.com/en-us/research/uploads/prod/2016/02/mysongaaai2008.pdf)). The academic harmonizers nearest to our task work from clean symbolic melodies of Western songs. They report **35-38% exact accuracy over 49 chord classes** ([Yeh et al. 2021](https://ar5iv.labs.arxiv.org/html/2001.02360)) and about **47% for a 1-bar model over 24 triads** ([Lim et al. 2017](https://arxiv.org/pdf/1712.01011)). Our **45% exact / 74-76% top-3** (project measurement) is in the same range, from noisier input. The inputs, labels and scoring are not the same, though, so this does not mean we are "as good as" those systems. Commercial tools (Cubase, Logic, Melodyne, Scaler) *transcribe* chords from audio where several notes sound together. None we found *harmonizes* a solo vocal, and none re-solves the whole progression after a user locks a chord. Our 45% is agreement with labels that are only about 82% correct, so the true accuracy is still unknown.
+**Bottom line.** In our search we found **no other system that suggests chords from a sung Arabic (quarter-tone) vocal**. We also found no system of any kind that reports a measured chord accuracy from sung audio on singers it has never heard. The closest relative is Microsoft's MySong (2008). It uses almost the same recipe as ours (a pitch histogram per bar, a chord HMM, Viterbi, and sharing across the 12 keys), but it was judged only by listeners, with no accuracy number ([MSR](https://www.microsoft.com/en-us/research/?p=145410); [AAAI 2008](https://microsoft.com/en-us/research/uploads/prod/2016/02/mysongaaai2008.pdf)). The academic harmonizers nearest to our task work from clean symbolic melodies of Western songs. They report **35-38% exact accuracy over 49 chord classes** ([Yeh et al. 2021](https://ar5iv.labs.arxiv.org/html/2001.02360)) and about **47% for a 1-bar model over 24 triads** ([Lim et al. 2017](https://arxiv.org/pdf/1712.01011)). Our **44% exact / 58% acceptable / 77% top-3** (cross-validation over 41 reciters and 759 songs, each song predicted by a model that never heard its reciter; project measurement) is in the same range, from noisier input. The inputs, labels and scoring are not the same, though, so this does not mean we are "as good as" those systems. Commercial tools (Cubase, Logic, Melodyne, Scaler) *transcribe* chords from audio where several notes sound together. None we found *harmonizes* a solo vocal, and none re-solves the whole progression after a user locks a chord. Our 44% is agreement with labels that are only about 82% correct, so the true accuracy is still unknown.
 
 ---
 
@@ -19,13 +19,13 @@ Two neighbours deserve a closer look. **MIDI-SAG** gets its training chords by r
 
 On the Arabic side, the work is about *recognizing* the mode, not *harmonizing* it. Maqam and makam recognition uses pitch-distribution templates, the same family as our 24-bin histogram. Examples are Gedik & Bozkurt for Turkish makam, and Arab-Andalusian nawba recognition, which reached **75% on 77 recordings** ([SMC 2018](https://research.unipd.it/retrieve/e14fb26b-4893-3de1-e053-1705fe0ac030/2018-pretto_SMC_final.pdf)). Quran maqam classifiers report **95.7%**, but on only **2 reciters** with random splits ([IEEE Access 2021](https://doaj.org/article/757fc24a63944092a3a44394a4679be9)). The nearest generative work is MazzikaAI, which prompts a text-to-music model for maqam accompaniment ([arXiv 2608.10360](https://arxiv.org/abs/2608.10360)), and AMICOR, a corpus that pairs vocal improvisation with instrumental responses ([GitHub](https://github.com/FadiGhawanmeh/AMICOR)). Neither outputs chord labels. We found no work on latmiya and no chord-annotated Arabic dataset ([maqam notes, ORD-CC32](https://arxiv.org/abs/2506.14503)).
 
-## Our 45% sits between symbolic harmonizers and full-mix transcribers
+## Our 44% sits between symbolic harmonizers and full-mix transcribers
 
 The numbers below come from different tasks. Read them as a map of the field, not a leaderboard.
 
 | System | Setting | Reported score |
 |---|---|---|
-| **Ours** | Sung audio, 24 triads, unseen reciters, auto labels | **45%** exact, 74-76% top-3 |
+| **Ours** (gcev5, 2,034 training songs) | Sung audio, 24 triads, unseen reciters (5-fold CV, 41 reciters), auto labels | **44%** exact, 58% acceptable, 77% top-3 |
 | Lim 2017 (1-bar DNN) | Symbolic, 24 triads, per bar | 46.93% |
 | Yeh 2021 MTHarmonizer | Symbolic, 49 classes | 38% |
 | Interpretable harmonizer | Hooktheory | 20.5% exact, 31.7% root |
@@ -38,13 +38,13 @@ Sources, top to bottom: project measurement; [Lim](https://arxiv.org/pdf/1712.01
 
 **What the comparison does say.** Melody-only harmonization has a low ceiling even with clean data: strong models score 35-38% exact ([Yeh](https://ar5iv.labs.arxiv.org/html/2001.02360)). The authors note that "there are no strict answers" for this task. Expert humans agree on the root of pop chords only about **76%** of the time ([arXiv 2509.01588](https://arxiv.org/html/2509.01588)). Our top-3 figure fits that ambiguity. Hookpad Aria, a commercial melody→harmony tool, has users accept about **23%** of its suggestions ([arXiv 2502.08122](https://arxiv.org/abs/2502.08122v1)). That is a usage metric, not accuracy, but it shows that "right on the first try" is rare even in a shipped product.
 
-**Honest weak spots against these baselines.** Our exact accuracy (45%) equals an oracle that always predicts the song's most common chord (46%). That oracle cheats by using the labels, so nobody can deploy it, but it shows that most of our exact-match score is "getting the home chord right". Root accuracy (about 46%) is barely above exact accuracy. So almost all our errors are a wrong root, not just a major/minor mix-up. Results per reciter range from **25% to 83%**, and macro F1 is **0.39**, so rare chords are weak (all project measurements). Finally, Yeh, MySong and ReaLchords all ran **listening tests**, and we have not.
+**Honest weak spots against these baselines.** On the original 29-song test, our exact accuracy then (45%) equalled an oracle that always predicts the song's most common chord (46%). That oracle cheats by using the labels, so nobody can deploy it, but it shows that most of our exact-match score is "getting the home chord right". Root accuracy (46% in cross-validation) is barely above exact accuracy (44%). So almost all our errors are a wrong root, not just a major/minor mix-up. Results per reciter range from **9% to 87%** in cross-validation (41 reciters), and macro F1 on the original test was **0.39**, so rare chords are weak (all project measurements). Finally, Yeh, MySong and ReaLchords all ran **listening tests**, and we have not.
 
 ## Where we beat them
 
-**The only measured accuracy from sung audio that we found.** MySong reported listener ratings only ([MSR](https://www.microsoft.com/en-us/research/?p=145410)). The vocal-to-audio systems report FAD, preference or key accuracy, such as MIDI-SAG's **0.555 key accuracy** when melody is detected from audio ([MIDI-SAG](https://arxiv.org/html/2602.22029v2)). We report exact, top-3, root and macro F1 on held-out singers, measured against baselines (21-23%) (project measurement).
+**The only measured accuracy from sung audio that we found.** MySong reported listener ratings only ([MSR](https://www.microsoft.com/en-us/research/?p=145410)). The vocal-to-audio systems report FAD, preference or key accuracy, such as MIDI-SAG's **0.555 key accuracy** when melody is detected from audio ([MIDI-SAG](https://arxiv.org/html/2602.22029v2)). We report exact, root, acceptable, top-3 and macro F1 on held-out singers, with 95% ranges, measured against no-learning baselines (about 18% exact / 31% acceptable) (project measurement).
 
-**A stricter evaluation than the Arabic MIR work.** The 92-96% maqam results come from **2 reciters** or **7 dastgahs** with random splits ([IEEE Access](https://doaj.org/article/757fc24a63944092a3a44394a4679be9); [BiLGNet](https://arxiv.org/pdf/2203.15335)). Our split by reciter (6 unseen test reciters) is rarer in this literature and much harder.
+**A stricter evaluation than the Arabic MIR work.** The 92-96% maqam results come from **2 reciters** or **7 dastgahs** with random splits ([IEEE Access](https://doaj.org/article/757fc24a63944092a3a44394a4679be9); [BiLGNet](https://arxiv.org/pdf/2203.15335)). Our cross-validation by reciter (41 reciters, 759 songs, every song tested by a model that never heard its reciter) is rarer in this literature and much harder.
 
 **Quarter-tone input in a harmonizer.** We found no other harmonizer that takes quarter-tone or maqam input. Every chord detector found, in research or commercial products, assumes 12 equal semitones ([tools notes: Korg Pa5X Oriental, Ableton maqam presets](https://www.korg.com/us/products/synthesizers/pa5x_oriental/); [Ableton](https://tuning.ableton.com/arabic-maqam/maqam-guide)).
 
@@ -56,9 +56,28 @@ Sources, top to bottom: project measurement; [Lim](https://arxiv.org/pdf/1712.01
 
 ## The true accuracy is unknown, and that matters most
 
-Our 45% measures **agreement with labels that are about 82% correct**. If model errors and label errors were independent, true accuracy would be about 45 / 0.82 ≈ 55% ([improvement notes, derived from the pseudo-labelling literature](https://arxiv.org/abs/2602.19778)). **Treat this as a rough, unverified inference, not a result.** The errors are probably *not* independent. The labeller and the model likely trip on the same ambiguous bars, such as relative major/minor or fifth-related chords. Correlated errors could push true accuracy either above or below 55%.
+Our 44% measures **agreement with labels that are about 82% correct**. If model errors and label errors were independent, true accuracy would be about 44 / 0.82 ≈ 54% ([improvement notes, derived from the pseudo-labelling literature](https://arxiv.org/abs/2602.19778)). **Treat this as a rough, unverified inference, not a result.** The errors are probably *not* independent. The labeller and the model likely trip on the same ambiguous bars, such as relative major/minor or fifth-related chords. Correlated errors could push true accuracy either above or below 54%.
 
-Beats within a song are correlated, so the error bar depends on the number of songs, not beats. Assuming a spread of 0.10 between songs, the 95% error bar is about **±6 points with 10 songs and ±4.4 with 20** (own calculation in the notes, using the standard 1.96·SD/√k formula). That is why we recommend about 15-20 songs that cover all 6 test reciters.
+Beats within a song are correlated, so the error bar depends on the number of songs, not beats. Assuming a spread of 0.10 between songs, the 95% error bar is about **±6 points with 10 songs and ±4.4 with 20** (own calculation in the notes, using the standard 1.96·SD/√k formula). For a listening test that is why we recommend about 15-20 songs across several reciters. (For the label-agreement score itself, cross-validation over 759 songs already gives about ±1.6 points.)
+
+## Status update (30 Nov)
+
+Since this report was written (26 Nov), the headline numbers moved from a fixed 29-song test to **5-fold
+cross-validation by reciter** (759 songs, 41 reciters). That showed the old 45-53% test figures were optimistic
+(the 6 test reciters are easier than average). It also showed that **more data helps** (+2.8 points exact going
+from ~570 to ~1,550 training songs per fold), so the plugin now uses the model trained on 2,034 songs (gcev5).
+
+| # | Idea from the list below | Status |
+|---|---|---|
+| 1 | Standard metrics | Partly done: root, near, acceptable, top-k, note-in-label (62%), bootstrap ranges; mir_eval and listening test not yet |
+| 2 | Capacity test | Done: wider GRUs on 992 and 2,034 songs gave no gain |
+| 3 | Labeller vote | Not done |
+| 4 | Chord-function head | Not done |
+| 5 | Hooktheory pretraining | Not done |
+| 6 | Class reweighting | Not done |
+| 7 | Pitch augmentation / bins | Sub-beat and held-note inputs tried, no gain; jitter not done |
+| 8 | Noise-robust loss (GCE) | Done: it is the current model |
+| 9 | Labels from plugin locks | Not done (product work) |
 
 ## Prioritized improvements
 
@@ -86,7 +105,7 @@ Beats within a song are correlated, so the error bar depends on the number of so
 
 **5. Pretrain on Hooktheory mapped to 24-bin histograms.** Hooktheory has **9,226-15,440** clean melody/chord pairs ([Yeh](https://ar5iv.labs.arxiv.org/html/2001.02360); [arXiv 2601.16150](https://arxiv.org/html/2601.16150v1)). Our learning curve shows only about 2-3 points for 4× more data (project measurement), and Western harmony differs from latmiya practice. Expect a few points at most. Fine-tune with a small learning rate.
 
-**6. Reweight classes if rare chords matter.** ChordFormer's reweighted loss raised average per-class accuracy from **38.8% to about 44.7%**, at a small cost in frame accuracy ([ChordFormer](https://arxiv.org/html/2502.11840v1)). This targets our 0.39 macro F1, not the headline 45%.
+**6. Reweight classes if rare chords matter.** ChordFormer's reweighted loss raised average per-class accuracy from **38.8% to about 44.7%**, at a small cost in frame accuracy ([ChordFormer](https://arxiv.org/html/2502.11840v1)). This targets our 0.39 macro F1, not the headline 44%.
 
 **7. Augment pitch and test bin choices.** Turkish makam work uses much finer bins than 24 per octave, because real intonation drifts from 24-TET ([ISMIR 2013](https://archives.ismir.net/ismir2013/paper/000185.pdf)). Practitioners avoid putting half-flat degrees into chords and treat them as non-chord tones ([DergiPark 2025](https://dergipark.org.tr/tr/download/article-file/4380418)). Worth testing: pitch jitter of ±½ bin, soft assignment of each note to nearby bins, and merging quarter-tone bins into their neighbours. The gain is unknown.
 
@@ -96,6 +115,6 @@ Beats within a song are correlated, so the error bar depends on the number of so
 
 ## Conclusion
 
-The literature reframes our result. Our 45% looks low next to the 80%+ of chord transcription, but that compares two different tasks. The honest comparison is with melody-only harmonizers, which sit at 35-47% even with perfect notes and human labels, and with human annotators, who disagree on about a quarter of roots. Against that background, our real gap is not the model. It is that **we cannot yet say how accurate we are**, because we have no listening test and our labels are only about 82% correct. The cheapest, highest-value work is therefore measurement: compute standard metrics and run a listening test.
+The literature reframes our result. Our 44% looks low next to the 80%+ of chord transcription, but that compares two different tasks. The honest comparison is with melody-only harmonizers, which sit at 35-47% even with perfect notes and human labels, and with human annotators, who disagree on about a quarter of roots. Against that background, our real gap is not the model. It is that **we cannot yet say how accurate we are**, because we have no listening test and our labels are only about 82% correct. The cheapest, highest-value work is therefore measurement: compute standard metrics and run a listening test.
 
 On the modelling side, the underfitting plus seven failed tweaks point to one limit: a melody heard beat by beat underdetermines its chords. Gains are likelier from better labels (labeller voting), musically structured targets (chord function) and the plugin's human-in-the-loop locks than from more architecture. The novelty claims that survive our search are a quarter-tone, speaker-independent harmonizer for an unstudied genre; a documented separation-bleed leakage trap; and a DAW workflow that re-solves the whole progression around user locks. Each of these holds as "none found in our search", not as proof that nothing exists. A targeted search of the CompMusic and ISMIR late-breaking proceedings would firm them up.
