@@ -24,6 +24,11 @@
 !/models/gcev5_s*.pt
 !/models/gce_s*.pt
 !/models/*.json
+# 36-chord model (src/train_sus.py): plugin candidate + cross-validation networks (~0.5 MB each), not the logs
+!/models/sus_s*.pt
+!/models/exp_sus/
+/models/exp_sus/*
+!/models/exp_sus/sus_f*_s*.pt
 
 # plugin: source only (JUCE and the build are fetched / generated)
 /plugin/*

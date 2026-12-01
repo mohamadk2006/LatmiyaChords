@@ -22,7 +22,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import train_chords as T
 
-BARS = json.loads((T.ROOT / "data" / "bars.json").read_text())
+BARS = T.load_bars()
 OUT = T.MODELS / "progression.json"
 INTERVAL = ["stay/same root", "+1", "+2", "+3", "+4", "+5", "+6", "+7", "+8", "+9", "+10", "+11"]
 

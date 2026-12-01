@@ -33,6 +33,21 @@ QUAL = {"maj": 0, "m": 1}
 nf = lambda t: unicodedata.normalize("NFC", t)
 
 
+def bars_file():
+    """data/bars.json, or the copy on the external drive (LATMIYA_DRIVE=<drive>/LatmiyaChords) when it is not
+    linked into data/ (Windows cannot link a single file without admin rights). Read-only."""
+    local = ROOT / "data" / "bars.json"
+    if local.exists() or not os.environ.get("LATMIYA_DRIVE"):
+        return local
+    return Path(os.environ["LATMIYA_DRIVE"]) / "project_data" / "bars.json"
+
+
+def load_bars():
+    """Bar starts per song; empty when bars.json is not available (the plugin helper does not need it)."""
+    f = bars_file()
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
 # ------------------------------------------------------------------ data
 def load_track(name):
     files = {nf(p.stem): p for p in FEAT.glob("*.npz")}

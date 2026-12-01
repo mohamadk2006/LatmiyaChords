@@ -19,7 +19,10 @@ Usage: python src/night.py <variant> [--seeds 0,1,2] [--threads 2] [--device cpu
 Results appended to outputs/night_results.json (one key per variant+seed).
 """
 import argparse
-import fcntl
+try:
+    import fcntl                      # file lock; not available on Windows
+except ImportError:
+    fcntl = None
 import json
 import sys
 import time
@@ -42,12 +45,14 @@ FUNC_MIN = {(0, 1): 0, (3, 0): 0, (5, 1): 1, (8, 0): 1, (2, 1): 1, (7, 0): 2, (7
 def record(key, value):
     OUT.touch()
     with OUT.open("r+") as f:
-        fcntl.flock(f, fcntl.LOCK_EX)
+        if fcntl:
+            fcntl.flock(f, fcntl.LOCK_EX)
         txt = f.read()
         res = json.loads(txt) if txt.strip() else {}
         res[key] = value
         f.seek(0); f.truncate(); f.write(json.dumps(res, indent=1))
-        fcntl.flock(f, fcntl.LOCK_UN)
+        if fcntl:
+            fcntl.flock(f, fcntl.LOCK_UN)
 
 
 def add_func(tracks):
