@@ -458,3 +458,15 @@ src/separate.sh
   chord: with no third sung, major, minor and sus all fit, and the choice is the producer's.
 - Decision: the plugin keeps the 24-chord model. Sus is better offered as a voicing choice (play the chord
   without its third) than predicted.
+
+### 2 Dec: neutral thirds in the voice over "no-third" labels (`src/neutral_third_vocal.py`)
+- Question: the labeller folds the pads to 12 notes, so a pad chord with a neutral third (C - E half-flat - G)
+  may come out as sus or power chord. Then the singer should sing the neutral third more often on those beats.
+- 2,077 usable songs, confident labelled beats; vocal 24-bin histogram at the minor, neutral and major third of
+  the labelled root (`outputs/neutral_third_vocal.json`). When a third is sung, it is the neutral one on
+  8.4% of major and 9.5% of minor beats, but 21.4% of sus2, 27.2% of sus4 and 26.2% of power-chord beats.
+- So neutral thirds and "no-third" labels go together (2.5-3x), but only on about 8-11% of sus beats is there
+  such a sign in the voice (a third is sung on 31-43% of them): it does not rescue the 36-chord model.
+- Open: on those beats, do the pads play no third (labels right; arrangers avoid the clash -> a "no-third
+  voicing" rule in the plugin) or a neutral third (labels wrong -> a neutral chord class)? Needs the pads
+  analysed in 24 bins (quarter tones) instead of 12.
