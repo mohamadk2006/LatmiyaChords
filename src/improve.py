@@ -28,7 +28,7 @@ import torch.nn as nn
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import train_chords as T
 
-BARS = json.loads((T.ROOT / "data" / "bars.json").read_text())
+BARS = T.load_bars()
 SCORES = T.ROOT / "data" / "label_scores"
 EXP = T.MODELS / "exp"
 LOG = T.ROOT / "outputs" / "improve_results.json"

@@ -46,6 +46,36 @@ prints a chord summary for that song from its pads and bass stems.
   the bass note). `src/night.py`: the chord model. `src/cv_eval.py`: the evaluation.
 - The README has the method, the results and the full lab log.
 
+## Training the 36-chord model (major, minor, sus) - `src/train_sus.py`
+Only training is needed: separation, beats, labels and vocal features are already on the drive and are not redone.
+Each 36-chord network starts from the matching 24-chord network and learns the sus chords on top
+(see the top of `src/train_sus.py`). 18 networks: 5 cross-validation folds x 3 seeds, plus 3 for the plugin.
+
+1. Get the branch and link the drive (step 3 above). The 24-chord cross-validation networks must be in
+   `models/exp/` (`night_cv2034_f<k>_s<seed>.pt`, on the drive under `LatmiyaChords/project/models/exp/`):
+   ```bash
+   ln -s "/Volumes/<drive name>/LatmiyaChords/project/models/exp" models/exp
+   ```
+2. Quick check (a few minutes, one network, one round; delete the file it saves afterwards):
+   ```bash
+   .venv/bin/python src/train_sus.py train --folds 0 --seeds 0 --max-epochs 1
+   rm models/exp_sus/sus_f0_s0.pt
+   ```
+   Expect `epoch 0 ... val` around 0.4 and one `epoch 1` line with its time.
+3. Everything (trains all 18, 6 at a time, prints a progress table every 30 s, then evaluates):
+   ```bash
+   .venv/bin/python src/train_sus.py all --jobs 6 --threads 2
+   ```
+   If it stops, run the same command again: finished networks are kept. Logs: `models/exp_sus/logs/`.
+4. Results: `outputs/sus_eval.json` (and the table printed at the end). Push them with the models:
+   ```bash
+   git add models/exp_sus/*.pt models/sus_s*.pt outputs/sus_eval.json
+   git commit -m "36-chord model: trained networks and evaluation"
+   git push
+   ```
+On Windows add `PYTHONUTF8=1` (song names are Arabic) and `LATMIYA_DRIVE=E:/LatmiyaChords` before the command;
+`bars.json` is then read from the drive.
+
 ## Working on a task
 Make a branch, commit there, and open a pull request:
 ```bash

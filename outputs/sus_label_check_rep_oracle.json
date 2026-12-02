@@ -1,0 +1,357 @@
+{
+ "truth_share": {
+  "maj": 0.19150467962562995,
+  "m": 0.3578113750899928,
+  "sus2": 0.09575233981281497,
+  "sus4": 0.251979841612671,
+  "5": 0.1029517638588913
+ },
+ "tables": {
+  "dev:major/minor": [
+   {
+    "cut": 0.0,
+    "beats": 284,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.08,
+    "beats": 284,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.15,
+    "beats": 284,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.25,
+    "beats": 237,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.4,
+    "beats": 105,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.6,
+    "beats": 0
+   }
+  ],
+  "dev:sus (sus2/sus4)": [
+   {
+    "cut": 0.0,
+    "beats": 91,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.08,
+    "beats": 91,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.15,
+    "beats": 91,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.25,
+    "beats": 0
+   },
+   {
+    "cut": 0.4,
+    "beats": 0
+   },
+   {
+    "cut": 0.6,
+    "beats": 0
+   }
+  ],
+  "dev:power (5)": [
+   {
+    "cut": 0.0,
+    "beats": 42,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.08,
+    "beats": 42,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.15,
+    "beats": 30,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.25,
+    "beats": 29,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.4,
+    "beats": 0
+   },
+   {
+    "cut": 0.6,
+    "beats": 0
+   }
+  ],
+  "test:major/minor": [
+   {
+    "cut": 0.0,
+    "beats": 337,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.08,
+    "beats": 337,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.15,
+    "beats": 330,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.25,
+    "beats": 299,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.4,
+    "beats": 161,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.6,
+    "beats": 0
+   }
+  ],
+  "test:sus (sus2/sus4)": [
+   {
+    "cut": 0.0,
+    "beats": 82,
+    "exact": 0.9878048780487805,
+    "merged": 0.9878048780487805,
+    "root": 1.0
+   },
+   {
+    "cut": 0.08,
+    "beats": 82,
+    "exact": 0.9878048780487805,
+    "merged": 0.9878048780487805,
+    "root": 1.0
+   },
+   {
+    "cut": 0.15,
+    "beats": 80,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.25,
+    "beats": 0
+   },
+   {
+    "cut": 0.4,
+    "beats": 0
+   },
+   {
+    "cut": 0.6,
+    "beats": 0
+   }
+  ],
+  "test:power (5)": [
+   {
+    "cut": 0.0,
+    "beats": 54,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.08,
+    "beats": 52,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.15,
+    "beats": 37,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.25,
+    "beats": 34,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.4,
+    "beats": 0
+   },
+   {
+    "cut": 0.6,
+    "beats": 0
+   }
+  ],
+  "all:major/minor": [
+   {
+    "cut": 0.0,
+    "beats": 621,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.08,
+    "beats": 621,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.15,
+    "beats": 614,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.25,
+    "beats": 536,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.4,
+    "beats": 266,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.6,
+    "beats": 0
+   }
+  ],
+  "all:sus (sus2/sus4)": [
+   {
+    "cut": 0.0,
+    "beats": 173,
+    "exact": 0.9942196531791907,
+    "merged": 0.9942196531791907,
+    "root": 1.0
+   },
+   {
+    "cut": 0.08,
+    "beats": 173,
+    "exact": 0.9942196531791907,
+    "merged": 0.9942196531791907,
+    "root": 1.0
+   },
+   {
+    "cut": 0.15,
+    "beats": 171,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.25,
+    "beats": 0
+   },
+   {
+    "cut": 0.4,
+    "beats": 0
+   },
+   {
+    "cut": 0.6,
+    "beats": 0
+   }
+  ],
+  "all:power (5)": [
+   {
+    "cut": 0.0,
+    "beats": 96,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.08,
+    "beats": 94,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.15,
+    "beats": 67,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.25,
+    "beats": 63,
+    "exact": 1.0,
+    "merged": 1.0,
+    "root": 1.0
+   },
+   {
+    "cut": 0.4,
+    "beats": 0
+   },
+   {
+    "cut": 0.6,
+    "beats": 0
+   }
+  ]
+ },
+ "sus_truth_breakdown": {
+  "same notes (merged)": 172,
+  "true sus2, same root": 1
+ }
+}
