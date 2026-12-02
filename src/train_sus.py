@@ -80,6 +80,7 @@ def load_track(name, reciter):
     qs = [r["quality"] for r in rows[:n]]
     conf = np.array([float(r["confidence"]) for r in rows[:n]], np.float32)
     q36 = np.full(n, 3)                                   # 3 = not on the 36-chord menu (power chord, no chord)
+    bass = root.copy()                                    # the labeller's own root (Csus2 stays C), for the naming rule
     for i, q in enumerate(qs):
         if q in ("maj", ""):
             q36[i] = 0
@@ -90,7 +91,7 @@ def load_track(name, reciter):
         elif q == "sus2" and root[i] >= 0:
             q36[i] = 2; root[i] = (root[i] + 7) % 12      # Csus2 = Gsus4
     ok_root = (root >= 0) & (conf > T.CONF_CUT)
-    t = {"name": name, "reciter": reciter, "x": x, "xin": x, "root": root, "qual": q36,
+    t = {"name": name, "reciter": reciter, "x": x, "xin": x, "root": root, "qual": q36, "bass": bass,
          "ok_root": ok_root, "ok_chord": ok_root & (q36 < 3)}
     # the 24-chord view of the same beats (sus and power chords: root only), for the old model's scoring
     t["ok_majmin"] = ok_root & (q36 < 2)
@@ -276,15 +277,52 @@ def notes(root, q):
     return {(root + i) % 12 for i in NOTES[q]}
 
 
+def sus_names(pr, pq):
+    """Naming rule for the bass: a sus chord stored as sus4 on R has the same notes as sus2 on R+5
+    (Gsus4 = G C D = Csus2). Per run of the same decoded chord, call it by the root that equals the root of the
+    nearest major/minor chord before or after it (the closer one; before wins a tie); if neither matches, sus4.
+    Returns the bass root per beat (-1 where the chord is not sus)."""
+    runs, s = [], 0
+    for i in range(1, len(pr) + 1):
+        if i == len(pr) or pr[i] != pr[s] or pq[i] != pq[s]:
+            runs.append((s, i, int(pr[s]), int(pq[s]))); s = i
+    out = np.full(len(pr), -1)
+    for j, (s, e, r, q) in enumerate(runs):
+        if q != 2:
+            continue
+        cand = {r, (r + 5) % 12}
+        prev = next(((s - b[1], b[2]) for b in reversed(runs[:j]) if b[3] < 2), None)
+        nxt = next(((b[0] - e, b[2]) for b in runs[j + 1:] if b[3] < 2), None)
+        name = r
+        for _, root in sorted([x for x in (prev, nxt) if x], key=lambda x: x[0]):
+            if root in cand:
+                name = root; break
+        out[s:e] = name
+    return out
+
+
 def rules(t, pr, pq):
-    """Per beat hits for the three rules (pq in 0/1/2 = major/minor/sus)."""
+    """Per beat (hits, beats) for each score (pq in 0/1/2 = major/minor/sus).
+      majmin, all, close : the three accuracy rules (see the module docstring)
+      sus_prec  : when the model says sus, how often the label is that sus chord
+      sus_rec   : of the beats labelled sus, how many the model gets exactly
+      sus_root  : on beats labelled sus, the model's root is one of the chord's two names (Gsus4 / Csus2);
+                  fair to the 24-chord model too, which cannot say sus but can still find the root
+      bass_rule : on beats labelled sus and predicted exactly, the naming rule gives the labeller's root
+      bass_sus4 : the same, when every sus chord is simply called sus4 (the rule has to beat this)"""
     m_all, m_mm = t["ok_chord"], t["ok_majmin"]
     exact = (pr == t["root"]) & (pq == t["qual"])
     close = np.array([len(notes(a, b) & notes(c, d)) >= 2 if m else False
                       for a, b, c, d, m in zip(pr, pq, t["root"], np.minimum(t["qual"], 2), m_all)])
-    return {"majmin": (int((exact & m_mm).sum()), int(m_mm.sum())),
-            "all": (int((exact & m_all).sum()), int(m_all.sum())),
-            "close": (int((close & m_all).sum()), int(m_all.sum()))}
+    lab_sus = m_all & (t["qual"] == 2)
+    said_sus = m_all & (pq == 2)
+    either = (pr == t["root"]) | (pr == (t["root"] + 5) % 12)
+    named = sus_names(pr, pq)
+    hit = exact & lab_sus
+    c = lambda h, m: (int((h & m).sum()), int(m.sum()))
+    return {"majmin": c(exact, m_mm), "all": c(exact, m_all), "close": c(close, m_all),
+            "sus_prec": c(exact, said_sus), "sus_rec": c(exact, lab_sus), "sus_root": c(either, lab_sus),
+            "bass_rule": c(named == t["bass"], hit), "bass_sus4": c(pr == t["bass"], hit)}
 
 
 def evaluate(folds, seeds):
@@ -324,8 +362,8 @@ def evaluate(folds, seeds):
         meta.append(fold)
         print(f"fold {k} ({time.time() - t0:.0f} s): {fold}", flush=True)
     rng = np.random.default_rng(0)
-    out = {"seed": seed, "folds": meta, "rules": {}}
-    print(f"\n{len(rows['24'])} test songs, 1 network per fold (seed {seed}) for both menus")
+    out = {"seeds": list(seeds), "folds": meta, "rules": {}}
+    print(f"\n{len(rows['24'])} test songs, {len(seeds)} network(s) per fold (seeds {list(seeds)}) for both menus")
     print(f"{'rule':8s}{'24 chords':>11s}{'36 chords':>11s}{'diff':>8s}{'95% range (reciters)':>24s}{'beats':>9s}")
     for rule in ("majmin", "all", "close"):
         a = {nm: (sum(r[rule][0] for r in rows[nm]), sum(r[rule][1] for r in rows[nm])) for nm in rows}
@@ -339,6 +377,17 @@ def evaluate(folds, seeds):
         acc24, acc36 = a["24"][0] / a["24"][1], a["36"][0] / a["36"][1]
         print(f"{rule:8s}{acc24 * 100:10.1f}%{acc36 * 100:10.1f}%{(acc36 - acc24) * 100:+7.1f}  [{lo * 100:+5.1f}, {hi * 100:+5.1f}] pts{a['24'][1]:9d}")
         out["rules"][rule] = {"24": acc24, "36": acc36, "diff": acc36 - acc24, "ci_reciters": [lo, hi], "beats": a["24"][1]}
+    print(f"\nsus chords{'24 chords':>21s}{'36 chords':>21s}")
+    for rule, label in (("sus_prec", "precision (says sus)"), ("sus_rec", "recall (labelled sus)"),
+                        ("sus_root", "root on sus beats"), ("bass_rule", "bass: naming rule"),
+                        ("bass_sus4", "bass: always sus4")):
+        res, cells = {}, ""
+        for nm in rows:
+            h, n = sum(r[rule][0] for r in rows[nm]), sum(r[rule][1] for r in rows[nm])
+            res[nm] = {"rate": h / n if n else None, "beats": n}
+            cells += f"{h / n * 100:9.1f}% of {n:7d}" if n else f"{'-':>21s}"
+        print(f"{label:22s}{cells}")
+        out["rules"][rule] = res
     out["rows"] = rows
     path = ROOT / "outputs" / "sus_eval.json"
     path.write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
