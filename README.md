@@ -442,3 +442,19 @@ src/separate.sh
 - Hussein Al-Abadi stays the worst (8.9% -> 6.3%): a label or tuning problem, not lack of data.
 - Decision: the plugin now uses gcev5 (trained on all 2,034 songs, `src/export_gcev5.py`: major offset 1.0 by
   validation macro F1, transitions fit on the split_v5 training songs). Its "Previous model" switch gives gcev3.
+
+### 2 Dec: 36-chord model (major, minor, sus) - trained and scored: no gain, sus is not predictable from the voice
+- Code by the teammate (`src/train_sus.py`): sus2/sus4 merged into one sus class per root, power chords kept
+  root-only; each network starts from the matching 24-chord network. Trained on the MacBook: 18 networks
+  (5 folds x 3 seeds + 3 for the plugin), 4-12 epochs each, 103 min with 5 at a time.
+- Cross-validation, same 766 test songs, 3-seed ensembles, offset and progression weight chosen on validation
+  (`outputs/sus_eval.json`): major/minor beats 43.9% (24 chords) vs 43.7% (36 chords), all beats 40.5 vs 40.3,
+  close 64.0 vs 63.8 (differences -0.2, 95% by reciters about -0.4 to +0.1).
+- The 36-chord model says sus on 11 of 297,109 beats; recall on the 23,040 sus beats is 0%. The network pushes
+  P(sus) to about 0.001 during training.
+- Threshold or signal? (`src/sus_offset_check.py`): P(sus) separates sus beats from the others only weakly
+  (AUC 0.56-0.69 across folds); a sus bonus of up to +4 (x55) chosen against validation gives 1-17% precision,
+  at most 1.3% recall and no better scores. The singer's line hardly tells whether the producer played a sus
+  chord: with no third sung, major, minor and sus all fit, and the choice is the producer's.
+- Decision: the plugin keeps the 24-chord model. Sus is better offered as a voicing choice (play the chord
+  without its third) than predicted.
