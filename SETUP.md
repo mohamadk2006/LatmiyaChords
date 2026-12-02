@@ -51,28 +51,41 @@ Only training is needed: separation, beats, labels and vocal features are alread
 Each 36-chord network starts from the matching 24-chord network and learns the sus chords on top
 (see the top of `src/train_sus.py`). 18 networks: 5 cross-validation folds x 3 seeds, plus 3 for the plugin.
 
-1. Get the branch and link the drive (step 3 above). The 24-chord cross-validation networks must be in
-   `models/exp/` (`night_cv2034_f<k>_s<seed>.pt`, on the drive under `LatmiyaChords/project/models/exp/`):
+1. Get the latest version of the branch, and link the drive (step 3 above). The 24-chord cross-validation
+   networks must be in `models/exp/` (`night_cv2034_f<k>_s<seed>.pt`, on the drive under
+   `LatmiyaChords/project/models/exp/`):
    ```bash
+   git checkout sus-chords && git pull
    ln -s "/Volumes/<drive name>/LatmiyaChords/project/models/exp" models/exp
    ```
-2. Quick check (a few minutes, one network, one round; delete the file it saves afterwards):
+2. Quick check of the whole pipeline (about 5 minutes): trains all 6 jobs for 1 epoch on 5 songs each,
+   saves them, evaluates. Everything goes to `models/exp_sus_smoke/` and `outputs/sus_eval_smoke.json`,
+   never to the real names. Then delete them:
    ```bash
-   .venv/bin/python src/train_sus.py train --folds 0 --seeds 0 --max-epochs 1
-   rm models/exp_sus/sus_f0_s0.pt
+   .venv/bin/python src/train_sus.py all --smoke 5 --seeds 0 --max-epochs 1 --jobs 3
+   rm -rf models/exp_sus_smoke outputs/sus_eval_smoke.json
    ```
-   Expect `epoch 0 ... val` around 0.4 and one `epoch 1` line with its time.
+   Expect 6 `DONE saved` lines, then two tables (24 vs 36 chords, and "sus chords"). Its numbers mean
+   nothing (5 songs, 1 epoch). Tested on Windows on 2 Dec: about 5 minutes.
 3. Everything (trains all 18, 6 at a time, prints a progress table every 30 s, then evaluates):
    ```bash
    .venv/bin/python src/train_sus.py all --jobs 6 --threads 2
    ```
    If it stops, run the same command again: finished networks are kept. Logs: `models/exp_sus/logs/`.
-4. Results: `outputs/sus_eval.json` (and the table printed at the end). Push them with the models:
+4. Push the trained networks first, so the training is never lost even if something goes wrong after it:
    ```bash
-   git add models/exp_sus/*.pt models/sus_s*.pt outputs/sus_eval.json
-   git commit -m "36-chord model: trained networks and evaluation"
+   git add models/exp_sus/*.pt models/sus_s*.pt
+   git commit -m "36-chord model: trained networks"
    git push
    ```
+5. Then the results: `outputs/sus_eval.json` (and the table printed at the end):
+   ```bash
+   git add outputs/sus_eval.json
+   git commit -m "36-chord model: evaluation"
+   git push
+   ```
+   If the evaluation failed, push the networks anyway (step 4): it can be rerun on another computer with
+   `python src/train_sus.py eval`.
 On Windows add `PYTHONUTF8=1` (song names are Arabic) and `LATMIYA_DRIVE=E:/LatmiyaChords` before the command;
 `bars.json` is then read from the drive.
 

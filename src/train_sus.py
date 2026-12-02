@@ -98,12 +98,19 @@ def load_track(name, reciter):
     return t
 
 
+# Smoke test (--smoke N): N songs per part, everything written under *_smoke names, so the whole pipeline
+# (train, save, resume, evaluate) can be checked in minutes without touching the real models or results.
+SMOKE = int(os.environ.get("SUS_SMOKE", "0"))
+TAG = "_smoke" if SMOKE else ""
+
+
 def load_fold(k, parts=("train", "val", "test")):
     """Songs of cross-validation fold k, or of the plugin model's split (data/split_v5.json) when k is "final"."""
     split = "split_v5.json" if k == "final" else f"cv/fold{k}_v5.json"
     f = json.loads((ROOT / "data" / split).read_text(encoding="utf-8"))
     have = set(index("labels")) & set(index("features"))
-    return {p: [load_track(t["track"], t["reciter"]) for t in f[p] if nf(t["track"]) in have] for p in parts}
+    return {p: [load_track(t["track"], t["reciter"]) for t in f[p] if nf(t["track"]) in have][:SMOKE or None]
+            for p in parts}
 
 
 def start_path(k, seed):
@@ -112,6 +119,8 @@ def start_path(k, seed):
 
 
 def out_path(k, seed):
+    if SMOKE:                          # every smoke-test file in one folder, never matched by the real file names
+        return ROOT / "models" / "exp_sus_smoke" / f"sus_f{k}_s{seed}.pt"
     return ROOT / "models" / (f"sus_s{seed}.pt" if k == "final" else f"exp_sus/sus_f{k}_s{seed}.pt")
 
 
@@ -389,7 +398,7 @@ def evaluate(folds, seeds):
         print(f"{label:22s}{cells}")
         out["rules"][rule] = res
     out["rows"] = rows
-    path = ROOT / "outputs" / "sus_eval.json"
+    path = ROOT / "outputs" / f"sus_eval{TAG}.json"
     path.write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"-> {path.relative_to(ROOT)}")
 
@@ -399,7 +408,7 @@ def run_all(jobs, threads, device, max_epochs, seeds):
     progress table every 30 s, then run the evaluation. Logs: models/exp_sus/logs/<job>.log."""
     import subprocess
     todo = [(k, sd) for k in list(range(5)) + ["final"] for sd in seeds]
-    logs = ROOT / "models" / "exp_sus" / "logs"
+    logs = ROOT / "models" / f"exp_sus{TAG}" / "logs"
     logs.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, PYTHONUTF8="1")
     running, queue, t0 = {}, [j for j in todo if not out_path(*j).exists()], time.time()
@@ -440,7 +449,12 @@ if __name__ == "__main__":
     ap.add_argument("--threads", type=int, default=2)
     ap.add_argument("--jobs", type=int, default=6, help="networks trained at the same time (all)")
     ap.add_argument("--device", default="cpu", help="cpu, or mps on a Mac")
+    ap.add_argument("--smoke", type=int, default=0,
+                    help="quick check of the whole pipeline: N songs per part, outputs under *_smoke names")
     a = ap.parse_args()
+    if a.smoke and not SMOKE:          # re-run with the setting in the environment, so the training subprocesses get it too
+        import subprocess
+        sys.exit(subprocess.call([sys.executable] + sys.argv, env=dict(os.environ, SUS_SMOKE=str(a.smoke))))
     folds = ["final"] if a.final else [int(f) for f in a.folds.split(",")]
     seeds = [int(x) for x in a.seeds.split(",")]
     if a.cmd == "train":
