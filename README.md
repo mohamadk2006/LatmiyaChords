@@ -38,6 +38,8 @@ passed by 38 of 41 reciters and prove little; 80% by only 13.
 **Result** (reciter cross-validation, 759 songs, 41 reciters, each song predicted by a model that never heard its
 reciter; `src/producer_view.py`): right chord among the 3 shown on **76.3%** of beats (73.5-78.4%, 95% range
 resampling reciters): **the condition is met**. It is met for **33 of 41 reciters** (581 of 759 songs).
+The current practice as a rule ("try the chords that fit the melody", below) reaches 54.5% and meets the line for
+only 2 of 41 reciters.
 
 **Recommendation.**
 - Use it as a first draft for each song, and check the CHECK bars first.
@@ -182,6 +184,31 @@ sung pitch on the in-between (quarter-tone) bins, per song:
   these same test songs; it should be confirmed on new songs. Printed results: `outputs/pitch_failure_log.json`,
   per-song scores: `outputs/inbetween_fix.json`.
 
+## The current practice, as a baseline (rubric 3 and 6)
+
+Today a producer plays the vocal and tries chords until one fits the notes sung. `src/melody_baseline.py` does
+the same without learning: in each bar, every one of the 24 chords is scored by how much of the sung pitch falls
+on its root, third and fifth (minus a penalty for notes outside it, plus a small minor-chord bonus), and the 3
+best are shown, like the model's chord + 2 alternatives.
+
+- **Same cases and information:** the same 759 test songs and 274,069 labelled beats, the same vocal pitch
+  histogram (the model's only input), the same bars, scored with the same function (`src/producer_view.py`).
+- **Effort favours the rule:** 192 settings tried, and the best is chosen *on the test songs themselves*; the
+  model's settings were chosen on validation reciters. The median setting reaches 46.8%, the worst 41.2%.
+
+| Same 759 songs, 41 reciters | Rule (best setting) | Model | Gain (95% range by reciters) |
+|---|---|---|---|
+| right chord among the 3 shown | 54.5% | **76.3%** | **+21.8 points** (+19.9 to +23.3) |
+| exact first choice | 29.4% | **44.0%** | **+14.6 points** (+12.9 to +16.1) |
+| a CHECK bar is wrong / any bar is wrong | 80.9% / 70.8% | 71.2% / 56.0% | |
+| reciters meeting the 70% line | 2 of 41 | **33 of 41** | |
+
+The model is better on 682 songs, the rule on 64; better for 40 of 41 reciters. The older no-learning baselines
+(tonic chord 17.5%, chord of the local melody 18.6% exact) are weaker than this rule. Why the gap: the same
+melody fits several chords (only the third separates major from minor, and it is often not sung, or sung
+between the two); the model learned from 2,034 songs which of the fitting chords producers actually play, and
+how chords follow each other. Results: `outputs/melody_baseline.json`.
+
 ## Design decisions: what each choice adds (rubric 4)
 
 Each choice was tested by changing one thing at a time, chosen on validation reciters, then checked once on
@@ -259,11 +286,11 @@ working protection for them is the recommendation itself: work by hand, or use t
 **Without any data (about 1 minute, any computer):**
 ```bash
 pip install -r requirements.txt
-python src/check_results.py --demo        # recomputes 12 README numbers from the saved per-song results: all agree
+python src/check_results.py --demo        # recomputes 14 README numbers from the saved per-song results: all agree
 python -m unittest tests.test_demo tests.test_api -v      # 17 tests: known answer, refusals, API
 ```
 `check_results.py` recomputes, from per-song counts: 44.0% exact (41.1-46.3% by reciters), the baselines (17.5%,
-18.6%), 76.3% among the 3 shown, 33 of 41 reciters meeting the 70% line, CHECK precision (71.2% vs 56.0%), the
+18.6%; the melody-fit rule 54.5% among 3, 29.4% exact), 76.3% among the 3 shown, 33 of 41 reciters meeting the 70% line, CHECK precision (71.2% vs 56.0%), the
 +2.8-point gain from more data, and the example vocal (10/16 exact, 16/16 among the 3 shown).
 
 **With the data** (features and labels of the 2,077 songs, about 0.1 MB per song; not in the repository because

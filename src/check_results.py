@@ -6,8 +6,9 @@ recomputed here from per-song counts, and OK if they agree within the tolerance 
   2. best no-learning baselines on the same songs (same file)
   3. right chord among the 3 shown, and the reciters meeting the 70% line (outputs/producer_view.json)
   4. CHECK marks: share of flagged bars that are wrong vs all bars (same file)
-  5. gain from 723 to 2,034 training songs, paired on the same songs (outputs/cv723_eval.json vs cv2034)
-  6. optional (--demo): the example vocal through src/demo.py: 10/16 exact, 16/16 among the 3 shown
+  5. the 'chords that fit the melody' rule (outputs/melody_baseline.json, src/melody_baseline.py)
+  6. gain from 723 to 2,034 training songs, paired on the same songs (outputs/cv723_eval.json vs cv2034)
+  7. optional (--demo): the example vocal through src/demo.py: 10/16 exact, 16/16 among the 3 shown
 The per-song files themselves come from: src/cv_eval.py cv2034 (needs the features, labels and the 15
 cross-validation networks), src/producer_view.py. Usage: python src/check_results.py [--demo]
 """
@@ -55,6 +56,11 @@ def main():
     aw, ab = sum(r["bars_wrong"] for r in pv), sum(r["bars_lab"] for r in pv)
     check("a CHECK bar is wrong (%)", 71.2, 100 * fw / fb)
     check("any labelled bar is wrong (%)", 56.0, 100 * aw / ab)
+
+    mb = load("melody_baseline.json")
+    rr = mb["rows"]
+    check("rule 'chords that fit the melody': among the 3 shown (%)", 54.5, 100 * sum(r["shown3"] for r in rr) / sum(r["beats"] for r in rr))
+    check("rule 'chords that fit the melody': exact (%)", 29.4, 100 * sum(r["exact"] for r in rr) / sum(r["beats"] for r in rr))
 
     old = {s["name"]: s for s in load("cv723_eval.json")["songs"] if s["beats"]}
     pair = [(s, old[s["name"]]) for s in songs if s["name"] in old]
