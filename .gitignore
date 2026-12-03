@@ -12,6 +12,9 @@
 !/reports/
 !/demo/
 !/tests/
+!/api/
+!/Dockerfile
+!/.dockerignore
 
 # data: only the splits, cross-validation folds and the song survey (no audio, stems, features or labels)
 /data/*

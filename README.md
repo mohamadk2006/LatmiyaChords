@@ -155,6 +155,29 @@ sung pitch on the in-between (quarter-tone) bins, per song:
 
 ## Try it without Cubase (any OS)
 
+**Web page + API in Docker** (`Dockerfile`, `api/app.py`, `api/static/index.html`):
+```bash
+docker build -t latmiya-chords .
+docker run --rm -p 8000:8000 latmiya-chords
+```
+Open http://localhost:8000: upload a vocal (the voice alone), give the tempo, get one chord per bar with 2
+alternatives and CHECK marks, and download the MIDI or a CSV chord sheet. **"Try the example"** runs the synthetic
+example vocal and compares the result with its known chords (expected: 10/16 exact, 16/16 among the 3 shown).
+The same page without Docker: `pip install -r requirements.txt fastapi uvicorn python-multipart`, then
+`uvicorn api.app:app --port 8000`.
+
+The API itself:
+```bash
+curl http://localhost:8000/health
+curl -F file=@demo/example_vocal.wav -F bpm=90 http://localhost:8000/analyse     # JSON: bars, MIDI (base64), CSV
+```
+Bad input (silence, noise, a corrupt or non-audio file, a tempo outside 40-240 bpm) returns HTTP 400 with a
+one-line reason. Checked on the built container (3 Dec, Docker 29.8, image 2.1 GB, CPU only): the example gives
+the same 16 chords as the command-line demo (10/16 exact, 16/16 among the 3 shown) with a valid MIDI file; white
+noise, a text file and 500 bpm are refused with HTTP 400; the container's health check reports healthy. Tests: `python -m unittest tests.test_api -v` (4 tests: page, known answer identical to the
+command-line demo, refusals, bad tempo / missing file).
+
+**Command line:**
 ```bash
 pip install -r requirements.txt
 python src/demo.py demo/example_vocal.wav --bpm 90 --midi chords.mid --csv chords.csv
@@ -168,14 +191,19 @@ real vocals the demo scores 48.4% exact vs 50.6% for the same songs in the cross
 
 ```
 src/        all scripts (pipeline, training, evaluation, plugin helper); each file starts with a docstring
+api/        serving: FastAPI app (app.py), web page (static/index.html), serving requirements; Dockerfile at the root
 plugin/     JUCE VST3 source (Source/, Tests/, CMakeLists.txt); JUCE itself is not included
 models/     trained models (gcev5_s*.pt = plugin model, gcev3_s*.pt = previous / A-B switch, gce_s*.pt = first) + decoder tables
 data/       split*.json (train/val/test by reciter), cv/ (cross-validation folds), dataset.csv (song survey)
 outputs/    evaluation results (*.json, evaluation.md)
 demo/       standalone demo: example vocal with its known chords, real-vocal check
-tests/      reliability tests of the demo (python -m unittest tests.test_demo)
+tests/      reliability tests of the demo and the API (python -m unittest tests.test_demo tests.test_api)
 reports/    related work and experiment reports
 ```
+
+Layers: data processing `src/extract_features.py`, `src/plugin_helper.py` (pitch histogram per beat, beat grid);
+model logic `src/train_chords.py`, `src/night.py`, `src/progression.py`; evaluation `src/cv_eval.py`,
+`src/producer_view.py`, `tests/`; serving `api/` (web + API), `src/demo.py` (command line), `plugin/` (Cubase).
 
 Not included: audio, separated stems and per-song features/labels (copyrighted recordings, ~10 GB),
 the Python environment, JUCE and third-party tools (BTC, Chordino/NNLS-Chroma, MERT, POP909, Hooktheory).

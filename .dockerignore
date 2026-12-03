@@ -1,0 +1,9 @@
+*
+!src/
+!models/gcev5_s*.pt
+!models/*.json
+!demo/example_vocal.wav
+!demo/example_chords.json
+!demo/example_result.json
+!api/
+**/__pycache__

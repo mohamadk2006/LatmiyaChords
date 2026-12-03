@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LatmiyaChords</title>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --text:#1d1d1b; --muted:#6b6b66; --line:#e3e3de; --accent:#4f46e5; --amber:#b45309; --amberbg:#fef3c7; --ok:#15803d; --bad:#b91c1c; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161615; --card:#1f1f1d; --text:#ececea; --muted:#9a9a94; --line:#33332f; --accent:#818cf8; --amber:#fbbf24; --amberbg:#3a2e10; --ok:#4ade80; --bad:#f87171; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width: 860px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 22px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+  label { display:block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  input[type=number], input[type=file] { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; }
+  .grid { display:grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 12px 0 16px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  button { font: inherit; padding: 8px 16px; border-radius: 6px; border: 1px solid var(--accent); cursor: pointer; }
+  .primary { background: var(--accent); color: #fff; }
+  .secondary { background: transparent; color: var(--accent); }
+  button:disabled { opacity: .5; cursor: wait; }
+  .row { display:flex; gap: 10px; flex-wrap: wrap; align-items:center; }
+  .hint { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .status { margin: 12px 0 0; font-size: 14px; }
+  .error { color: var(--bad); }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .chord { font-weight: 600; }
+  .check { color: var(--amber); background: var(--amberbg); border-radius: 4px; padding: 1px 6px; font-size: 12px; font-weight: 600; }
+  .quiet { color: var(--muted); font-size: 12px; }
+  .ok { color: var(--ok); font-weight: 600; } .no { color: var(--bad); font-weight: 600; }
+  .summary { display:flex; gap: 20px; flex-wrap: wrap; margin-bottom: 12px; font-size: 14px; }
+  .summary b { display:block; font-size: 20px; }
+  .warn { background: var(--amberbg); color: var(--amber); border-radius: 6px; padding: 8px 10px; font-size: 13px; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>LatmiyaChords</h1>
+  <p class="sub">Upload the vocal of a latmiya (the voice alone, not the full mix). Get one chord per bar, two
+    alternatives, and the bars to check first. Same model and decoding as the Cubase plugin.</p>
+
+  <div class="card">
+    <label for="file">Vocal recording (wav, mp3, flac, ogg, m4a, aiff)</label>
+    <input id="file" type="file" accept=".wav,.mp3,.flac,.ogg,.m4a,.aiff,.aif,audio/*">
+    <div class="grid">
+      <div><label for="bpm">Tempo (bpm)</label><input id="bpm" type="number" min="40" max="240" step="0.01" placeholder="e.g. 90"></div>
+      <div><label for="first">First beat of a bar (s)</label><input id="first" type="number" min="0" step="0.01" placeholder="0"></div>
+      <div><label for="num">Beats per bar</label><input id="num" type="number" min="1" max="16" value="4"></div>
+      <div><label for="flags">Bars to mark CHECK</label><input id="flags" type="number" min="0" max="100" value="10"></div>
+    </div>
+    <div class="row">
+      <button id="go" class="primary">Suggest chords</button>
+      <button id="ex" class="secondary">Try the example (known answer)</button>
+    </div>
+    <p class="hint">Give the tempo: estimated from the audio it was 1.4-2.1x off on real vocals. A 3-5 minute song
+      takes about 30-80 s on a laptop CPU. The example is a synthetic voice over 16 bars with known chords.</p>
+    <p id="status" class="status"></p>
+  </div>
+
+  <div id="out" class="card" hidden>
+    <div id="warn"></div>
+    <div id="summary" class="summary"></div>
+    <div class="row" style="margin-bottom:12px">
+      <button id="dlmidi" class="secondary">Download MIDI</button>
+      <button id="dlcsv" class="secondary">Download chord sheet (CSV)</button>
+    </div>
+    <table>
+      <thead><tr id="head"></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let last = null, truth = null;
+
+function setBusy(b, msg) {
+  $("go").disabled = $("ex").disabled = b;
+  $("status").className = "status"; $("status").textContent = msg || "";
+}
+
+async function send(blob, name, bpm, first, num, flags) {
+  const fd = new FormData();
+  fd.append("file", blob, name);
+  if (bpm !== "") fd.append("bpm", bpm);
+  if (first !== "") fd.append("first_beat", first);
+  fd.append("beats_per_bar", num || 4);
+  fd.append("flags", flags === "" ? 10 : flags);
+  const t0 = performance.now();
+  const r = await fetch("analyse", { method: "POST", body: fd });
+  const j = await r.json().catch(() => ({ error: "the server returned no result (" + r.status + ")" }));
+  if (!r.ok) throw new Error(j.error || j.detail || ("error " + r.status));
+  j.wall = (performance.now() - t0) / 1000;
+  return j;
+}
+
+function show(j) {
+  last = j; const r = j.result;
+  const csvRows = j.csv.trim().split(/\r?\n/).slice(1).map(l => l.split(","));
+  const start = Object.fromEntries(csvRows.map(c => [c[0], c[1]]));
+  $("warn").innerHTML = r.bpm_estimated ? '<div class="warn">The tempo was estimated from the audio (' + r.bpm +
+    ' bpm). On real vocals the estimate was often 1.4-2.1x off: give the tempo for reliable bars.</div>' : "";
+  let s = `<div><b>${r.bars.length}</b>bars</div><div><b>${r.bpm}</b>bpm${r.bpm_estimated ? " (estimated)" : ""}</div>` +
+          `<div><b>${Math.round(r.voiced_share * 100)}%</b>beats with singing</div><div><b>${r.seconds} s</b>analysis</div>`;
+  if (r.maqam && r.maqam.tonic) s += `<div><b>${r.maqam.name} on ${r.maqam.tonic}</b>maqam guess (rule of thumb)</div>`;
+  let exact = 0, in3 = 0;
+  if (truth) {
+    r.bars.forEach((b, i) => { const t = truth.chords[i]; if (b.chord === t) exact++; if ([b.chord, ...b.alternatives].includes(t)) in3++; });
+    s += `<div><b>${exact}/${truth.chords.length}</b>exact vs known answer</div><div><b>${in3}/${truth.chords.length}</b>right chord among the 3 shown</div>`;
+  }
+  $("summary").innerHTML = s;
+  $("head").innerHTML = "<th>Bar</th><th>Start</th><th>Chord</th><th>Alternatives</th><th></th>" + (truth ? "<th>Known answer</th>" : "");
+  $("rows").innerHTML = r.bars.map((b, i) => {
+    const tag = b.check ? '<span class="check">CHECK</span>' : (!b.sung ? '<span class="quiet">no singing</span>' : "");
+    let t = "";
+    if (truth) { const c = truth.chords[i]; const ok = c === b.chord, alt = b.alternatives.includes(c);
+      t = `<td>${c} ${ok ? '<span class="ok">exact</span>' : alt ? '<span class="quiet">in alternatives</span>' : '<span class="no">missed</span>'}</td>`; }
+    return `<tr><td>${b.bar}</td><td class="quiet">${start[b.bar] || ""}</td><td class="chord">${b.chord}</td>` +
+           `<td>${b.alternatives.join(" / ")}</td><td>${tag}</td>${t}</tr>`;
+  }).join("");
+  $("out").hidden = false;
+  $("status").textContent = `Done in ${j.wall.toFixed(1)} s.`;
+}
+
+function fail(e) { $("status").className = "status error"; $("status").textContent = "Error: " + e.message; $("go").disabled = $("ex").disabled = false; }
+
+$("go").onclick = async () => {
+  const f = $("file").files[0];
+  if (!f) { fail(new Error("choose a vocal recording first")); return; }
+  truth = null; setBusy(true, "Analysing " + f.name + " ...");
+  try { show(await send(f, f.name, $("bpm").value, $("first").value, $("num").value, $("flags").value)); } catch (e) { fail(e); }
+  setBusy(false, $("status").textContent);
+};
+
+$("ex").onclick = async () => {
+  setBusy(true, "Analysing the example (16 bars, 90 bpm) ...");
+  try {
+    truth = await (await fetch("example.json")).json();
+    const wav = await (await fetch("example.wav")).blob();
+    $("bpm").value = truth.bpm; $("first").value = 0; $("num").value = 4;
+    show(await send(wav, "example_vocal.wav", truth.bpm, 0, 4, $("flags").value));
+  } catch (e) { fail(e); }
+  setBusy(false, $("status").textContent);
+};
+
+function download(data, name, type) {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name; a.click();
+}
+$("dlmidi").onclick = () => download(Uint8Array.from(atob(last.midi_base64), c => c.charCodeAt(0)), "chords.mid", "audio/midi");
+$("dlcsv").onclick = () => download(last.csv, "chords.csv", "text/csv");
+</script>
+</body>
+</html>
