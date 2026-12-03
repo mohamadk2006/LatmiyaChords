@@ -1,0 +1,23 @@
+{
+ "bpm": 90,
+ "beats_per_bar": 4,
+ "first_beat_s": 0.0,
+ "chords": [
+  "Am",
+  "Am",
+  "Dm",
+  "Dm",
+  "G",
+  "G",
+  "C",
+  "C",
+  "F",
+  "F",
+  "E",
+  "E",
+  "Am",
+  "Am",
+  "E",
+  "Am"
+ ]
+}

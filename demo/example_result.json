@@ -1,0 +1,195 @@
+{
+ "file": "example_vocal.wav",
+ "seconds_audio": 42.7,
+ "bpm": 90.0,
+ "bpm_estimated": false,
+ "first_beat_s": 0.0,
+ "beats_per_bar": 4,
+ "model": "gce x3, 2,034 songs (gcev5)",
+ "maqam": {
+  "name": "Ajam",
+  "tonic": "F",
+  "home_chord": "F",
+  "confidence": 0.65
+ },
+ "voiced_share": 0.978,
+ "seconds": 12.4,
+ "bars": [
+  {
+   "bar": 1,
+   "chord": "Am",
+   "alternatives": [
+    "C",
+    "F"
+   ],
+   "check": true,
+   "sung": true,
+   "first_beat": 0
+  },
+  {
+   "bar": 2,
+   "chord": "C",
+   "alternatives": [
+    "Am",
+    "F"
+   ],
+   "check": true,
+   "sung": true,
+   "first_beat": 4
+  },
+  {
+   "bar": 3,
+   "chord": "F",
+   "alternatives": [
+    "Dm",
+    "Am"
+   ],
+   "check": true,
+   "sung": true,
+   "first_beat": 8
+  },
+  {
+   "bar": 4,
+   "chord": "F",
+   "alternatives": [
+    "Dm",
+    "G"
+   ],
+   "check": true,
+   "sung": true,
+   "first_beat": 12
+  },
+  {
+   "bar": 5,
+   "chord": "G",
+   "alternatives": [
+    "F",
+    "Dm"
+   ],
+   "check": false,
+   "sung": true,
+   "first_beat": 16
+  },
+  {
+   "bar": 6,
+   "chord": "G",
+   "alternatives": [
+    "F",
+    "E"
+   ],
+   "check": false,
+   "sung": true,
+   "first_beat": 20
+  },
+  {
+   "bar": 7,
+   "chord": "G",
+   "alternatives": [
+    "C",
+    "F"
+   ],
+   "check": true,
+   "sung": true,
+   "first_beat": 24
+  },
+  {
+   "bar": 8,
+   "chord": "C",
+   "alternatives": [
+    "F",
+    "Am"
+   ],
+   "check": true,
+   "sung": true,
+   "first_beat": 28
+  },
+  {
+   "bar": 9,
+   "chord": "F",
+   "alternatives": [
+    "Am",
+    "C"
+   ],
+   "check": false,
+   "sung": true,
+   "first_beat": 32
+  },
+  {
+   "bar": 10,
+   "chord": "F",
+   "alternatives": [
+    "Am",
+    "Dm"
+   ],
+   "check": true,
+   "sung": true,
+   "first_beat": 36
+  },
+  {
+   "bar": 11,
+   "chord": "E",
+   "alternatives": [
+    "Am",
+    "F"
+   ],
+   "check": false,
+   "sung": true,
+   "first_beat": 40
+  },
+  {
+   "bar": 12,
+   "chord": "E",
+   "alternatives": [
+    "F",
+    "Am"
+   ],
+   "check": false,
+   "sung": true,
+   "first_beat": 44
+  },
+  {
+   "bar": 13,
+   "chord": "E",
+   "alternatives": [
+    "Am",
+    "F"
+   ],
+   "check": true,
+   "sung": true,
+   "first_beat": 48
+  },
+  {
+   "bar": 14,
+   "chord": "Am",
+   "alternatives": [
+    "E",
+    "F"
+   ],
+   "check": true,
+   "sung": true,
+   "first_beat": 52
+  },
+  {
+   "bar": 15,
+   "chord": "E",
+   "alternatives": [
+    "Am",
+    "F"
+   ],
+   "check": false,
+   "sung": true,
+   "first_beat": 56
+  },
+  {
+   "bar": 16,
+   "chord": "E",
+   "alternatives": [
+    "Am",
+    "F"
+   ],
+   "check": true,
+   "sung": true,
+   "first_beat": 60
+  }
+ ]
+}
