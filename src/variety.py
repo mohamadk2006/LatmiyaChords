@@ -5,6 +5,8 @@ and bar accuracy vs the bar labels. Fixes tried on the new model (chosen on vali
   tau : song-prior correction, subtract tau * log(mean chord probability over the song) from each
         beat's log-probs (pushes away from the song's dominant chord)
 Usage: python src/variety.py -> outputs/variety.json
+Needs models/gru.pt, the November network, which is not shipped: the results are kept in outputs/variety.json.
+Written for the 24 Nov model (gce, major offset 0); chord_model() now returns gcev5.
 """
 import json, sys
 from pathlib import Path
@@ -44,7 +46,7 @@ def main():
     data = T.load_split()
     logM = G.matrix(np.array(json.loads((T.MODELS / "progression.json").read_text())["P"]))
     cal = json.loads((T.MODELS / "calibration.json").read_text())
-    old = load_model("gru"); new, _, _ = H.chord_model()
+    old = load_model("gru"); new, *_ = H.chord_model()
     res = {}
     for part in ("val", "test"):
         tr = data[part]

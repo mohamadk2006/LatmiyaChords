@@ -2,7 +2,11 @@
 
 Usage: python src/predict_midi.py "<track name prefix>" [--model gru] [--per-beat | --no-prog]
 Default (chosen 16 Nov by listening test): one chord per bar, major/minor balance, progression model.
-Needs data/features/<track>.npz (src/extract_features.py). Output: outputs/midi/<track>_<model>.mid
+Default model: the plugin's (plugin_helper.chord_model(): gcev5 with its major offset and chord-move table);
+--model <name> loads an older single network models/<name>.pt instead (not shipped, e.g. gru from November).
+Needs data/features/<track>.npz (src/extract_features.py); bar lines from data/bars.json, or a bar every 4 beats
+when that file is missing. Output: outputs/midi/<track>_<model>.mid
+For your own recording (no dataset features needed) use src/demo.py instead.
 """
 import argparse
 import sys
@@ -36,7 +40,7 @@ def smooth(k, min_beats):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("name")
-    ap.add_argument("--model", default="gru")
+    ap.add_argument("--model", help="older single network models/<name>.pt (default: the plugin's model)")
     ap.add_argument("--ensemble", help="tag of an ensemble trained by src/improve.py, e.g. bar")
     ap.add_argument("--min-beats", type=int, default=2)
     ap.add_argument("--per-beat", action="store_true", help="old behaviour: chords may change on any beat (default: bars + progression)")
@@ -50,6 +54,7 @@ if __name__ == "__main__":
     import json as _j
     cal = T.MODELS / "calibration.json"
     calib = _j.loads(cal.read_text()) if cal.exists() else {}
+    prog_file = "progression.json"
     if a.ensemble:                                    # models/exp/<tag>_s*.pt from src/improve.py
         import improve as I
         tag = a.ensemble
@@ -59,6 +64,12 @@ if __name__ == "__main__":
         fin = _j.loads(I.LOG.read_text())[f"final_{tag}"]
         calib = {"major_offset": fin["major_offset"], "progression_lambda": fin["progression_lambda"]}
         a.model = f"{tag}x{len(members)}"
+    elif a.model is None:                             # the plugin's model (gcev5 ensemble)
+        import plugin_helper as H
+        model, off, lam, prog_file, _ = H.chord_model()
+        lg = model.logits(t).reshape(len(times), 24).copy()
+        calib = {"major_offset": off, "progression_lambda": lam}
+        a.model = H.MODELS[H.WHICH][0]
     else:
         ck = torch.load(T.MODELS / f"{a.model}.pt", weights_only=False)
         model = T.SeqNet() if ck["kind"] == "seq" else T.Net(ck["kind"])
@@ -68,7 +79,8 @@ if __name__ == "__main__":
         lg[:, 0::2] += calib["major_offset"]
     if a.bars:
         import json
-        bars = json.loads((T.ROOT / "data" / "bars.json").read_text()).get(nf(f.stem))
+        bp = T.ROOT / "data" / "bars.json"
+        bars = json.loads(bp.read_text(encoding="utf-8")).get(nf(f.stem)) if bp.exists() else None
         lp = lg - np.log(np.exp(lg).sum(1, keepdims=True))
         k = np.zeros(len(times), int)
         # bar starts follow drift in the bar position (src/make_bars.py); fall back to every 4 beats
@@ -77,7 +89,7 @@ if __name__ == "__main__":
         cur = None
         if a.prog:
             import progression as G
-            P = np.array(json.loads((T.MODELS / "progression.json").read_text())["P"])
+            P = np.array(json.loads((T.MODELS / prog_file).read_text())["P"])
             lam = calib.get("progression_lambda", 0.25)
             bounds = list(zip(starts, list(starts[1:]) + [len(times)]))
             k = G.decode(lp, bounds, G.matrix(P), lam)
@@ -105,5 +117,6 @@ if __name__ == "__main__":
         i = j
     pm.instruments.append(inst)
     out = T.ROOT / "outputs" / "midi" / f"{f.stem[:40].strip()}_{a.model}{'_bars' if a.bars else ''}{'_prog' if a.prog else ''}.mid"
+    out.parent.mkdir(parents=True, exist_ok=True)
     pm.write(str(out))
     print(out.name, "|", len(seq), "chords | first 16:", " ".join(seq[:16]))

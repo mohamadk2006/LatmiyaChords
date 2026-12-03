@@ -98,7 +98,7 @@ def ensemble(layer):
 def bleed(layer):
     import bleed_test as BT
     import plugin_helper as H
-    gce, _, _ = H.chord_model()
+    gce, *_ = H.chord_model()
     mert, n = ensemble(layer)
     items = json.loads((BT.DIR / "truth.json").read_text())
     acc = {k: {c: [0, 0] for c in ("bleed", "clean")} for k in ("mert", "gce_gru")}
@@ -128,7 +128,7 @@ def final(layer):
     import plugin_helper as H
     from evaluate import collect, mcnemar
     data = attach(I.prepare(T.load_split(), "base"), layer)
-    gce, _, _ = H.chord_model()
+    gce, *_ = H.chord_model()
     mert, n = ensemble(layer)
     logM = G.matrix(np.array(json.loads((T.MODELS / "progression.json").read_text())["P"]))
 

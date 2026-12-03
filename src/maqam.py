@@ -50,7 +50,7 @@ if __name__ == "__main__":      # check: tonic vs the dataset's confirmed tonics
     import train_chords as T
     import plugin_helper as H
     nf = lambda t: unicodedata.normalize("NFC", t)
-    model, off, _ = H.chord_model()
+    model, off, *_ = H.chord_model()
     rows = {nf(r["file"].rsplit(".", 1)[0]): r for r in csv.DictReader((T.ROOT / "data" / "dataset.csv").open(encoding="utf-8"))}
     feats = {nf(p.stem): p for p in T.FEAT.glob("*.npz")}
     ok = n = mq_ok = mq_n = 0
