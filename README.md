@@ -45,6 +45,29 @@ resampling reciters): **the condition is met**. It is met for **33 of 41 reciter
   Hussein Al-Abadi 39%, Jaafar Al-Kashaami 57%.
 - Keep working by hand when the song needs sus or power chords (the model only suggests major and minor; sus
   is not predictable from the voice, see the 36-chord result below) and when the tempo is not known.
+- Keep working by hand on recordings where more than about 45% of the sung pitch falls between the semitones
+  (unclear pitch: the right chord is among the 3 shown on only 47% of beats; see "When it fails").
+
+**We would withdraw the recommendation** if, on new songs: the right chord is among the 3 shown on less than
+70% of beats; or the users' recordings differ from what we tested (a full mix instead of the voice alone, a
+studio vocal that behaves differently from our Demucs stems, other genres); or producers stop checking the
+CHECK bars (the tool is then wrong on about half the bars it outputs).
+
+**One decision traced from first finding to the recommendation: sus chords.**
+1. *Initial finding* (21 Nov): sus and power chords are about 10% of confident labelled beats, but the labeller
+   gets them right only 26-38% of the time, so the first model kept 24 major/minor chords.
+2. *Follow-up evidence* (2 Dec, `src/neutral_third_vocal.py`): on beats labelled sus or power chord, the singer's
+   third is neutral (between minor and major) 21-27% of the time, against 8-9% on major/minor beats: the voice
+   does carry a hint.
+3. *Follow-up test* (2 Dec, `src/train_sus.py`, 18 networks, same reciter cross-validation): a 36-chord model
+   (24 + sus) never learned to say sus (11 of 297,109 beats, 0% of sus beats found; P(sus) AUC 0.56-0.69) and
+   was no better on major/minor (43.7% vs 43.9%).
+4. *Decision*: keep 24 chords; sus and power chords become a producer's voicing choice, not a prediction.
+5. *Effect on the recommendation*: "keep working by hand when the song needs sus or power chords" (above).
+
+A second trace changed the model: on the first 29 test songs, training on 2,034 instead of 723 songs looked
+worse (28 Nov, not adopted); the reciter cross-validation on 759 songs showed +2.8 points (29 Nov), so the plugin
+switched to the 2,034-song model.
 
 ## How it works
 
@@ -152,6 +175,103 @@ sung pitch on the in-between (quarter-tone) bins, per song:
   it on a new recording and warn the producer to work by hand. Caveat: the 45% line was chosen after looking at
   these same test songs; it should be confirmed on new songs. Printed results: `outputs/pitch_failure_log.json`,
   per-song scores: `outputs/inbetween_fix.json`.
+
+## Design decisions: what each choice adds (rubric 4)
+
+Each choice was tested by changing one thing at a time, chosen on validation reciters, then checked once on
+held-out reciters (details in the lab log below). Seed-to-seed spread alone is 0.5-0.9 points, so we use
+3-seed ensembles and paired tests.
+
+| Choice | Compared against | Result | Kept? |
+|---|---|---|---|
+| 24 quarter-tone bins | 12 semitone bins, same model | validation 46.0% vs 44.8% exact | **24 bins** |
+| GCE loss (robust to wrong labels) | ordinary cross-entropy | test 50.4% vs 45.4% exact, McNemar p < 1e-36, 21 of 29 songs better | **GCE** |
+| small BiGRU (126k parameters) | GRU 256x3 | the big one memorises: training 96.6%, validation falls 45.7% -> 37.2% | **small** |
+| | wider GRU, Transformer, MLP, logistic regression, boosted trees | Transformer 47.5%, MLP 41.2%, logistic 39.5%, trees 25.4% (test; GRU 50.4%) | **GRU** |
+| | pretraining on 909 pop songs (POP909) | validation 45.4% vs 47.1%: no gain | no |
+| pitch histogram input | CNN on the raw vocal-stem spectrogram | 76% on validation, but **rejected as leakage** (see rubric 5) | **histogram** |
+| | MERT audio embeddings | 34.6% (cannot be transposed by key) | no |
+| more songs (2,034) | 723 songs, same 759 test songs | +2.8 points exact (+1.8 to +4.1 by reciters), 35 of 41 reciters better | **2,034** |
+| 24 chords | 36 chords (+ sus) | sus never predicted (11 of 297,109 beats); 43.9% vs 43.7% | **24** |
+| repeat-aware decoding | plain decoding | +0.3 point exact: real but small | optional |
+
+The simplest model that worked was kept: a bigger network, other architectures or pretrained audio models did
+not beat a 126k-parameter GRU on the same inputs; what helped was the input (quarter tones), the loss (noisy
+labels) and more data.
+
+## Data and test validity (rubric 5)
+
+- **Source.** About 7,400 studio latmiyat from the reciters' official YouTube channels, separated with Demucs
+  (htdemucs) into voice, bass, drums and the rest. Songs with no chords at all (voice + percussion; pads fit
+  about 0.55) were excluded by a survey (`data/dataset.csv`). 2,077 songs with usable labels are used.
+- **Labels** (`src/label_chords.py`): one chord per beat read from the pads and bass stems, not from the voice.
+  On synthetic pads with known chords, put through Demucs under real songs: 58% exact, 75% root; keeping only
+  confident beats (about half): 82% exact, 97% root. Accuracy numbers are agreement with these labels. A second
+  answer key (beats where the Chordino and BTC labellers agree) gives the same picture (48.1% vs 44.0%).
+- **Split by reciter.** Validation and test reciters never appear in training. The final number comes from a
+  5-round reciter cross-validation (`data/cv/fold*_v5.json`): each of the 759 test songs (41 reciters) is
+  predicted by networks that never heard its reciter. Major offset and decoder weight are chosen on each round's
+  validation reciters; chord moves are fit on its training labels.
+- **Leakage checked directly** (`src/bleed_test.py`): a CNN on the separated voice scored 76%, suspiciously high.
+  On 12 synthetic excerpts separated *with* and *without* pads it scored 35.3% vs 10.6%: it was reading the pads
+  that Demucs leaves in the voice stem. It was rejected. Our histogram model: 10.9% vs 10.4%, so it does not read
+  pad leakage. Link lists of held-out reciters are kept apart (`data/links_more/heldout_*.txt`).
+- **Selection risk.** The first fixed test (29 songs, 6 reciters) was reused for many decisions and turned out
+  easier than average (53% vs 44%); cross-validation replaced it. One choice was made on the cross-validation
+  songs themselves (2,034 vs 723 training songs, two candidates); its gain has a clear 95% range (+1.8 to +4.1).
+- **Same information as at the point of use.** The model sees only the voice and a beat grid, as in Cubase
+  (the plugin takes the grid from the host). The plugin's full capture of a 12.8-minute test song scored 49.3% vs
+  48.6% for the evaluated pipeline; the stand-alone demo, with the plugin's decoding, scored 48.4% vs 50.6% on 5
+  real vocals (`demo/real_vocals_check.json`). Not tested: a studio vocal recorded alone is cleaner than a Demucs
+  stem, the input the model was trained and tested on.
+
+## Responsible ML (rubric 9)
+
+| Topic | Evidence from our system | Who could be harmed | Protection | What remains |
+|---|---|---|---|---|
+| **Bias / fairness**: quality depends on the reciter | exact 6% to 81%, right chord among 3 shown 17% to 96% per reciter; 33 of 41 reciters meet the 70% line | producers working with the 8 weaker reciters lose time; those reciters' styles get worse accompaniment | the recommendation names them; CHECK marks (below) | measured below: the protection is weakest for them |
+| **Robustness / distribution shift** | unclear-pitch recordings (7% of songs) halve accuracy; the tempo estimate was 1.4-2.1x off on real vocals; trained on Demucs stems | a producer who trusts a bad result | refusal of silence and noise (`tests/`), a tempo warning, the unclear-pitch share can be measured without labels | the unclear-pitch warning is measured but not yet in the plugin; full mixes are not supported |
+| **Human oversight** | 44% exact: most bars still need a producer's ear | listeners, if wrong chords go out unchecked | suggestions only; 2 alternatives and CHECK marks per bar; the producer locks, edits or ignores every chord | a producer who skips checking gets about 1 wrong bar in 2 |
+| Cultural fit and consent (not in the course list, but real here) | Western major/minor on maqam singing: the neutral third is sung on 21-27% of sus/power-chord beats; the training songs are commercial recordings used without the reciters' consent | the tradition (harmony drifts Western if accepted blindly); reciters and studios | sus and power chords stay the producer's choice; no audio is shared (features and models only; the demo uses a synthetic voice) | the models are still built from their recordings |
+
+**The most consequential risk, checked: does the protection work for the weaker reciters?**
+(`outputs/producer_view.json`, 759 songs, grouped by whether the reciter meets the 70% line)
+
+| | 33 reciters at or above 70% (581 songs) | 8 reciters below 70% (178 songs) |
+|---|---|---|
+| right chord among the 3 shown | 78.6% | 60.4% |
+| a CHECK bar is wrong / any bar is wrong | 69.7% / 53.8% | 76.3% / 70.1% |
+| a wrong CHECK bar is fixed by an alternative | 62.1% | 45.7% |
+| exact after checking 10 CHECK bars (time order) | 46.3% -> 50.3% (49.2%) | 28.8% -> 37.0% (36.5%) |
+
+CHECK marks point to errors for everyone, but for the weaker reciters most bars are wrong anyway (70%), and the
+alternatives hold the fix less than half the time. **The protection is weakest where it is most needed**, so the
+working protection for them is the recommendation itself: work by hand, or use the tool only as a sketch.
+
+## How to check our results (rubric 13)
+
+**Without any data (about 1 minute, any computer):**
+```bash
+pip install -r requirements.txt
+python src/check_results.py --demo        # recomputes 12 README numbers from the saved per-song results: all agree
+python -m unittest tests.test_demo tests.test_api -v      # 17 tests: known answer, refusals, API
+```
+`check_results.py` recomputes, from per-song counts: 44.0% exact (41.1-46.3% by reciters), the baselines (17.5%,
+18.6%), 76.3% among the 3 shown, 33 of 41 reciters meeting the 70% line, CHECK precision (71.2% vs 56.0%), the
++2.8-point gain from more data, and the example vocal (10/16 exact, 16/16 among the 3 shown).
+
+**With the data** (features and labels of the 2,077 songs, about 0.1 MB per song; not in the repository because
+they come from copyrighted recordings):
+
+| Result | Command | Inputs | Expected |
+|---|---|---|---|
+| cross-validation table (44.0%, baselines, per reciter) | `python src/cv_eval.py cv2034` | `data/cv/fold*_v5.json`, 15 networks `models/exp/night_cv2034_f*_s*.pt` | identical: the decoding is deterministic (`src/repeat_decode.py` reproduced every song's official result exactly, `outputs/repeat_decode_baseline.json`) |
+| retrain those 15 networks | `python src/run_cv_pool.py cv2034 _v5` (about 2 h 15 min on an M2 Ultra) | `data/split_v5.json`, folds | within about 1 point: seed-to-seed spread is 0.5-0.9 points per network |
+| producer view (76.3%, CHECK) | `python src/producer_view.py` | the same networks | identical |
+| failure analysis | `src/reciter_gap.py`, `src/inbetween_share.py`, `src/inbetween_fix.py`, `src/abadi_check.py` | the same | identical |
+| plugin model (gcev5) | `SPLIT=split_v5.json python src/night.py gce --tag gcev5` (3 seeds), `src/export_gcev5.py` | `data/split_v5.json` | within the seed spread |
+
+The lab log below records each run with its date and settings.
 
 ## Try it without Cubase (any OS)
 
