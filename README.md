@@ -56,14 +56,20 @@ CHECK bars (the tool is then wrong on about half the bars it outputs).
 **One decision traced from first finding to the recommendation: sus chords.**
 1. *Initial finding* (21 Nov): sus and power chords are about 10% of confident labelled beats, but the labeller
    gets them right only 26-38% of the time, so the first model kept 24 major/minor chords.
-2. *Follow-up evidence* (2 Dec, `src/neutral_third_vocal.py`): on beats labelled sus or power chord, the singer's
+2. *Label check* (1 Dec, `src/sus_label_check.py`, `outputs/sus_label_check*.json`): the 26-38% measured how
+   often a true sus chord gets noticed, not how often a sus label is right. On synthetic songs with known chords,
+   after separation, sus labels are right on 151 of 186 beats (81%; major/minor 87%); power chords only 36-38%.
+   So sus labels are good enough to train on, power chords are not.
+3. *Follow-up evidence* (2 Dec, `src/neutral_third_vocal.py`): on beats labelled sus or power chord, the singer's
    third is neutral (between minor and major) 21-27% of the time, against 8-9% on major/minor beats: the voice
    does carry a hint.
-3. *Follow-up test* (2 Dec, `src/train_sus.py`, 18 networks, same reciter cross-validation): a 36-chord model
+4. *Follow-up test* (2 Dec, `src/train_sus.py`, 18 networks, same reciter cross-validation): a 36-chord model
    (24 + sus) never learned to say sus (11 of 297,109 beats, 0% of sus beats found; P(sus) AUC 0.56-0.69) and
    was no better on major/minor (43.7% vs 43.9%).
-4. *Decision*: keep 24 chords; sus and power chords become a producer's voicing choice, not a prediction.
-5. *Effect on the recommendation*: "keep working by hand when the song needs sus or power chords" (above).
+5. *Decision*: keep 24 chords; sus and power chords become a producer's voicing choice, not a prediction.
+6. *Effect on the recommendation*: "keep working by hand when the song needs sus or power chords" (above).
+7. *What would change it*: a model that finds sus from more than the voice (e.g. the bass line), or
+   producer-made labels showing that sus is predictable from the voice.
 
 A second trace changed the model: on the first 29 test songs, training on 2,034 instead of 723 songs looked
 worse (28 Nov, not adopted); the reciter cross-validation on 759 songs showed +2.8 points (29 Nov), so the plugin
@@ -306,6 +312,30 @@ A vocal recording in, one chord per bar out (plus 2 alternatives, the bars to ch
 the plugin's own analysis code. The example has a known answer (10/16 bars exact, 16/16 among the 3 shown). On 5
 real vocals the demo scores 48.4% exact vs 50.6% for the same songs in the cross-validation; 13 reliability tests
 (silence, noise, too short, bad files, wrong tempo, repeated runs) in `tests/test_demo.py`. Details: `demo/README.md`.
+
+## Team and contributions
+
+Two students, EECE 490, Fall 2026-27. **Both:** the idea and the problem framing.
+
+**Mohamad Kachakech** (GitHub `mohamadk2006`): data collection (reciters' channels, download, Demucs separation,
+the chord-free survey), beat tracking, the automatic chord labels, the pitch features, the model and its training
+(GRU, GCE loss, ensembles, the major offset, the chord-move decoder), the model and input experiments of the lab
+log, the reciter cross-validation (723 and 2,034 training songs), the Cubase plugin (JUCE VST3), the neutral-third
+study (`src/neutral_third_vocal.py`), and running the 36-chord training on his Mac.
+
+**Chaza Kazem** (GitHub `ChazaK`):
+- the sus label check (`src/sus_label_check.py`) and the 36-chord model and its evaluation (`src/train_sus.py`);
+- repeat-aware decoding (`src/repeat_decode.py`) and the producer view (`src/producer_view.py`: right chord among
+  the 3 shown, CHECK marks, review order);
+- the user, the acceptance condition and the recommendation (top of this README);
+- the stand-alone demo (`src/demo.py`, `demo/`), the web page and API in Docker (`api/`, `Dockerfile`), and the
+  reliability tests (`tests/`, 17 tests; found and fixed the white-noise failure);
+- the failure analysis (`src/reciter_gap.py`, `src/abadi_check.py`, `src/inbetween_share.py`,
+  `src/inbetween_fix.py`), Responsible ML, the design-decision and data-validity summaries, and the results check
+  (`src/check_results.py`);
+- repairs of older scripts for a fresh checkout.
+
+The commit history on GitHub shows who wrote each change.
 
 ## Repository layout
 
