@@ -68,6 +68,17 @@ heard its reciter (each fold trains on ~570 songs). 759 songs have labelled beat
 - The original 29 test songs barely move (51.3% -> 51.6%), which is why the earlier single test said "no gain":
   those 6 reciters are the exception, not the rule.
 
+## Try it without Cubase (any OS)
+
+```bash
+pip install -r requirements.txt
+python src/demo.py demo/example_vocal.wav --bpm 90 --midi chords.mid --csv chords.csv
+```
+A vocal recording in, one chord per bar out (plus 2 alternatives, the bars to check first and a MIDI file), with
+the plugin's own analysis code. The example has a known answer (10/16 bars exact, 16/16 among the 3 shown). On 5
+real vocals the demo scores 48.4% exact vs 50.6% for the same songs in the cross-validation; 13 reliability tests
+(silence, noise, too short, bad files, wrong tempo, repeated runs) in `tests/test_demo.py`. Details: `demo/README.md`.
+
 ## Repository layout
 
 ```
@@ -76,6 +87,8 @@ plugin/     JUCE VST3 source (Source/, Tests/, CMakeLists.txt); JUCE itself is n
 models/     trained models (gcev5_s*.pt = plugin model, gcev3_s*.pt = previous / A-B switch, gce_s*.pt = first) + decoder tables
 data/       split*.json (train/val/test by reciter), cv/ (cross-validation folds), dataset.csv (song survey)
 outputs/    evaluation results (*.json, evaluation.md)
+demo/       standalone demo: example vocal with its known chords, real-vocal check
+tests/      reliability tests of the demo (python -m unittest tests.test_demo)
 reports/    related work and experiment reports
 ```
 
