@@ -110,6 +110,49 @@ heard its reciter (each fold trains on ~570 songs). 759 songs have labelled beat
 - The original 29 test songs barely move (51.3% -> 51.6%), which is why the earlier single test said "no gain":
   those 6 reciters are the exception, not the rule.
 
+## When it fails, and why (3 Dec)
+
+Accuracy depends strongly on the reciter (exact chord from 6% to 81% in cross-validation). Three checks on the
+759 cross-validation songs, each predicted by networks that never heard its reciter (saved scores, no retraining):
+
+**1. Busy songs are harder** (`src/reciter_gap.py`, `outputs/reciter_gap.json`). Song accuracy against song
+properties in `data/dataset.csv`: share of the song on its most common chord +0.27, chord changes -0.24, label
+quality (pads fit a chord) +0.21, quarter-tones in the voice -0.16, tempo and beat stability about 0. The best
+reciters sing over steady songs (Murtadha Harb: 65% of the song on one chord, 80% exact); the weakest over busy
+ones (Ali Al-Delfi: 28%, 31% exact). The links are weak: they explain only part of the gap.
+
+**2. The worst reciter, Hussein Al-Abadi (6%), is not a tuning problem** (`src/abadi_check.py`). By the numbers
+above his songs should be easy (one chord on 58% of the song). On 8 of his 19 songs the model's chord sits at one
+fixed distance from the label on 89-100% of beats, but a different distance per song: A major for A minor, C major
+for A minor (2 of 3 notes shared), G for C. The model, hearing only the voice, picks a chord that fits the melody;
+the producer picked another fitting chord and kept it for most of the song, so the whole song scores near 0.
+
+**3. Unclear pitch: a detectable failure group** (`src/inbetween_share.py`, `src/inbetween_fix.py`). Share of the
+sung pitch on the in-between (quarter-tone) bins, per song:
+
+| voice on in-between bins | songs | exact | right among the 3 shown | off by exactly 1 semitone |
+|---|---|---|---|---|
+| 0-15% | 293 | 42.5% | 76.0% | 6.1% |
+| 15-25% | 265 | 44.6% | 77.2% | 6.5% |
+| 25-35% | 118 | 49.5% | 80.5% | 4.2% |
+| 35-45% | 33 | 45.0% | 78.6% | 5.0% |
+| **45% or more** | **50** | **26.1%** | **46.8%** | **18.6%** |
+
+- Real quarter-tones are not the problem: 25-35% is the best group, which supports the 24-bin input.
+- Above about 45% accuracy halves; the 50 songs come from 20 reciters, so it is the recording, not the singer.
+- Cause tested: a recording tuned half a semitone off. Fix: slide the voice one quarter-tone up or down, choose
+  the direction without labels (the networks' confidence), rerun the round's networks (52 songs; 50 ordinary songs
+  as a control). **The fix fails**: exact 26.3% -> 12.2% (better on 5 songs, worse on 31); even the best of the 3
+  versions chosen with the labels reaches only 34.5%. So the cause is not simple detuning; a smeared pitch reading
+  (wide vibrato, slides, reverb, music left in the separated voice) is a likely, untested explanation.
+- Choosing by the networks' confidence also hurt the ordinary songs (47.8% -> 39.3%): the model's confidence is
+  not a reliable sign of being right.
+- **Remaining failure and when a human must act:** on these songs the right chord is among the 3 shown on only
+  47% of beats, far below the 70% acceptance line. The in-between share needs no labels, so the tool can measure
+  it on a new recording and warn the producer to work by hand. Caveat: the 45% line was chosen after looking at
+  these same test songs; it should be confirmed on new songs. Printed results: `outputs/pitch_failure_log.json`,
+  per-song scores: `outputs/inbetween_fix.json`.
+
 ## Try it without Cubase (any OS)
 
 ```bash

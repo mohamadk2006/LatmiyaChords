@@ -1,0 +1,385 @@
+{
+ "songs": 759,
+ "matched": 759,
+ "correlation_with_exact": {
+  "quarter_tone_share": -0.16,
+  "pads_chord_fit": 0.214,
+  "chord_change_pct": -0.241,
+  "top_chord_pct": 0.272,
+  "beat_stability": 0.041,
+  "voiced_pct": -0.113,
+  "pads_active_pct": 0.132,
+  "tempo": -0.008
+ },
+ "per_reciter": [
+  {
+   "reciter": "Hussein Al-Abadi",
+   "exact": 0.06,
+   "songs": 19,
+   "quarter_tone": 0.304,
+   "pads_fit": 0.719,
+   "chord_change": 43.632,
+   "top_chord": 58.053
+  },
+  {
+   "reciter": "Jalil Al-Karbalai",
+   "exact": 0.178,
+   "songs": 3,
+   "quarter_tone": 0.403,
+   "pads_fit": 0.783,
+   "chord_change": 62.667,
+   "top_chord": 33.667
+  },
+  {
+   "reciter": "Ali Al-Rubaie",
+   "exact": 0.18,
+   "songs": 3,
+   "quarter_tone": 0.393,
+   "pads_fit": 0.75,
+   "chord_change": 61.667,
+   "top_chord": 30.0
+  },
+  {
+   "reciter": "Hussain Faisal",
+   "exact": 0.274,
+   "songs": 21,
+   "quarter_tone": 0.193,
+   "pads_fit": 0.728,
+   "chord_change": 60.762,
+   "top_chord": 31.524
+  },
+  {
+   "reciter": "Sajad Al-Muhmadawi",
+   "exact": 0.281,
+   "songs": 7,
+   "quarter_tone": 0.263,
+   "pads_fit": 0.719,
+   "chord_change": 53.143,
+   "top_chord": 28.571
+  },
+  {
+   "reciter": "Ali Al-Delfi",
+   "exact": 0.308,
+   "songs": 13,
+   "quarter_tone": 0.195,
+   "pads_fit": 0.729,
+   "chord_change": 66.077,
+   "top_chord": 28.154
+  },
+  {
+   "reciter": "Jaafar Al-Kashaami",
+   "exact": 0.31,
+   "songs": 17,
+   "quarter_tone": 0.249,
+   "pads_fit": 0.722,
+   "chord_change": 58.294,
+   "top_chord": 44.176
+  },
+  {
+   "reciter": "Mohammed Bojbara",
+   "exact": 0.327,
+   "songs": 24,
+   "quarter_tone": 0.235,
+   "pads_fit": 0.737,
+   "chord_change": 55.042,
+   "top_chord": 32.958
+  },
+  {
+   "reciter": "Ahmed Al-Saadi",
+   "exact": 0.328,
+   "songs": 65,
+   "quarter_tone": 0.2,
+   "pads_fit": 0.74,
+   "chord_change": 67.092,
+   "top_chord": 32.031
+  },
+  {
+   "reciter": "Husain Al-Akraf",
+   "exact": 0.328,
+   "songs": 25,
+   "quarter_tone": 0.286,
+   "pads_fit": 0.739,
+   "chord_change": 58.36,
+   "top_chord": 32.88
+  },
+  {
+   "reciter": "Ali Bouhamad",
+   "exact": 0.332,
+   "songs": 33,
+   "quarter_tone": 0.197,
+   "pads_fit": 0.742,
+   "chord_change": 60.788,
+   "top_chord": 33.485
+  },
+  {
+   "reciter": "Saleh Al-Durazi",
+   "exact": 0.366,
+   "songs": 11,
+   "quarter_tone": 0.215,
+   "pads_fit": 0.773,
+   "chord_change": 53.727,
+   "top_chord": 32.091
+  },
+  {
+   "reciter": "Mohammed Al-Halfi",
+   "exact": 0.392,
+   "songs": 31,
+   "quarter_tone": 0.282,
+   "pads_fit": 0.763,
+   "chord_change": 58.677,
+   "top_chord": 32.484
+  },
+  {
+   "reciter": "Mahdi Sahwan",
+   "exact": 0.396,
+   "songs": 1,
+   "quarter_tone": 0.2,
+   "pads_fit": 0.78,
+   "chord_change": 43.0,
+   "top_chord": 41.0
+  },
+  {
+   "reciter": "Hassan Al-Lawati",
+   "exact": 0.396,
+   "songs": 2,
+   "quarter_tone": 0.26,
+   "pads_fit": 0.79,
+   "chord_change": 56.0,
+   "top_chord": 29.0
+  },
+  {
+   "reciter": "own production",
+   "exact": 0.398,
+   "songs": 1,
+   "quarter_tone": 0.22,
+   "pads_fit": 0.78,
+   "chord_change": 36.0,
+   "top_chord": 35.0
+  },
+  {
+   "reciter": "Hadi Habs",
+   "exact": 0.402,
+   "songs": 10,
+   "quarter_tone": 0.235,
+   "pads_fit": 0.752,
+   "chord_change": 58.1,
+   "top_chord": 34.2
+  },
+  {
+   "reciter": "Haidar Al-Frijiy",
+   "exact": 0.412,
+   "songs": 35,
+   "quarter_tone": 0.227,
+   "pads_fit": 0.743,
+   "chord_change": 56.2,
+   "top_chord": 32.829
+  },
+  {
+   "reciter": "Ali Salman Al-Khaykani",
+   "exact": 0.419,
+   "songs": 9,
+   "quarter_tone": 0.262,
+   "pads_fit": 0.778,
+   "chord_change": 47.0,
+   "top_chord": 33.667
+  },
+  {
+   "reciter": "Mohammad Baqir Al-Khaqani",
+   "exact": 0.425,
+   "songs": 4,
+   "quarter_tone": 0.185,
+   "pads_fit": 0.778,
+   "chord_change": 48.25,
+   "top_chord": 29.0
+  },
+  {
+   "reciter": "Nazar Al-Qatari",
+   "exact": 0.425,
+   "songs": 24,
+   "quarter_tone": 0.269,
+   "pads_fit": 0.76,
+   "chord_change": 48.917,
+   "top_chord": 43.417
+  },
+  {
+   "reciter": "Basim Karbalaei",
+   "exact": 0.437,
+   "songs": 49,
+   "quarter_tone": 0.288,
+   "pads_fit": 0.77,
+   "chord_change": 57.612,
+   "top_chord": 36.306
+  },
+  {
+   "reciter": "Ali Al-Saedi",
+   "exact": 0.438,
+   "songs": 42,
+   "quarter_tone": 0.179,
+   "pads_fit": 0.77,
+   "chord_change": 56.81,
+   "top_chord": 33.929
+  },
+  {
+   "reciter": "Hussein Al-Miqdad",
+   "exact": 0.444,
+   "songs": 9,
+   "quarter_tone": 0.179,
+   "pads_fit": 0.764,
+   "chord_change": 53.0,
+   "top_chord": 38.667
+  },
+  {
+   "reciter": "Mustafa Al-Sudani",
+   "exact": 0.448,
+   "songs": 10,
+   "quarter_tone": 0.2,
+   "pads_fit": 0.786,
+   "chord_change": 57.1,
+   "top_chord": 35.1
+  },
+  {
+   "reciter": "Hussein Kheir Eddine",
+   "exact": 0.451,
+   "songs": 29,
+   "quarter_tone": 0.158,
+   "pads_fit": 0.768,
+   "chord_change": 50.897,
+   "top_chord": 28.448
+  },
+  {
+   "reciter": "Mohammad Al-Hojairat",
+   "exact": 0.452,
+   "songs": 23,
+   "quarter_tone": 0.247,
+   "pads_fit": 0.753,
+   "chord_change": 53.522,
+   "top_chord": 31.565
+  },
+  {
+   "reciter": "Mohammed Al-Janami",
+   "exact": 0.452,
+   "songs": 42,
+   "quarter_tone": 0.282,
+   "pads_fit": 0.773,
+   "chord_change": 54.024,
+   "top_chord": 35.881
+  },
+  {
+   "reciter": "Abather Al-Halwachi",
+   "exact": 0.456,
+   "songs": 25,
+   "quarter_tone": 0.137,
+   "pads_fit": 0.784,
+   "chord_change": 52.64,
+   "top_chord": 37.92
+  },
+  {
+   "reciter": "Haidar Al-Bayati",
+   "exact": 0.458,
+   "songs": 42,
+   "quarter_tone": 0.196,
+   "pads_fit": 0.784,
+   "chord_change": 50.714,
+   "top_chord": 35.286
+  },
+  {
+   "reciter": "Mulla Ali Al-Waeli",
+   "exact": 0.477,
+   "songs": 15,
+   "quarter_tone": 0.212,
+   "pads_fit": 0.741,
+   "chord_change": 52.867,
+   "top_chord": 40.6
+  },
+  {
+   "reciter": "Ali Saeed Al-Waeli",
+   "exact": 0.477,
+   "songs": 11,
+   "quarter_tone": 0.235,
+   "pads_fit": 0.776,
+   "chord_change": 54.545,
+   "top_chord": 34.455
+  },
+  {
+   "reciter": "Ahmed Al-Saidi",
+   "exact": 0.477,
+   "songs": 13,
+   "quarter_tone": 0.312,
+   "pads_fit": 0.756,
+   "chord_change": 50.154,
+   "top_chord": 36.538
+  },
+  {
+   "reciter": "Sayed Faqid Al-Musawi",
+   "exact": 0.484,
+   "songs": 32,
+   "quarter_tone": 0.238,
+   "pads_fit": 0.757,
+   "chord_change": 51.938,
+   "top_chord": 36.562
+  },
+  {
+   "reciter": "Qahtan Al-Budairi",
+   "exact": 0.484,
+   "songs": 8,
+   "quarter_tone": 0.254,
+   "pads_fit": 0.755,
+   "chord_change": 55.5,
+   "top_chord": 33.5
+  },
+  {
+   "reciter": "Sayyed Salam Al-Husseini",
+   "exact": 0.502,
+   "songs": 4,
+   "quarter_tone": 0.182,
+   "pads_fit": 0.755,
+   "chord_change": 51.25,
+   "top_chord": 29.25
+  },
+  {
+   "reciter": "Khudair Abbas",
+   "exact": 0.503,
+   "songs": 7,
+   "quarter_tone": 0.236,
+   "pads_fit": 0.786,
+   "chord_change": 54.143,
+   "top_chord": 31.286
+  },
+  {
+   "reciter": "Ammar Al-Kinani",
+   "exact": 0.538,
+   "songs": 29,
+   "quarter_tone": 0.275,
+   "pads_fit": 0.771,
+   "chord_change": 47.448,
+   "top_chord": 38.034
+  },
+  {
+   "reciter": "Muslim Al-Waeli",
+   "exact": 0.542,
+   "songs": 7,
+   "quarter_tone": 0.157,
+   "pads_fit": 0.741,
+   "chord_change": 58.143,
+   "top_chord": 32.857
+  },
+  {
+   "reciter": "Adel Al-Kinani",
+   "exact": 0.739,
+   "songs": 2,
+   "quarter_tone": 0.355,
+   "pads_fit": 0.795,
+   "chord_change": 38.0,
+   "top_chord": 56.5
+  },
+  {
+   "reciter": "Murtadha Harb",
+   "exact": 0.801,
+   "songs": 2,
+   "quarter_tone": 0.31,
+   "pads_fit": 0.77,
+   "chord_change": 34.0,
+   "top_chord": 65.0
+  }
+ ]
+}
