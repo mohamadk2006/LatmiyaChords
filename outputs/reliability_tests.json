@@ -1,11 +1,18 @@
 {
- "date": "2026-12-02",
+ "date": "2026-12-03",
  "cases": [
   {
    "case": "example vocal, known chords (demo/example_chords.json)",
    "kind": "ordinary",
    "expected": "runs; 16 bars; at least half exact; nearly all among the 3 shown; MIDI written",
-   "observed": "exit 0; 16 bars; exact 10/16; among the 3 shown 16/16; MIDI written; 12.7 s",
+   "observed": "exit 0; 16 bars; exact 10/16; among the 3 shown 16/16; MIDI written; 15.1 s",
+   "pass": true
+  },
+  {
+   "case": "example vocal: CSV chord sheet (--csv)",
+   "kind": "ordinary",
+   "expected": "one row per bar; same chords as the JSON; bar starts every 4 beats (2.67 s at 90 bpm); CHECK marks",
+   "observed": "16 rows; first rows: 0:00.00 Am CHECK; 0:02.67 C CHECK; 0:05.33 F CHECK",
    "pass": true
   },
   {
@@ -19,7 +26,7 @@
    "case": "example vocal with the wrong tempo (45 instead of 90 bpm)",
    "kind": "difficult",
    "expected": "runs (the tool cannot know the tempo is wrong); bars twice as long, so chords blur",
-   "observed": "exit 0; 8 bars; 5/8 match the first true chord of their span; 2.0 s",
+   "observed": "exit 0; 8 bars; 5/8 match the first true chord of their span; 1.2 s",
    "pass": true
   },
   {
@@ -47,14 +54,14 @@
    "case": "file that does not exist",
    "kind": "bad input",
    "expected": "clear error (exit 2)",
-   "observed": "exit 2; error: file not found: C:\\Users\\itsch\\AppData\\Local\\Temp\\latmiya_tests_w35mxefx\\nope.wav",
+   "observed": "exit 2; error: file not found: C:\\Users\\itsch\\AppData\\Local\\Temp\\latmiya_tests_u99itrge\\nope.wav",
    "pass": true
   },
   {
    "case": "a folder instead of a file",
    "kind": "bad input",
    "expected": "clear error (exit 2)",
-   "observed": "exit 2; error: this is a folder, not an audio file: C:\\Users\\itsch\\AppData\\Local\\Temp\\latmiya_tests_w35mxefx",
+   "observed": "exit 2; error: this is a folder, not an audio file: C:\\Users\\itsch\\AppData\\Local\\Temp\\latmiya_tests_u99itrge",
    "pass": true
   },
   {
@@ -68,14 +75,14 @@
    "case": "an empty .wav file",
    "kind": "bad input",
    "expected": "clear error (exit 2)",
-   "observed": "exit 2; error: the file is empty: C:\\Users\\itsch\\AppData\\Local\\Temp\\latmiya_tests_w35mxefx\\empty.wav",
+   "observed": "exit 2; error: the file is empty: C:\\Users\\itsch\\AppData\\Local\\Temp\\latmiya_tests_u99itrge\\empty.wav",
    "pass": true
   },
   {
    "case": "a .wav file with random bytes (corrupt)",
    "kind": "bad input",
    "expected": "clear error (exit 2)",
-   "observed": "exit 2; error: could not read the audio (LibsndfileError): C:\\Users\\itsch\\AppData\\Local\\Temp\\latmiya_tests_w35mxefx\\broken.wav",
+   "observed": "exit 2; error: could not read the audio (LibsndfileError): C:\\Users\\itsch\\AppData\\Local\\Temp\\latmiya_tests_u99itrge\\broken.wav",
    "pass": true
   },
   {
@@ -89,7 +96,7 @@
    "case": "beat-times file with text in it",
    "kind": "bad input",
    "expected": "clear error (exit 2)",
-   "observed": "exit 2; error: could not read the beat times (ValueError): C:\\Users\\itsch\\AppData\\Local\\Temp\\latmiya_tests_w35mxefx\\beats.txt",
+   "observed": "exit 2; error: could not read the beat times (ValueError): C:\\Users\\itsch\\AppData\\Local\\Temp\\latmiya_tests_u99itrge\\beats.txt",
    "pass": true
   }
  ]

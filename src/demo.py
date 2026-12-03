@@ -10,7 +10,8 @@ is exact on 44% of beats; the right chord is among the 3 shown on 76%; a flagged
 
 Usage:
   python src/demo.py <vocal.wav|mp3|flac|ogg> [--bpm 90] [--first-beat 0.0] [--beats-per-bar 4]
-                     [--beat-times beats.txt] [--out result.json] [--midi chords.mid] [--flags 10]
+                     [--beat-times beats.txt] [--out result.json] [--midi chords.mid] [--csv chords.csv]
+                     [--flags 10]
 The beat grid: give --bpm (and --first-beat, the time in seconds of a bar's first beat), as the plugin takes it from
 Cubase. A real song drifts in tempo: --beat-times takes the time of every beat instead (a text file, one time in
 seconds per line, the first one a bar's first beat; e.g. exported from a DAW), and is followed like the plugin's
@@ -117,6 +118,19 @@ def write_midi(bars, res, bpm, secs, path):
     pm.write(str(path))
 
 
+def write_csv(bars, secs, path):
+    """A chord sheet to open in Excel or share: one row per bar, with its start time and the bars to check."""
+    import csv
+    with open(path, "w", newline="", encoding="utf-8-sig") as f:      # utf-8-sig: Excel reads it as UTF-8
+        w = csv.writer(f)
+        w.writerow(["bar", "start", "start_seconds", "chord", "alternative_1", "alternative_2", "status"])
+        for b in bars:
+            t = float(secs[b["first_beat"]])
+            alts = (b["alternatives"] + ["", ""])[:2]
+            status = "CHECK" if b["check"] else ("no singing" if not b["sung"] else "")
+            w.writerow([b["bar"], f"{int(t // 60)}:{t % 60:05.2f}", round(t, 2), b["chord"], *alts, status])
+
+
 def read_beat_times(path):
     try:
         bt = np.array([float(x) for x in Path(path).read_text(encoding="utf-8").replace(",", " ").split()])
@@ -127,7 +141,7 @@ def read_beat_times(path):
     return bt
 
 
-def run(audio, bpm=None, first_beat=None, num=4, flags=10, out=None, midi=None, beat_times=None):
+def run(audio, bpm=None, first_beat=None, num=4, flags=10, out=None, midi=None, beat_times=None, csv=None):
     t0 = time.time()
     p = check_file(audio)
     import plugin_helper as H
@@ -160,9 +174,12 @@ def run(audio, bpm=None, first_beat=None, num=4, flags=10, out=None, midi=None, 
                "seconds": round(time.time() - t0, 1), "bars": bars}
     if out:
         Path(out).write_text(json.dumps(summary, indent=1, ensure_ascii=False), encoding="utf-8")
+    g, bl = H.grid(s)
+    secs = H.ppq_to_seconds(s)(np.append(g, g[-1] + bl))      # time in seconds of every grid beat, and the end
     if midi:
-        g, bl = H.grid(s)
-        write_midi(bars, res, bpm, H.ppq_to_seconds(s)(np.append(g, g[-1] + bl)), midi)
+        write_midi(bars, res, bpm, secs, midi)
+    if csv:
+        write_csv(bars, secs, csv)
     return summary
 
 
@@ -191,11 +208,12 @@ def main(argv=None):
     ap.add_argument("--flags", type=int, default=10, help="how many bars to mark 'check' (most uncertain first)")
     ap.add_argument("--out", help="write the result as JSON")
     ap.add_argument("--midi", help="write the chords as a MIDI file")
+    ap.add_argument("--csv", help="write a chord sheet (bar, start time, chord, 2 alternatives, CHECK) as CSV")
     a = ap.parse_args(argv)
     try:
         if not 1 <= a.beats_per_bar <= 16:
             raise InputError("--beats-per-bar must be between 1 and 16")
-        r = run(a.audio, a.bpm, a.first_beat, a.beats_per_bar, a.flags, a.out, a.midi, a.beat_times)
+        r = run(a.audio, a.bpm, a.first_beat, a.beats_per_bar, a.flags, a.out, a.midi, a.beat_times, a.csv)
     except InputError as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
@@ -204,6 +222,8 @@ def main(argv=None):
         print(f"-> {a.out}")
     if a.midi:
         print(f"-> {a.midi}")
+    if a.csv:
+        print(f"-> {a.csv}")
     return 0
 
 

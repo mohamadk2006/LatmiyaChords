@@ -72,7 +72,7 @@ heard its reciter (each fold trains on ~570 songs). 759 songs have labelled beat
 
 ```bash
 pip install -r requirements.txt
-python src/demo.py demo/example_vocal.wav --bpm 90 --midi chords.mid
+python src/demo.py demo/example_vocal.wav --bpm 90 --midi chords.mid --csv chords.csv
 ```
 A vocal recording in, one chord per bar out (plus 2 alternatives, the bars to check first and a MIDI file), with
 the plugin's own analysis code. The example has a known answer (10/16 bars exact, 16/16 among the 3 shown). On 5

@@ -23,7 +23,7 @@ it as the first alternative). Bars 3 and 4 (wrong) are among the 3 flagged "chec
 
 ## Your own vocal
 ```bash
-python src/demo.py my_vocal.wav --bpm 92 --first-beat 0.35 --out result.json --midi chords.mid
+python src/demo.py my_vocal.wav --bpm 92 --first-beat 0.35 --out result.json --midi chords.mid --csv chords.csv
 python src/demo.py my_vocal.wav --beat-times beats.txt     # a song that drifts in tempo: one beat time per line
 ```
 - Use a vocal-only track (separated with Demucs, as the training data was), not the full mix.
@@ -31,6 +31,22 @@ python src/demo.py my_vocal.wav --beat-times beats.txt     # a song that drifts 
   plugin takes them from Cubase. Without them the demo estimates the tempo, but on 5 real vocals that estimate
   was 1.4-2.1 times the true tempo, so the result would be wrong; the demo says so when it estimates.
 - On Windows, run with `PYTHONUTF8=1` if the file name is not in English.
+
+## Chord sheet (`--csv`)
+A table to open in Excel or send to someone without a DAW: one row per bar with its start time, the chord, the 2
+alternatives, and `CHECK` on the bars the model is least sure of (`--flags`, 10 by default). The example vocal's
+sheet is `demo/example_sheet.csv`:
+
+| bar | start | chord | alternatives | status |
+|---|---|---|---|---|
+| 1 | 0:00.00 | Am | C, F | CHECK |
+| 2 | 0:02.67 | C | Am, F | CHECK |
+| 3 | 0:05.33 | F | Dm, Am | CHECK |
+| ... | | | | |
+| 16 | 0:40.00 | E | Am, F | CHECK |
+
+On this example all 6 wrong bars (2, 3, 4, 7, 13, 16) are among the 10 marked `CHECK`, and each has the right
+chord as its first alternative.
 
 ## How well it works end to end (real vocals)
 `demo/check_real_vocals.py` runs the demo on 5 real vocals (one per reciter, round-1 test songs of the reciter
@@ -60,6 +76,7 @@ Results with expected and observed behaviour: `outputs/reliability_tests.json`.
 | input | expected | observed |
 |---|---|---|
 | example vocal, known chords | runs, half or more exact, MIDI written | 10/16 exact, 16/16 among the 3 shown, 48 MIDI notes |
+| example vocal, chord sheet (`--csv`) | one row per bar, same chords, bars every 2.67 s, CHECK marks | 16 rows, as expected |
 | same file again | identical answer to the saved one | identical |
 | wrong tempo (45 instead of 90 bpm) | runs, chords blur | runs, 8 double-length bars, 5/8 match |
 | 20 s of silence | refuse: no singing | refused (exit 2) |

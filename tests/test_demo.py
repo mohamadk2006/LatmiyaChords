@@ -66,7 +66,8 @@ class DemoTests(unittest.TestCase):
     def test_01_example_known_answer(self):
         out = self.tmp / "r.json"
         mid = self.tmp / "r.mid"
-        code, _, err, sec = call(EXAMPLE, "--bpm", TRUTH["bpm"], "--out", out, "--midi", mid)
+        csvp = self.tmp / "r.csv"
+        code, _, err, sec = call(EXAMPLE, "--bpm", TRUTH["bpm"], "--out", out, "--midi", mid, "--csv", csvp)
         r = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {"bars": []}
         exact = sum(b["chord"] == t for b, t in zip(r["bars"], TRUTH["chords"]))
         in3 = sum(t in [b["chord"]] + b["alternatives"] for b, t in zip(r["bars"], TRUTH["chords"]))
@@ -79,6 +80,18 @@ class DemoTests(unittest.TestCase):
         import pretty_midi
         notes = pretty_midi.PrettyMIDI(str(mid)).instruments[0].notes
         self.assertEqual(len(notes), 16 * 3)                       # one triad per bar
+        import csv
+        with open(csvp, encoding="utf-8-sig") as f:
+            rows = list(csv.DictReader(f))
+        beat = 60.0 / TRUTH["bpm"]
+        ok = ([r["chord"] for r in rows] == [b["chord"] for b in r["bars"]]
+              and all(abs(float(x["start_seconds"]) - i * 4 * beat) < 0.01 for i, x in enumerate(rows))
+              and sum(x["status"] == "CHECK" for x in rows) == sum(b["check"] for b in r["bars"]))
+        record("example vocal: CSV chord sheet (--csv)", "ordinary",
+               "one row per bar; same chords as the JSON; bar starts every 4 beats (2.67 s at 90 bpm); CHECK marks",
+               f"{len(rows)} rows; first rows: " + "; ".join(f"{x['start']} {x['chord']} {x['status']}".strip()
+                                                         for x in rows[:3]), ok)
+        self.assertTrue(ok)
         self.__class__.first = r
 
     def test_02_same_answer_as_saved(self):
