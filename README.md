@@ -4,6 +4,48 @@ Given the vocal of a modern studio latmiya (Arabic, quarter-tone melodies), sugg
 export them as MIDI. Delivered as a VST3 plugin for Cubase: capture the vocal, analyse, review the chords
 bar by bar (with two alternatives per bar), drag the MIDI onto an instrument track.
 
+## Who it is for and when it is worth using
+
+**User.** A producer arranging a studio latmiya (one of us works as one). Today the producer gets the reciter's
+vocal track, plays it bar by bar and finds each chord by trying chords on a keyboard until one fits.
+*Time per song by hand, from our producer: [to be added].*
+
+**Decision and consequence.** For every bar: which chord to play. A wrong chord clashes with the voice and the
+listener hears it; a slow search costs the producer's time.
+
+**One real song, traced** (Ahmed Al-Saadi, "Mai Al-Thahab", Muharram 1448 AH; predicted by a model that never
+heard this reciter; `outputs/producer_view.json`, 22 bars with labels):
+- the model's first choice is right on 34 of 81 beats; the right chord is among the 3 shown on 77 of 81;
+- the producer checks the 10 bars marked CHECK: 8 are wrong, and all 8 have the right chord among the 2
+  alternatives (one click each);
+- after those 10 checks, 50 of 81 beats are right.
+
+**How we measure success.** Mainly: is the right chord among the 3 shown (chosen chord + 2 alternatives)? The
+producer then listens to 3 options instead of searching 24. Errors do not cost the same:
+
+| Error | Cost to the producer |
+|---|---|
+| wrong, but the right chord is one of the 2 alternatives | one click |
+| wrong, and not among the 3 shown (23.7% of beats) | a search from scratch, as today |
+| wrong and not marked CHECK | the worst: it may go unnoticed |
+
+CHECK points to the errors: a bar marked CHECK is wrong 71% of the time, an average bar 56%.
+
+**Acceptance condition.** The tool is worth using for a reciter if the right chord is among the 3 shown on at
+least **70%** of beats: then at most about 1 bar in 3 still needs a search from scratch. A 60% line would be
+passed by 38 of 41 reciters and prove little; 80% by only 13.
+
+**Result** (reciter cross-validation, 759 songs, 41 reciters, each song predicted by a model that never heard its
+reciter; `src/producer_view.py`): right chord among the 3 shown on **76.3%** of beats (73.5-78.4%, 95% range
+resampling reciters): **the condition is met**. It is met for **33 of 41 reciters** (581 of 759 songs).
+
+**Recommendation.**
+- Use it as a first draft for each song, and check the CHECK bars first.
+- Keep working by hand for reciters where it falls short, e.g. Jalil Al-Karbalai 17% (only 3 songs),
+  Hussein Al-Abadi 39%, Jaafar Al-Kashaami 57%.
+- Keep working by hand when the song needs sus or power chords (the model only suggests major and minor; sus
+  is not predictable from the voice, see the 36-chord result below) and when the tempo is not known.
+
 ## How it works
 
 | Step | What | Script |
