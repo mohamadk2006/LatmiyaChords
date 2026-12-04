@@ -1,11 +1,11 @@
 {
- "date": "2026-12-03",
+ "date": "2026-12-04",
  "cases": [
   {
    "case": "example vocal, known chords (demo/example_chords.json)",
    "kind": "ordinary",
    "expected": "runs; 16 bars; at least half exact; nearly all among the 3 shown; MIDI written",
-   "observed": "exit 0; 16 bars; exact 10/16; among the 3 shown 16/16; MIDI written; 15.1 s",
+   "observed": "exit 0; 16 bars; exact 10/16; among the 3 shown 16/16; MIDI written; 6.3 s",
    "pass": true
   },
   {
@@ -19,14 +19,14 @@
    "case": "example vocal again: same chords as the saved demo/example_result.json",
    "kind": "repeated use",
    "expected": "identical chords and alternatives on every run",
-   "observed": "exit 0; identical: True; 2.2 s",
+   "observed": "exit 0; identical: True; 2.5 s",
    "pass": true
   },
   {
    "case": "example vocal with the wrong tempo (45 instead of 90 bpm)",
    "kind": "difficult",
    "expected": "runs (the tool cannot know the tempo is wrong); bars twice as long, so chords blur",
-   "observed": "exit 0; 8 bars; 5/8 match the first true chord of their span; 1.2 s",
+   "observed": "exit 0; 8 bars; 5/8 match the first true chord of their span; 2.3 s",
    "pass": true
   },
   {
@@ -54,14 +54,14 @@
    "case": "file that does not exist",
    "kind": "bad input",
    "expected": "clear error (exit 2)",
-   "observed": "exit 2; error: file not found: C:\\Users\\itsch\\AppData\\Local\\Temp\\latmiya_tests_u99itrge\\nope.wav",
+   "observed": "exit 2; error: file not found: C:\\Users\\itsch\\AppData\\Local\\Temp\\latmiya_tests_zcyojtrm\\nope.wav",
    "pass": true
   },
   {
    "case": "a folder instead of a file",
    "kind": "bad input",
    "expected": "clear error (exit 2)",
-   "observed": "exit 2; error: this is a folder, not an audio file: C:\\Users\\itsch\\AppData\\Local\\Temp\\latmiya_tests_u99itrge",
+   "observed": "exit 2; error: this is a folder, not an audio file: C:\\Users\\itsch\\AppData\\Local\\Temp\\latmiya_tests_zcyojtrm",
    "pass": true
   },
   {
@@ -75,14 +75,14 @@
    "case": "an empty .wav file",
    "kind": "bad input",
    "expected": "clear error (exit 2)",
-   "observed": "exit 2; error: the file is empty: C:\\Users\\itsch\\AppData\\Local\\Temp\\latmiya_tests_u99itrge\\empty.wav",
+   "observed": "exit 2; error: the file is empty: C:\\Users\\itsch\\AppData\\Local\\Temp\\latmiya_tests_zcyojtrm\\empty.wav",
    "pass": true
   },
   {
    "case": "a .wav file with random bytes (corrupt)",
    "kind": "bad input",
    "expected": "clear error (exit 2)",
-   "observed": "exit 2; error: could not read the audio (LibsndfileError): C:\\Users\\itsch\\AppData\\Local\\Temp\\latmiya_tests_u99itrge\\broken.wav",
+   "observed": "exit 2; error: could not read the audio (LibsndfileError): broken.wav",
    "pass": true
   },
   {
@@ -96,7 +96,21 @@
    "case": "beat-times file with text in it",
    "kind": "bad input",
    "expected": "clear error (exit 2)",
-   "observed": "exit 2; error: could not read the beat times (ValueError): C:\\Users\\itsch\\AppData\\Local\\Temp\\latmiya_tests_u99itrge\\beats.txt",
+   "observed": "exit 2; error: could not read the beat times (ValueError): C:\\Users\\itsch\\AppData\\Local\\Temp\\latmiya_tests_zcyojtrm\\beats.txt",
+   "pass": true
+  },
+  {
+   "case": "the example voice with a synthetic band under it (a full song instead of the voice)",
+   "kind": "difficult",
+   "expected": "runs, but warns that this sounds like a full song and the chords are probably wrong",
+   "observed": "exit 0; bass share 0.7329, silent share 0.0; warning shown: True; 2.6 s",
+   "pass": true
+  },
+  {
+   "case": "the example voice alone: no full-song warning",
+   "kind": "ordinary",
+   "expected": "no warning",
+   "observed": "exit 0; bass share 0.0; warnings []",
    "pass": true
   }
  ]

@@ -325,7 +325,7 @@ working protection for them is the recommendation itself: work by hand, or use t
 ```bash
 pip install -r requirements.txt
 python src/check_results.py --demo        # recomputes 14 README numbers from the saved per-song results: all agree
-python -m unittest tests.test_demo tests.test_api -v      # 17 tests: known answer, refusals, API
+python -m unittest tests.test_demo tests.test_api -v      # 19 tests: known answer, refusals, full-song warning, API
 ```
 `check_results.py` recomputes, from per-song counts: 44.0% exact (41.1-46.3% by reciters), the baselines (17.5%,
 18.6%; the melody-fit rule 54.5% among 3, 29.4% exact), 76.3% among the 3 shown, 33 of 41 reciters meeting the 70% line, CHECK precision (71.2% vs 56.0%), the
@@ -375,7 +375,7 @@ python src/demo.py demo/example_vocal.wav --bpm 90 --midi chords.mid --csv chord
 ```
 A vocal recording in, one chord per bar out (plus 2 alternatives, the bars to check first and a MIDI file), with
 the plugin's own analysis code. The example has a known answer (10/16 bars exact, 16/16 among the 3 shown). On 5
-real vocals the demo scores 48.4% exact vs 50.6% for the same songs in the cross-validation; 13 reliability tests
+real vocals the demo scores 48.4% exact vs 50.6% for the same songs in the cross-validation; 15 reliability tests
 (silence, noise, too short, bad files, wrong tempo, repeated runs) in `tests/test_demo.py`. Details: `demo/README.md`.
 
 ## Team and contributions
@@ -394,7 +394,7 @@ study (`src/neutral_third_vocal.py`), and running the 36-chord training on his M
   the 3 shown, CHECK marks, review order);
 - the user, the acceptance condition and the recommendation (top of this README);
 - the stand-alone demo (`src/demo.py`, `demo/`), the web page and API in Docker (`api/`, `Dockerfile`), and the
-  reliability tests (`tests/`, 17 tests; found and fixed the white-noise failure);
+  reliability tests (`tests/`, 19 tests; found and fixed the white-noise failure; full-song warning);
 - the failure analysis (`src/reciter_gap.py`, `src/abadi_check.py`, `src/inbetween_share.py`,
   `src/inbetween_fix.py`), Responsible ML, the design-decision and data-validity summaries, and the results check
   (`src/check_results.py`);

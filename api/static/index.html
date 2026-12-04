@@ -102,8 +102,10 @@ function show(j) {
   last = j; const r = j.result;
   const csvRows = j.csv.trim().split(/\r?\n/).slice(1).map(l => l.split(","));
   const start = Object.fromEntries(csvRows.map(c => [c[0], c[1]]));
-  $("warn").innerHTML = r.bpm_estimated ? '<div class="warn">The tempo was estimated from the audio (' + r.bpm +
-    ' bpm). On real vocals the estimate was often 1.4-2.1x off: give the tempo for reliable bars.</div>' : "";
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+  $("warn").innerHTML = (r.warnings || []).map(w => '<div class="warn"><b>Warning:</b> ' + esc(w) + '</div>').join("") +
+    (r.bpm_estimated ? '<div class="warn">The tempo was estimated from the audio (' + r.bpm +
+    ' bpm). On real vocals the estimate was often 1.4-2.1x off: give the tempo for reliable bars.</div>' : "");
   let s = `<div><b>${r.bars.length}</b>bars</div><div><b>${r.bpm}</b>bpm${r.bpm_estimated ? " (estimated)" : ""}</div>` +
           `<div><b>${Math.round(r.voiced_share * 100)}%</b>beats with singing</div><div><b>${r.seconds} s</b>analysis</div>`;
   if (r.maqam && r.maqam.tonic) s += `<div><b>${r.maqam.name} on ${r.maqam.tonic}</b>maqam guess (rule of thumb)</div>`;

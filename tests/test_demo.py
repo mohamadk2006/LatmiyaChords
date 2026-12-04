@@ -185,6 +185,41 @@ class DemoTests(unittest.TestCase):
         record("beat-times file with text in it", "bad input", "clear error (exit 2)", f"exit {code}; {err.strip()}", ok)
         self.assertTrue(ok, err)
 
+    # ---------------------------------------------------------------- full song instead of the voice (4 Dec)
+    def test_14_full_song_warning(self):
+        """The example voice with a synthetic band under it (bass line + kick + hi-hat noise, never silent)."""
+        voice, _ = sf.read(EXAMPLE, dtype="float32")
+        voice = voice if voice.ndim == 1 else voice.mean(1)
+        sr0 = sf.info(EXAMPLE).samplerate
+        t = np.arange(len(voice)) / sr0
+        beat = 60.0 / TRUTH["bpm"]
+        roots = [55.0 * 2 ** (n / 12) for n in (0, 3, 8, 7)]                      # A, C, F, E bass notes
+        bass = 0.35 * np.sin(2 * np.pi * np.array([roots[int(x // (4 * beat)) % 4] for x in t]) * t)
+        ph = (t % beat) / beat
+        kick = 0.6 * np.exp(-ph * 12) * np.sin(2 * np.pi * 50 * t)
+        hat = 0.03 * np.random.default_rng(1).standard_normal(len(t))
+        p = self.tmp / "full_song.wav"
+        sf.write(p, (voice + bass + kick + hat) / 2, sr0)
+        out = self.tmp / "full.json"
+        code, std, err, sec = call(p, "--bpm", TRUTH["bpm"], "--out", out)
+        r = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
+        m = r.get("mix_check", {})
+        ok = code == 0 and m.get("looks_like_full_song") and "full song" in std
+        record("the example voice with a synthetic band under it (a full song instead of the voice)", "difficult",
+               "runs, but warns that this sounds like a full song and the chords are probably wrong",
+               f"exit {code}; bass share {m.get('low_bass_share')}, silent share {m.get('silent_share')}; "
+               f"warning shown: {'full song' in std}; {sec} s", ok)
+        self.assertTrue(ok, err + std)
+
+    def test_15_voice_no_warning(self):
+        out = self.tmp / "voice.json"
+        code, std, err, sec = call(EXAMPLE, "--bpm", TRUTH["bpm"], "--out", out)
+        r = json.loads(out.read_text(encoding="utf-8"))
+        ok = code == 0 and not r["mix_check"]["looks_like_full_song"] and not r["warnings"]
+        record("the example voice alone: no full-song warning", "ordinary", "no warning",
+               f"exit {code}; bass share {r['mix_check']['low_bass_share']}; warnings {r['warnings']}", ok)
+        self.assertTrue(ok, err)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

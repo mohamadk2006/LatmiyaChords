@@ -38,7 +38,7 @@ _lock = threading.Lock()        # one analysis at a time: the model uses all CPU
 
 @app.get("/")
 def page():
-    return FileResponse(Path(__file__).with_name("static") / "index.html")
+    return FileResponse(Path(__file__).with_name("static") / "index.html", headers={"Cache-Control": "no-cache"})  # always the latest page
 
 
 @app.get("/example.wav")

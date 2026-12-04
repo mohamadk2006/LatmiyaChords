@@ -37,6 +37,14 @@ MIN_VOICED = 0.05          # below this share of beats with singing, refuse inst
 # pitch focus = mean over sung beats of the largest share of one pitch bin in the beat's histogram.
 # White noise 0.30; the 2,077 real songs 0.449 (lowest) to 0.70 (median): below 0.4 refuses no real song (2 Dec).
 MIN_FOCUS = 0.4
+# A full song (voice + music) instead of the voice alone (4 Dec): the model then hears the instruments and gives
+# wrong chords (taghayyar.mp3: Dm on every bar, Em with the separated voice). Two signs of the music, measured on
+# the golden-set files: energy below 120 Hz (bass, kick drum) is 0.0-0.4% in 4 voices (3 Demucs vocal stems + the
+# example) and 19-48% in the 3 full songs; frames near silence (singer's pauses) are 22-71% in the 3 real voices
+# and 0.3-0.5% in the full songs. Warn (not refuse) when both point to a full song: real latmiya studio vocals
+# (deep voices, room hum) are not yet checked against these lines.
+FULL_MIX_LOW = 0.05
+FULL_MIX_SILENT = 0.05
 
 
 class InputError(Exception):
@@ -56,13 +64,47 @@ def check_file(path):
     return p
 
 
-def beat_grid(path, bpm, first_beat):
-    """(bpm, first beat in seconds, duration in seconds, estimated?)"""
+def read_audio(path):
+    """(mono audio at 22050 Hz, seconds lost at a damaged end). A file that breaks part way (a damaged MP3 frame,
+    a cut download) is read up to the break; nothing readable -> InputError."""
     import librosa
     try:
-        y, sr = librosa.load(str(path), sr=22050, mono=True)
+        return librosa.load(str(path), sr=22050, mono=True)[0], 0.0
     except Exception as e:
-        raise InputError(f"could not read the audio ({type(e).__name__}): {path}") from None
+        err = e
+    import soundfile as sf
+    blocks = []
+    try:
+        f = sf.SoundFile(str(path))
+        total = f.frames / f.samplerate
+        while True:
+            b = f.read(f.samplerate, dtype="float32", always_2d=True)
+            if not len(b):
+                break
+            blocks.append(b.mean(1))
+    except Exception:
+        pass
+    if not blocks:
+        raise InputError(f"could not read the audio ({type(err).__name__}): {Path(path).name}") from None
+    y = np.concatenate(blocks)
+    return librosa.resample(y, orig_sr=f.samplerate, target_sr=22050), max(total - len(y) / f.samplerate, 0.0)
+
+
+def mix_check(y, sr=22050):
+    """Signs that the file is a full song (voice + music) rather than the voice alone (see FULL_MIX_LOW)."""
+    import librosa
+    S = np.abs(librosa.stft(y, n_fft=2048, hop_length=512)) ** 2
+    low = float(S[librosa.fft_frequencies(sr=sr, n_fft=2048) < 120].sum() / (S.sum() + 1e-12))
+    rms = librosa.feature.rms(y=y, hop_length=512)[0]
+    silent = float(np.mean(rms < 0.1 * (np.percentile(rms, 95) + 1e-12)))
+    return {"low_bass_share": round(low, 4), "silent_share": round(silent, 4),
+            "looks_like_full_song": low > FULL_MIX_LOW and silent < FULL_MIX_SILENT}
+
+
+def beat_grid(y, path, bpm, first_beat):
+    """(bpm, first beat in seconds, duration in seconds, estimated?)"""
+    import librosa
+    sr = 22050
     dur = len(y) / sr
     estimated = bpm is None
     if estimated:
@@ -145,19 +187,40 @@ def run(audio, bpm=None, first_beat=None, num=4, flags=10, out=None, midi=None, 
     t0 = time.time()
     p = check_file(audio)
     import plugin_helper as H
+    y, lost = read_audio(p)
+    warnings, tmp = [], None
+    if lost > 0:
+        warnings.append(f"the file is damaged after {len(y) / 22050:.1f} s: the last {lost:.1f} s could not be read "
+                        f"and are left out")
     if beat_times is not None:
         bt = read_beat_times(beat_times) if isinstance(beat_times, (str, Path)) else np.asarray(beat_times, float)
         bpm, first_beat, estimated = 60.0 / float(np.median(np.diff(bt))), float(bt[0]), False
-        _, _, dur, _ = beat_grid(p, bpm, first_beat)
+        _, _, dur, _ = beat_grid(y, p, bpm, first_beat)
         s = {"start_ppq": 0.0, "end_ppq": float(len(bt) - 1), "bpm": bpm, "num": num, "den": 4, "bar_ppq": 0.0,
              "tempo_map": [[float(t), float(i)] for i, t in enumerate(bt)]}
     else:
-        bpm, first_beat, dur, estimated = beat_grid(p, bpm, first_beat)
+        bpm, first_beat, dur, estimated = beat_grid(y, p, bpm, first_beat)
         s = {"start_ppq": 0.0, "end_ppq": dur * bpm / 60.0, "bpm": bpm, "num": num, "den": 4,
              "bar_ppq": first_beat * bpm / 60.0}
     if s["end_ppq"] - s["start_ppq"] < MIN_BARS * num:
         raise InputError(f"the recording is {dur:.1f} s long, shorter than {MIN_BARS} bars at {bpm:.0f} bpm")
-    res = H.analyse(str(p), s)
+    mix = mix_check(y)
+    if mix["looks_like_full_song"]:
+        warnings.append(f"this sounds like a full song (voice + music), not the voice alone: {mix['low_bass_share']:.0%} "
+                        f"of the sound is bass/kick drum below 120 Hz (voices: under 1%) and it is almost never silent. "
+                        f"The chords below are probably wrong: separate the voice first (e.g. with Demucs) and upload "
+                        f"the vocal")
+    if lost > 0:                          # the pitch analysis reads the file itself: give it the readable part
+        import soundfile as sf
+        import tempfile
+        tmp = Path(tempfile.mkdtemp()) / "readable.wav"
+        sf.write(str(tmp), y, 22050, subtype="PCM_16")
+    try:
+        res = H.analyse(str(tmp or p), s)
+    finally:
+        if tmp:
+            tmp.unlink(missing_ok=True)
+            tmp.parent.rmdir()
     if res["voiced_share"] < MIN_VOICED:
         raise InputError(f"no singing detected (voice on {res['voiced_share']:.0%} of beats); "
                          "is this a vocal track?")
@@ -171,6 +234,7 @@ def run(audio, bpm=None, first_beat=None, num=4, flags=10, out=None, midi=None, 
     summary = {"file": p.name, "seconds_audio": round(dur, 1), "bpm": round(bpm, 2), "bpm_estimated": estimated,
                "first_beat_s": round(first_beat, 3), "beats_per_bar": num, "model": res["model"],
                "maqam": res["maqam"], "voiced_share": round(res["voiced_share"], 3),
+               "mix_check": mix, "warnings": warnings,
                "seconds": round(time.time() - t0, 1), "bars": bars}
     if out:
         Path(out).write_text(json.dumps(summary, indent=1, ensure_ascii=False), encoding="utf-8")
@@ -189,6 +253,8 @@ def show(r):
     m = r["maqam"] or {}
     print(f"{r['file']}: {r['seconds_audio']} s, {r['bpm']} bpm{est}, {len(r['bars'])} bars, "
           f"singing on {r['voiced_share']:.0%} of beats, model {r['model']}")
+    for w in r.get("warnings", []):
+        print(f"WARNING: {w}")
     if m.get("tonic"):
         print(f"maqam guess: {m.get('name')} on {m.get('tonic')} (a rule of thumb: right on 6 of 10 hand-checked songs)")
     print(f"{'bar':>4s}  {'chord':6s} {'alternatives':14s}")
