@@ -184,6 +184,44 @@ sung pitch on the in-between (quarter-tone) bins, per song:
   these same test songs; it should be confirmed on new songs. Printed results: `outputs/pitch_failure_log.json`,
   per-song scores: `outputs/inbetween_fix.json`.
 
+## Golden set: same maqam, other styles (4 Dec)
+
+Every training and test song is a latmiya, but a producer's next song may not be. The golden set keeps what the
+model knows (maqam **Bayati**, major/minor chords, one solo singer, studio recordings) and changes only the style.
+Maqam and rhythm of each song come from published sources; none of the singers is among our 42 reciters.
+Same chain as the training data (Demucs, beats from the drums, automatic answer key from the pads and bass), and
+the model hears the separated **voice only**, through the same code as the web page (`src/golden_set.py`).
+
+| Song | Style | Answer key (confident beats) | Exact | Among the 3 shown | "Always the home chord" (uses the answers) | Beats off the home chord: among the 3 shown |
+|---|---|---|---|---|---|---|
+| Taghayyar El Waqt (Ahlam) | Gulf pop | 49% | 66.2% | 73.1% | 66.2% (Em) | 20.6% (68 beats) |
+| Ala Dalouna (Alaa Zalzali) | Levantine folk / dabke | 36% | 31.3% | 70.1% | 31.3% (Bm) | 56.5% (92 beats) |
+| Saaloni El Nas (Fairuz) | classic Lebanese | **9%: not scored** | - | - | - | - |
+
+**What it shows:**
+- **The model finds the right home chord in a new style** (Em, Bm), from the voice alone.
+- **It does not follow the chord changes there**: it picks the home chord on every bar. Its exact score equals
+  "always the home chord", and on beats whose answer is another chord it is never exact. Measured on the raw
+  network output per beat, it leaves its main chord on 0.2% (Taghayyar) and 4.9% (Dalouna) of beats, against
+  34.7% on the 990 latmiya test songs (median 34.4%; only 5% of latmiya songs stay under 2%).
+- On latmiyat the model does more than find the key: it beats "always the home chord" by 2.1 points on the
+  validation reciters (47.5% vs 45.4%) and by 6.9 on the first 29 test songs (53.0% vs 46.1%,
+  `outputs/acceptable.json`).
+- **Conclusion: finding the key carries over to other Arabic styles; following the chord changes does not.** The 3
+  options still reach the 70% line on both scored songs, so the tool stays useful as a short list. To follow
+  changes in other styles, training songs in those styles are needed.
+- **The answer key itself has a limit:** on the Fairuz / Ziad Rahbani arrangement (open, drone-like piano and bass;
+  the recording is also about 25 cents sharp) only 9% of beats have a confident major/minor chord, against about
+  half in latmiyat. This song needs a human answer key (a chord chart or a producer's ear).
+- **Two other style effects found:** Ahlam's Gulf rhythm makes the two beat trackers disagree by exactly 4:3
+  (73.4 vs 97.8 bpm); Saaloni's drums are very quiet (3% of the sound), yet both trackers agree (99 bpm).
+
+**Limits:** 2 scored songs (335 scored beats), so this is a warning, not a measured rate; automatic labels, as
+for every number in this README; bar lines unknown (all 4 bar starts give the same picture: exact 66.0-66.2% and
+31.3-32.8%). Results: `outputs/golden_set.json`.
+Rerun (audio not in the repository): put the MP3s in a folder, then
+`PYTHONUTF8=1 python src/golden_set.py <folder> [--latmiya-cache <dir with cv2034_f*.npz>]`.
+
 ## The current practice, as a baseline (rubric 3 and 6)
 
 Today a producer plays the vocal and tries chords until one fits the notes sung. `src/melody_baseline.py` does
