@@ -17,6 +17,16 @@ minutes or more).*
 from start to end (no switch between maqamat). Every number in this README assumes it; a song that switches
 maqam is outside what we promise (see "Maqam-switch test" below).
 
+**Real-world constraint (rubric 8): distribution shift, never-heard reciters and new styles.** A producer's next
+song comes from a reciter the model has never heard, and possibly from another style. How we test it:
+- **Never-heard reciters:** every test number comes from the 5-fold reciter cross-validation, where the test
+  reciters are never in training (41 reciters, 759 songs): 44.0% exact, right chord among the 3 shown 76.3%.
+  Per reciter it ranges from 17% to 96% among the 3 shown; 33 of 41 meet the 70% line (see "Responsible ML").
+- **New styles:** the golden set (below): 3 Bayati songs that are not latmiyat. The model finds the home chord
+  but does not follow the chord changes; the 3 options still reach 70% on both scored songs.
+- **Unclear pitch:** when the voice sits between notes 45% of the time or more, accuracy halves (see "When it
+  fails, and why"); this share can be measured without labels, but the plugin does not warn about it yet.
+
 **Decision and consequence.** For every bar: which chord to play. A wrong chord clashes with the voice and the
 listener hears it; a slow search costs the producer's time.
 
