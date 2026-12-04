@@ -1,5 +1,7 @@
 # LatmiyaChords – chord suggestions for Arabic vocals (EECE 490, AUB)
 
+Presented as **Maqam2Chords** (the repository keeps its first name, LatmiyaChords).
+
 Given the vocal of a modern studio latmiya (Arabic, quarter-tone melodies), suggest matching chords and
 export them as MIDI. Delivered as a VST3 plugin for Cubase: capture the vocal, analyse, review the chords
 bar by bar (with two alternatives per bar), drag the MIDI onto an instrument track.
@@ -8,12 +10,17 @@ bar by bar (with two alternatives per bar), drag the MIDI onto an instrument tra
 
 **User.** A producer arranging a studio latmiya (one of us works as one). Today the producer gets the reciter's
 vocal track, plays it bar by bar and finds each chord by trying chords on a keyboard until one fits.
-*Time per song by hand, from our producer: [to be added].*
+*Time per song by hand, from our producer: at least twice the length of the song (a 6-minute latmiya takes 12
+minutes or more).*
+
+**Constraint, agreed with our producer: one maqam per song.** The tool is meant for songs that stay in one maqam
+from start to end (no switch between maqamat). Every number in this README assumes it; a song that switches
+maqam is outside what we promise (see "Maqam-switch test" below).
 
 **Decision and consequence.** For every bar: which chord to play. A wrong chord clashes with the voice and the
 listener hears it; a slow search costs the producer's time.
 
-**One real song, traced** (Ahmed Al-Saadi, "Mai Al-Thahab", Muharram 1448 AH; predicted by a model that never
+**One real song, traced** (Ahmed Al-Saadi, "Mai Al-Thahab"; predicted by a model that never
 heard this reciter; `outputs/producer_view.json`, 22 bars with labels):
 - the model's first choice is right on 34 of 81 beats; the right chord is among the 3 shown on 77 of 81;
 - the producer checks the 10 bars marked CHECK: 8 are wrong, and all 8 have the right chord among the 2
@@ -56,16 +63,16 @@ studio vocal that behaves differently from our Demucs stems, other genres); or p
 CHECK bars (the tool is then wrong on about half the bars it outputs).
 
 **One decision traced from first finding to the recommendation: sus chords.**
-1. *Initial finding* (21 Nov): sus and power chords are about 10% of confident labelled beats, but the labeller
+1. *Initial finding*: sus and power chords are about 10% of confident labelled beats, but the labeller
    gets them right only 26-38% of the time, so the first model kept 24 major/minor chords.
-2. *Label check* (1 Dec, `src/sus_label_check.py`, `outputs/sus_label_check*.json`): the 26-38% measured how
+2. *Label check* (`src/sus_label_check.py`, `outputs/sus_label_check*.json`): the 26-38% measured how
    often a true sus chord gets noticed, not how often a sus label is right. On synthetic songs with known chords,
    after separation, sus labels are right on 151 of 186 beats (81%; major/minor 87%); power chords only 36-38%.
    So sus labels are good enough to train on, power chords are not.
-3. *Follow-up evidence* (2 Dec, `src/neutral_third_vocal.py`): on beats labelled sus or power chord, the singer's
+3. *Follow-up evidence* (`src/neutral_third_vocal.py`): on beats labelled sus or power chord, the singer's
    third is neutral (between minor and major) 21-27% of the time, against 8-9% on major/minor beats: the voice
    does carry a hint.
-4. *Follow-up test* (2 Dec, `src/train_sus.py`, 18 networks, same reciter cross-validation): a 36-chord model
+4. *Follow-up test* (`src/train_sus.py`, 18 networks, same reciter cross-validation): a 36-chord model
    (24 + sus) never learned to say sus (11 of 297,109 beats, 0% of sus beats found; P(sus) AUC 0.56-0.69) and
    was no better on major/minor (43.7% vs 43.9%).
 5. *Decision*: keep 24 chords; sus and power chords become a producer's voicing choice, not a prediction.
@@ -74,7 +81,7 @@ CHECK bars (the tool is then wrong on about half the bars it outputs).
    producer-made labels showing that sus is predictable from the voice.
 
 A second trace changed the model: on the first 29 test songs, training on 2,034 instead of 723 songs looked
-worse (28 Nov, not adopted); the reciter cross-validation on 759 songs showed +2.8 points (29 Nov), so the plugin
+worse (not adopted); the reciter cross-validation on 759 songs showed +2.8 points, so the plugin
 switched to the 2,034-song model.
 
 ## How it works
@@ -93,7 +100,7 @@ switched to the 2,034-song model.
 
 ## Results
 
-**Plugin model (29 Nov): gcev5, trained on 2,034 songs.** Fair accuracy (reciter cross-validation, 759 songs,
+**Plugin model: gcev5, trained on 2,034 songs.** Fair accuracy (reciter cross-validation, 759 songs,
 41 reciters, see below): **44.0% exact, 58.0% acceptable, 76.6% top-3**, about 25 points above the baselines.
 
 First evaluation (gcev3, 723 training songs, 33 reciters) on the fixed test set: 29 songs by 6 reciters the
@@ -141,7 +148,7 @@ heard its reciter (each fold trains on ~570 songs). 759 songs have labelled beat
 - The original 29 test songs barely move (51.3% -> 51.6%), which is why the earlier single test said "no gain":
   those 6 reciters are the exception, not the rule.
 
-## When it fails, and why (3 Dec)
+## When it fails, and why
 
 Accuracy depends strongly on the reciter (exact chord from 6% to 81% in cross-validation). Three checks on the
 759 cross-validation songs, each predicted by networks that never heard its reciter (saved scores, no retraining):
@@ -184,7 +191,7 @@ sung pitch on the in-between (quarter-tone) bins, per song:
   these same test songs; it should be confirmed on new songs. Printed results: `outputs/pitch_failure_log.json`,
   per-song scores: `outputs/inbetween_fix.json`.
 
-## Golden set: same maqam, other styles (4 Dec)
+## Golden set: same maqam, other styles
 
 Every training and test song is a latmiya, but a producer's next song may not be. The golden set keeps what the
 model knows (maqam **Bayati**, major/minor chords, one solo singer, studio recordings) and changes only the style.
@@ -221,6 +228,37 @@ for every number in this README; bar lines unknown (all 4 bar starts give the sa
 31.3-32.8%). Results: `outputs/golden_set.json`.
 Rerun (audio not in the repository): put the MP3s in a folder, then
 `PYTHONUTF8=1 python src/golden_set.py <folder> [--latmiya-cache <dir with cv2034_f*.npz>]`.
+
+### Maqam-switch test
+
+The tool assumes one maqam per song (the constraint above). To see what happens when a song switches, we took
+"Marrat Sana w Nuss" by Basim Al-Karbalaei. A web answer (not verified) says it is in maqam **Kurd** and moves to
+**Hijaz** in the verses, back to Kurd in each chorus. Basim is one of our 42 reciters (training data), so this song
+checks the switch, not accuracy. Same chain as the golden set, voice only (`src/golden_set.py`, `SONGS`).
+
+How a switch would show: on the tonic A, Kurd and Hijaz differ by one note, the third: **C** in Kurd, **C#** in
+Hijaz. A Hijaz verse would make the voice sing C# and the band play A major. We scanned the song every 8 beats
+(about 5 s, short enough for one verse; `third_scan`):
+
+| What we measured (93 windows of 8 beats, 7.9 minutes) | Result |
+|---|---|
+| maqam guess per minute (`src/maqam.py`) | Kurd on A in all 8 minutes |
+| share of the voice's pitch on C (Kurd) / on C# (Hijaz) | 26.6% / 0.1% on average; C# never above 1.2% in a window |
+| windows where the voice sings more C# than C | 0 of 93 |
+| answer-key beats on A major (the Hijaz chord on A) | 2 |
+| answer key's main chord per window | C 48, Am 20, Dm 8, Gm 7, F 4, A 1 |
+| model's main chord per window | Am 82, C 6, Bb 5 |
+| exact / among the 3 shown (whole song) | 24.0% / 63.4% (latmiya test songs: 44.0% / 76.3%) |
+
+**What it shows:**
+- **We found no switch in this recording**: neither the voice nor the band leaves Kurd, so the song does not test
+  the constraint. The web answer does not hold for this recording.
+- **The model kept the right key** (Am, which has the same notes as the answer key's C) but stayed on it while the
+  band moved between C, Am, Dm and Gm: the same "stays on the home chord" weakness as on the golden set, here on a
+  latmiya by a reciter it was trained on.
+- **The constraint stays untested.** Measuring it needs songs whose switch a producer has marked (where and to
+  which maqam). Results: `outputs/golden_switch.json`.
+Rerun: `PYTHONUTF8=1 python src/golden_set.py <folder> --only marrat_sana_wnoss_bassem --out golden_switch.json`.
 
 ## The current practice, as a baseline (rubric 3 and 6)
 
@@ -363,7 +401,7 @@ curl http://localhost:8000/health
 curl -F file=@demo/example_vocal.wav -F bpm=90 http://localhost:8000/analyse     # JSON: bars, MIDI (base64), CSV
 ```
 Bad input (silence, noise, a corrupt or non-audio file, a tempo outside 40-240 bpm) returns HTTP 400 with a
-one-line reason. Checked on the built container (3 Dec, Docker 29.8, image 2.1 GB, CPU only): the example gives
+one-line reason. Checked on the built container (Docker 29.8, image 2.1 GB, CPU only): the example gives
 the same 16 chords as the command-line demo (10/16 exact, 16/16 among the 3 shown) with a valid MIDI file; white
 noise, a text file and 500 bpm are refused with HTTP 400; the container's health check reports healthy. Tests: `python -m unittest tests.test_api -v` (4 tests: page, known answer identical to the
 command-line demo, refusals, bad tempo / missing file).
@@ -487,31 +525,31 @@ src/separate.sh
   clean pads, 58% exact / 75% root after Demucs (held-out half); keeping beats with
   confidence > 0.08 (about half) gives 82% exact / 97% root. Synthetic timbres only.
   htdemucs_ft was no better.
-- Model (16 Nov): `src/extract_features.py` -> data/features, `src/make_split.py` (frozen
+- Model: `src/extract_features.py` -> data/features, `src/make_split.py` (frozen
   split by reciter, data/split.json), `src/train_chords.py` (baselines / train / eval),
   `src/predict_midi.py`. First result on 6 unseen reciters, against confident labels only:
   42% exact chord, 67% sharing 2+ notes, top-3 76%; training accuracy only 47%, so the
   limit is the labels/task, not model size. Non-oracle baselines: 21%.
-- Timing (16 Nov): labelled chord changes do not follow bars (36% on the best beat-of-4,
+- Timing: labelled chord changes do not follow bars (36% on the best beat-of-4,
   chance 25%; 27% on the drum-accent beat). Bar-level labels + bar-level training
   (`src/make_bars.py`, `src/train_bars.py`) scored lower (38-40%) than the beat model pooled
   per bar (43.5%). Training accuracy stays near 42-47% for every model: the labels do not
   carry learnable change timing. `predict_midi.py --bars` snaps the output to bar lines.
-- Labels v2 (16 Nov): repetition cleaning + bar starts that follow drift (`make_bars.py`);
+- Labels v2: repetition cleaning + bar starts that follow drift (`make_bars.py`);
   old labels in data/labels_v1, old models models/v1_*.pt. Retraining on v2 gave no gain
   (45.2% v1-trained vs 44.6% v2-trained on the same v2 test labels; 16/13 tracks).
 - Evaluation (`src/evaluate.py` -> outputs/evaluation.md): the model called 82% of major
   chords minor. A major-chord offset chosen on validation (models/calibration.json, 0.75)
   lifts major recall 18% -> 50%, macro F1 0.33 -> 0.39, accuracy 44.6% -> 45.1%. Still level
   with the track-majority oracle (15/14 tracks); beats non-oracle baselines on 23-28 of 29 tracks.
-- Progression model (`src/progression.py`, 16 Nov): key-independent chord-to-chord moves
+- Progression model (`src/progression.py`): key-independent chord-to-chord moves
   learned from training labels (after minor: stay 44%, +8 major 13%, +3 major 10%, +5 minor 9%),
   combined with the GRU by Viterbi, weight chosen on validation (0.25). No accuracy gain on
   test (44.1% vs 44.4%, 13/15 tracks, p=0.15) but half as many chord changes.
-  Preferred by ear over the previous version (16 Nov), so it is now the default in `predict_midi.py`.
+  Preferred by ear over the previous version, so it is now the default in `predict_midi.py`.
 - Rule-based vocal-only baseline ≈ 26–47% per-beat accuracy, no better than
   "always the tonic chord" (47%) → a learned model is needed.
-- Quick wins tested (17 Nov, `src/improve.py`, `src/export_scores.py`; log in
+- Quick wins tested (`src/improve.py`, `src/export_scores.py`; log in
   outputs/improve_results.json, models in models/exp/). Validation chord accuracy, mean over
   seeds (seed-to-seed spread alone is +-0.5 to 0.9 points): current GRU 45.9% (4 seeds);
   + bar position 45.9%; + whole-bar vocal histogram 45.5%; confidence-weighted loss 45.7%;
@@ -524,7 +562,7 @@ src/separate.sh
   falls fast above 0.5. Defaults unchanged (models/gru.pt, calibration.json).
   Conclusion: the per-beat histogram input is the limit -> next step is learned features
   (CNN on the vocal spectrogram).
-- CNN front end (17 Nov, `src/extract_cqt.py`, `src/train_cnn.py`, `src/leak_check.py`,
+- CNN front end (`src/extract_cqt.py`, `src/train_cnn.py`, `src/leak_check.py`,
   `src/bleed_test.py`). Same equivariant GRU, input = a 120x8 image per beat (5 octaves x
   quarter tones x 8 steps inside the beat), CNN then octave folding. Trained on GPU (MPS,
   checked equal to CPU to 1e-7).
@@ -542,13 +580,13 @@ src/separate.sh
   Conclusion: richer melody inputs, learned or hand-made, do not move the model. Against these
   labels the sung melody explains about 46-50% of beats; the remaining limit is the labels
   (about 82% exact on the confident beats used) and the many-chords-fit-one-melody ambiguity.
-- Plugin (21 Nov, `plugin/`, see plugin/README.md): JUCE 9 VST3 for Cubase, stage 1 = capture.
+- Plugin (`plugin/`, see plugin/README.md): JUCE 9 VST3 for Cubase, stage 1 = capture.
   Records the vocal with the host's tempo and bar grid, runs src/plugin_helper.py (same model),
   shows one chord per bar + 2 alternatives, locking re-decodes the other bars (C++ Viterbi,
   identical to the Python decoder), exports MIDI by drag-and-drop, saves edits in the project.
   Offline test: full capture of a 12.8-min test track, 49.3% vs 48.6% for the evaluated pipeline.
-  v2 (21 Nov): follows Cubase tempo maps (e.g. from Tempo Detection) and has a bar-shift control.
-- Bass line (21 Nov, `src/bass_gate.py`, `src/bass_model.py`). The `bass` label column is filled even
+  v2: follows Cubase tempo maps (e.g. from Tempo Detection) and has a bar-shift control.
+- Bass line (`src/bass_gate.py`, `src/bass_model.py`). The `bass` label column is filled even
   on tracks with no bass (Demucs bass-stem leakage: 100% of beats on synthetic no-bass items), so a
   track-level gate is used: p90(bass level) / p90(pads level), the labeller's own rule. Synthetic
   check: separates bass / no-bass items 12/12 (no bass <= 0.017, bass >= 1.0). Real tracks: 67/155
@@ -561,32 +599,32 @@ src/separate.sh
   chords the user picks, so the plugin plays the bass on the chosen chord's root (held, or on every
   beat). Ceiling with correct chords: 91%, so better chords = better bass.
   After the user's Cubase test: bass on beats preferred by ear (now the only mode); bar-shift arrows removed.
-- Plugin v3 (21 Nov): chord preview (click plays the chord; Play along during playback, never in
+- Plugin v3: chord preview (click plays the chord; Play along during playback, never in
   offline export) and Apply to repeats + Undo (`src/repeats.py`: melody context +-2 bars, cosine
   >= 0.8, >= 4 bars apart; same chord 78% train+val / 90% test vs 31-34% random pairs; 34-41% of
   bars have a repeat). C++ repeat search identical to Python on 308/308 bars; all offline tests pass.
 - More chord types, measured first: sus/power labels are ~10% of confident beats (5: 6-8%, sus2 2%,
   sus4 2%) but the labeller gets them right only 26-38% of the time on the synthetic benchmark
   (major 60%, minor 62%), so they cannot be trusted as training targets yet.
-- Plugin v4 (21 Nov): voicing menu (Triad / Full / Spread) + Smooth voice-leading (exported chords and
+- Plugin v4: voicing menu (Triad / Full / Spread) + Smooth voice-leading (exported chords and
   preview), bass back to one held note per chord at the user's request. Tests: right pitch classes
   for every chord in all 6 voicing settings; smooth cuts top-voice movement from 10-22 to ~4 semitones.
-- Plugin v5 (21 Nov): "Apply to repeats" removed from the window at the user's request; "no voice"
+- Plugin v5: "Apply to repeats" removed from the window at the user's request; "no voice"
   tag moved to the bottom of each bar so it is readable.
-- More data? (23 Nov, `src/learning_curve.py`, stopped early at the user's request): 25% of the
+- More data? (`src/learning_curve.py`, stopped early at the user's request): 25% of the
   training songs -> validation 42.7 / 43.9% (2 seeds); 100% -> 45.5-46.5% (5 seeds). 4x the data
   gave ~3 points, and training accuracy (47-54%) is close to validation: more songs labelled the
   same way are unlikely to add more than 1-2 points; the label quality is the bigger limit.
-- Learning from the user's locks (23 Nov, `src/lock_prior.py`): simulated user fixes the first
+- Learning from the user's locks (`src/lock_prior.py`): simulated user fixes the first
   wrong bar, k = 1..8 times; scored on the bars not locked (~3,900 test bars). Song chord prior
   learned from training songs (chosen on validation, w 0.25): test +0.5 to +0.8 points over
   plain Viterbi with locks (e.g. 45.2 -> 45.8% after 4 fixes). Too small to tell from noise;
   not added to the plugin. A combination of three methods looked better on test (+1.6 to +3.3)
   but lost on validation, so choosing it would be picking on the test set.
-- Whole-song key as input (23 Nov, `improve.py run --variants song`): the song's mean vocal
+- Whole-song key as input (`improve.py run --variants song`): the song's mean vocal
   histogram added to every beat (rotated with it). Validation 45.8 / 46.1 / 44.5% (mean 45.5%) vs
   base 46.5 / 45.8 / 45.6% (mean 46.0%) on the same seeds: no gain, so test was not scored.
-- Overnight 24 Nov (`src/night.py`, `src/night_final.py`, `src/ext_eval.py`, `src/labels_v3.py`,
+- Overnight run (`src/night.py`, `src/night_final.py`, `src/ext_eval.py`, `src/labels_v3.py`,
   `src/metrics_std.py`, `src/active_sim.py`; results in outputs/night_*.json). Validation picks, test once.
   - Capacity test: GRU 256x3, no dropout: training accuracy 49.7 -> 68.8 -> 89.6 -> 96.6% at epochs
     5/10/15/20 while validation fell 45.7 -> 37.2%. The model can memorise the labels: size is not the limit.
@@ -611,20 +649,20 @@ src/separate.sh
     Added to the plugin as a "check" tag on the 3 most uncertain unlocked bars.
   - Not done: Hooktheory pretraining (dataset needs a login at all three sources); madmom on the full corpus
     (2x real time: too slow; synthetic only).
-  - Chord variety (24 Nov, after the user's listening test): averaged over songs the new model does not
+  - Chord variety (after the user's listening test): averaged over songs the new model does not
     use fewer chords than the old (distinct chords per song val/test: old 4.0/4.45, new 4.14/4.62; chord
     changes per bar 13-17% vs 26%), but both use fewer than the labels (5.8). A song-prior correction
     (score - variety x log mean chord probability over the song; src/variety.py) at 0.5 gives 4.9/5.9
     distinct chords with bar accuracy val 47.2 vs 46.8%, test 48.8 vs 49.6%; added to the plugin as a
     slider (default 0.5).
-  - Model comparison (25 Nov; reports/Model comparison 25 Nov.md). Exact chord val / test, per beat:
+  - Model comparison (reports/Model comparison.md). Exact chord val / test, per beat:
     GCE GRU 47.1 / 50.4 (best); Transformer over beats (night.py tf+gce, 3 seeds) 46.1 / 47.5
     (worse on 20/29 test songs, p ~1e-13); MLP 43.8 / 41.2; logistic regression 42.5 / 39.5, equivariant
     form 43.0 / 41.2; gradient-boosted trees 27.3 / 25.4, equivariant 29.7 / 29.8 (untuned); MERT-v1-95M
     layer-12 embeddings of the vocal stem + GRU (3 seeds) 34.6 / 34.6, no pad leakage (bleed test 12.4 vs
     12.3%), memorises (train 58-71%) because the embeddings cannot be transposed; GRU + MERT average worse
     on val at every weight (45.9 at 0.25), not used (test 50.5, p 0.02).
-  - POP909 pretraining (25 Nov; src/pop909.py, src/pretrain.py). POP909 (909 Chinese pop songs, melody +
+  - POP909 pretraining (src/pop909.py, src/pretrain.py). POP909 (909 Chinese pop songs, melody +
     chords) converted to our per-beat 24-bin histograms (276k labelled beats, 4.5x ours). Pretrained, then
     fine-tuned on our train songs with GCE (3 seeds). Zero-shot on our validation before fine-tuning:
     18-19% (baseline level). Validation, 3-seed ensembles, exact per beat (own labels / consensus):
@@ -632,10 +670,10 @@ src/separate.sh
     46.4 / 46.7. Single seeds: small 45.9/45.5/45.8, big 44.9/46.8/46.3 (from scratch ~46.1). No gain, so
     test not scored; the bigger model only closes the gap. Hooktheory (also Western pop) is unlikely to
     help much; not pursued.
-  - New YouTube candidates (25 Nov): data/links_new.txt / .tsv, 206 links from 23 reciters not yet in the
+  - New YouTube candidates: data/links_new.txt / .tsv, 206 links from 23 reciters not yet in the
     dataset, picked by title from official channels (not checked by ear; run the chord-free survey after download).
 
-### 26 Nov: retraining with 22 new reciters (data/split_v2.json)
+### Retraining with 22 new reciters (data/split_v2.json)
 - 206 new songs downloaded and processed: 75 usable, 53 maybe, 49 not usable, 29 chord-free (stems deleted).
 - Training set: 102 old + 128 new songs (yes + maybe); validation and test unchanged. Model `gcev2` (GCE, 3 seeds).
 - Bars for the new songs come from full-mix accents (drums stems already deleted); on 20 old songs they agree
@@ -646,7 +684,7 @@ src/separate.sh
   The loss comes mostly from one reciter (Muslim Al-Waeli 50.1 -> 44.4); Qahtan Al-Budairi improves 45.0 -> 47.6.
 - Verdict: no clear gain from more data of this kind; the plugin keeps `gce`.
 
-### 26 Nov: big link list (data/links_more/, src/collect_links.py)
+### Big link list (data/links_more/, src/collect_links.py)
 - 37 reciter channels listed (metadata only, up to 400 uploads each); kept 2.5-25 min videos, no lectures /
   live streams / shorts, title must name the channel's reciter, nothing already downloaded.
 - 9279 links, ~1877 hours (Basim Karbalaei's whole channel listed: 1641 uploads, 1393 kept): 7116 from training-side reciters in part01..part29.txt (250 each, round-robin over
@@ -654,7 +692,7 @@ src/separate.sh
 - Download one part: `LIST=data/links_more/part01.txt src/download_new.sh`.
 - Disk: ~7.5 MB mp3 + ~60 MB stems per song, but only ~0.1 MB of features/labels/beats are needed for training.
 
-### 27 Nov: retrain on 723 songs (gcev3)
+### Retrain on 723 songs (gcev3)
 - Training split `data/split_v3.json`: split_v2 (230) + 493 new songs that pass the same check (labels yes/maybe,
   pads chord fit >= 0.68; val/test reciters excluded). 30 new reciters, 589k training beats. Val/test unchanged.
 - Same recipe (GCE BiGRU, 3 seeds, `src/night.py gce --tag gcev3`, SPLIT=split_v3.json), ~67 min per seed with
@@ -665,7 +703,7 @@ src/separate.sh
   (gcev2, 230 songs, had test 48.6: more data only paid off at this size.)
 - Plugin "New model" switch now uses `models/gcev3_s*.pt` + `models/progression_v3.json` (major offset 1.0).
 
-### 27 Nov evening: checkpoint retrain on 992 songs (gcev4) + wider model probe (widev4)
+### Checkpoint retrain on 992 songs (gcev4) + wider model probe (widev4)
 - `data/split_v4.json`: split_v3 (723) + 269 new songs passing the same check; 33 reciters. Val/test unchanged.
 - Only 13% of the songs analysed since split_v3 pass the label check (269 of 2095): 41% have no chord
   instruments (voice + percussion), 46% have pads whose chord fit is < 0.68. Final set expected ~1,500 songs.
@@ -674,7 +712,7 @@ src/separate.sh
   train accuracy 0.465, the same as the small model: more capacity does not fit the training labels better.
 - Decision by validation: no gain, gcev3 stays the "New model"; the test set was not scored for gcev4/widev4.
 
-### 28 Nov: retrain on 2,034 songs (gcev5) - better on validation, worse on test: not adopted
+### Retrain on 2,034 songs (gcev5) - better on validation, worse on test: not adopted
 - `data/split_v5.json`: split_v4 + 1,042 songs that pass the same check after all analysis was done (6,507 songs
   surveyed; 31% usable, 36% chords too unclear, 32% no chord instruments). 34 reciters, 1.66M training beats.
 - Seeds val 0.485 / 0.493 / 0.488 (best so far). Validation (progression, consensus): gcev3 47.5 -> gcev5 48.7.
@@ -685,7 +723,7 @@ src/separate.sh
   channels) carry noisier labels that pass the 0.68 fit threshold. gcev3 (723 songs) stays the "New model".
 - Data-size curve on test (consensus, progression): 102 songs 48.9, 230 48.6, 723 53.2, 2,034 50.2.
 
-### 28 Nov: stricter label filters on the 2,034 songs - final answer: gcev3 stays
+### Stricter label filters on the 2,034 songs - final answer: gcev3 stays
 - New songs' chord fit is the same as v3's (median 0.75, quartiles 0.72/0.78): the fit value does not explain
   why gcev5 lost on test.
 - Three filters, 3 seeds each (`data/split_v5{f72,f76,yes}.json`): fit >= 0.72 (1,587 songs), fit >= 0.76 (934),
@@ -698,14 +736,14 @@ src/separate.sh
   gcev3 (723 songs) stays the "New model". The test set has now been used for three comparisons today; it is
   not used again for this question.
 
-### 28 Nov night: bigger GRU on the 2,034 songs (widev5) - no gain
+### Bigger GRU on the 2,034 songs (widev5) - no gain
 - Same data and recipe as gcev5, GRU 128 units x 3 layers (about 4-5x the parameters), 3 seeds.
 - Seeds val 0.476 / 0.489 / 0.492, train accuracy 0.46-0.53 (the small model: 0.47-0.50).
 - Validation (progression, consensus): gcev5 48.7, widev5 48.1 (per beat 49.8 vs 49.7). Not tested.
 - Conclusion: more capacity does not fit the labels better or generalise better; the limit is the input and
   the label noise. gcev3 (723 songs, test 53.2%) stays the final model.
 
-### 29 Nov: sub-beat and held-note vocal inputs (subv3) - no gain
+### Sub-beat and held-note vocal inputs (subv3) - no gain
 - `src/subbeat_features.py`: from the stored pitch track, per beat 3 extra quarter-tone histograms: first half,
   second half, held notes (same bin >= 0.25 s). Input 98 = 4 x 24 (rotated together, key-equivariant) + 2.
   The halves agree with the full-beat argmax on 75% of beats; 55% of beats contain a held note.
@@ -714,7 +752,7 @@ src/separate.sh
   per beat 48.8 vs 47.8. Not tested.
 - Conclusion: timing inside the beat and held notes add no information the model can use for the chord.
 
-### 29 Nov: how we count a chord as correct (`src/acceptable.py`, `outputs/acceptable.json`)
+### How we count a chord as correct (`src/acceptable.py`, `outputs/acceptable.json`)
 - A sung note fits several chords (E fits C, Am, Em), so exact match against one automatic label undercounts.
   Final model (gcev3) scored with more lenient rules; every rule also applied to baselines (random = expected
   value over the 24 chords; tonic / local melody = no-learning baselines; majority* uses the answers).
@@ -740,11 +778,11 @@ src/separate.sh
   and about half of them (75.0 - 53.2 = 22 points) are a close neighbour of the label.
 - The model's lead over the best baseline stays about 30 points under every rule, so the lenient numbers
   are not just leniency. Per beat scores 1-2 points above the progression model under every rule here
-  (as on validation since 26 Nov); the plugin keeps the progression model for steadier chords.
+  (as on validation); the plugin keeps the progression model for steadier chords.
 - Suggested report wording: exact 53.2%; acceptable (exact or a close chord containing the sung note) 67.1%;
   the right chord is among the plugin's top 3 suggestions 84.1% of the time.
 
-### 29 Nov: cross-validation by reciter, 723-song set (`src/make_cv.py`, `src/run_cv.sh`, `src/cv_eval.py`)
+### Cross-validation by reciter, 723-song set (`src/make_cv.py`, `src/run_cv.sh`, `src/cv_eval.py`)
 - Why: the fixed test set is 29 songs / 6 reciters (95% range about 47-60%), and validation is 14 songs /
   2 reciters (about +-10 points), too small to rank models that differ by 1 point.
 - Folds: the 766 songs of split_v3 (train + val + test), 41 reciters dealt into 5 folds of ~153 songs
@@ -765,7 +803,7 @@ src/separate.sh
   worth a listen (labels or tuning).
 - Next: the same folds with the 2,034-song training set (below).
 
-### 29 Nov: cross-validation by reciter, 2,034-song training set (`src/run_cv_pool.py`, `src/cv_compare.py`)
+### Cross-validation by reciter, 2,034-song training set (`src/run_cv_pool.py`, `src/cv_compare.py`)
 - Folds `data/cv/fold<k>_v5.json`: identical val and test songs to the 723-song folds; train = every song of
   split_v5 whose reciter is not in that fold's val or test (1,461-1,643 songs). Same recipe, 3 seeds per fold.
 - Training: 15 runs on the Mac Studio (M2 Ultra, 12 at a time x 2 threads, run from the SSD), 55 min-1h46 each,
@@ -777,14 +815,14 @@ src/separate.sh
 - Paired with the 723-song run on the same songs (`outputs/cv723_vs_cv2034.json`): exact +2.8 (95% by songs
   +2.1 to +3.7, by reciters +1.8 to +4.1), root +2.6, near +1.9, acceptable +2.2; 445 songs better, 230 worse,
   84 equal; 35 of 41 reciters better (largest: Mohammad Al-Hojairat +16.5, Ali Saeed Al-Waeli +15.4).
-- The original 29 test songs: 51.3% -> 51.6%. The 28 Nov decision ("gcev3 stays", from those 29 songs) is
+- The original 29 test songs: 51.3% -> 51.6%. The earlier decision ("gcev3 stays", from those 29 songs) is
   overturned: on 759 songs and 41 reciters, more data clearly helps. The 6 original test reciters happen to be
   ones that do not gain.
 - Hussein Al-Abadi stays the worst (8.9% -> 6.3%): a label or tuning problem, not lack of data.
 - Decision: the plugin now uses gcev5 (trained on all 2,034 songs, `src/export_gcev5.py`: major offset 1.0 by
   validation macro F1, transitions fit on the split_v5 training songs). Its "Previous model" switch gives gcev3.
 
-### 2 Dec: 36-chord model (major, minor, sus) - trained and scored: no gain, sus is not predictable from the voice
+### 36-chord model (major, minor, sus) - trained and scored: no gain, sus is not predictable from the voice
 - Code by the teammate (`src/train_sus.py`): sus2/sus4 merged into one sus class per root, power chords kept
   root-only; each network starts from the matching 24-chord network. Trained on the MacBook: 18 networks
   (5 folds x 3 seeds + 3 for the plugin), 4-12 epochs each, 103 min with 5 at a time.
@@ -800,7 +838,7 @@ src/separate.sh
 - Decision: the plugin keeps the 24-chord model. Sus is better offered as a voicing choice (play the chord
   without its third) than predicted.
 
-### 2 Dec: neutral thirds in the voice over "no-third" labels (`src/neutral_third_vocal.py`)
+### Neutral thirds in the voice over "no-third" labels (`src/neutral_third_vocal.py`)
 - Question: the labeller folds the pads to 12 notes, so a pad chord with a neutral third (C - E half-flat - G)
   may come out as sus or power chord. Then the singer should sing the neutral third more often on those beats.
 - 2,077 usable songs, confident labelled beats; vocal 24-bin histogram at the minor, neutral and major third of
