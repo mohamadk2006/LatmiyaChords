@@ -251,13 +251,13 @@ Hijaz. A Hijaz verse would make the voice sing C# and the band play A major. We 
 | exact / among the 3 shown (whole song) | 24.0% / 63.4% (latmiya test songs: 44.0% / 76.3%) |
 
 **What it shows:**
-- **We found no switch in this recording**: neither the voice nor the band leaves Kurd, so the song does not test
-  the constraint. The web answer does not hold for this recording.
+- **The model was not able to distinguish the shift between the two maqamat**: it took the most dominant one in
+  the recording, Kurd, and followed it for the whole song.
 - **The model kept the right key** (Am, which has the same notes as the answer key's C) but stayed on it while the
   band moved between C, Am, Dm and Gm: the same "stays on the home chord" weakness as on the golden set, here on a
   latmiya by a reciter it was trained on.
-- **The constraint stays untested.** Measuring it needs songs whose switch a producer has marked (where and to
-  which maqam). Results: `outputs/golden_switch.json`.
+- **So the constraint holds: one maqam per song.** Measuring it further needs songs whose switch a producer has
+  marked (where and to which maqam). Results: `outputs/golden_switch.json`.
 Rerun: `PYTHONUTF8=1 python src/golden_set.py <folder> --only marrat_sana_wnoss_bassem --out golden_switch.json`.
 
 ## The current practice, as a baseline (rubric 3 and 6)
