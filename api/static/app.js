@@ -150,7 +150,7 @@
       if (!f) { status("Error: choose a vocal recording first", true); return; }
       truth = null;
       run(() => send(f, f.name, $("bpm").value, $("first").value, $("num").value, $("flags").value),
-          "Analysing " + f.name + " ... (the first analysis also loads the model)");
+          "Analysing " + f.name + " ... (about 12-15 s for a 5-minute vocal)");
     };
 
     $("ex").onclick = () => run(async () => {

@@ -64,7 +64,7 @@ class PageServerTests(unittest.TestCase):
         r = C.get("/app.js")
         self.assertEqual(r.status_code, 200)
         self.assertIn("javascript", r.headers["content-type"])
-        self.assertEqual(r.text, JS)
+        self.assertEqual(r.content, (STATIC / "app.js").read_bytes())          # exactly the file on disk
 
     def test_every_element_the_script_uses_exists(self):
         used = set(re.findall(r'\$\("([\w-]+)"\)', JS))
@@ -149,6 +149,27 @@ class PageLogicTests(unittest.TestCase):
         for body, want in cases:
             with self.subTest(body=body):
                 self.assertEqual(self.js("M.errorText(502, D.b)", b=body), want)
+
+
+
+class FastPyinTests(unittest.TestCase):
+    """src/fast_pyin.py must give librosa.pyin's own result, only faster (it is what the page's analysis uses)."""
+
+    def test_same_pitch_track_as_librosa(self):
+        import librosa
+        sys.path.insert(0, str(ROOT / "src"))
+        import extract_features as F
+        import fast_pyin
+        if not fast_pyin.SUPPORTED:
+            self.skipTest("other librosa version: fast_pyin runs librosa itself")
+        y = librosa.load(str(ROOT / "demo" / "example_vocal.wav"), sr=F.SR, mono=True)[0]
+        kw = dict(sr=F.SR, hop_length=F.HOP, frame_length=2048, fmin=librosa.note_to_hz("C2"),
+                  fmax=librosa.note_to_hz("C6"))
+        a, b = librosa.pyin(y, **kw), fast_pyin.pyin(y, **kw)
+        self.assertTrue((a[1] == b[1]).all())                                    # same voiced / unvoiced frames
+        self.assertTrue((a[0][a[1]] == b[0][b[1]]).all())                        # same pitch on every voiced frame
+        self.assertLess(abs(a[2] - b[2]).max(), 1e-9)                            # same voicing probability
+        self.assertEqual(getattr(librosa.core.pitch, "__pyin_helper").__module__, "librosa.core.pitch")  # restored
 
 
 if __name__ == "__main__":

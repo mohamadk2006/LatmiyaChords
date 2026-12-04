@@ -30,6 +30,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import extract_features as F
+import fast_pyin  # librosa.pyin with its per-frame loop compiled: same pitch track, about 2x faster
 import maqam
 import progression as G
 import train_chords as T
@@ -114,8 +115,8 @@ def analyse(audio, s):
     beats_ppq, beat_len = grid(s)
     beat_times = ppq_to_seconds(s)(beats_ppq)
     y = librosa.load(audio, sr=F.SR, mono=True)[0]
-    f0, vflag, vprob = librosa.pyin(y, sr=F.SR, hop_length=F.HOP, frame_length=2048,
-                                    fmin=librosa.note_to_hz("C2"), fmax=librosa.note_to_hz("C6"))
+    f0, vflag, vprob = fast_pyin.pyin(y, sr=F.SR, hop_length=F.HOP, frame_length=2048,
+                                      fmin=librosa.note_to_hz("C2"), fmax=librosa.note_to_hz("C6"))
     f0 = np.where(vflag, f0, np.nan)
     rms = librosa.feature.rms(y=y, hop_length=F.HOP)[0][:len(f0)]
     h, voiced, level = F.beat_histograms(f0, vprob, rms, beat_times)

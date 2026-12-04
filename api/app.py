@@ -24,6 +24,7 @@ import shutil
 import sys
 import tempfile
 import threading
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, File, Form, Request, UploadFile
@@ -35,8 +36,29 @@ sys.path.insert(0, str(ROOT / "src"))
 import demo as D  # noqa: E402
 
 MAX_MB = 60                     # a 10-minute mp3 is ~10-20 MB; a wav up to ~60 MB
-app = FastAPI(title="Maqam2Chords", description="Chord suggestions for Arabic latmiya vocals")
 _lock = threading.Lock()        # one analysis at a time: the model uses all CPU threads
+
+
+def _warm_up():
+    """Analyse the example once in the background at start-up: loading the model and compiling the pitch tracker
+    takes ~30 s, so the first real upload no longer pays for it. A request that arrives meanwhile waits."""
+    out = Path(tempfile.mkdtemp(prefix="latmiya_warm_"))
+    try:
+        with _lock:
+            D.run(ROOT / "demo" / "example_vocal.wav", 90, 0, 4, 10, None, out / "c.mid", None, out / "c.csv")
+    except Exception as e:      # never stop the server over the warm-up
+        print("warm-up skipped:", e)
+    finally:
+        shutil.rmtree(out, ignore_errors=True)
+
+
+@asynccontextmanager
+async def lifespan(app):
+    threading.Thread(target=_warm_up, daemon=True).start()
+    yield
+
+
+app = FastAPI(title="Maqam2Chords", description="Chord suggestions for Arabic latmiya vocals", lifespan=lifespan)
 
 
 @app.exception_handler(RequestValidationError)
