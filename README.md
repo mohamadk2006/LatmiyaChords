@@ -101,7 +101,7 @@ switched to the 2,034-song model.
 ## Results
 
 **Plugin model: gcev5, trained on 2,034 songs.** Fair accuracy (reciter cross-validation, 759 songs,
-41 reciters, see below): **44.0% exact, 58.0% acceptable, 76.6% top-3**, about 25 points above the baselines.
+41 reciters, see below): **44.0% exact, 58.0% acceptable, 76.6% top-3** (the network's 3 best chords per beat; with the decoder's 3 shown chords it is 76.3%, used below), about 25 points above the baselines.
 
 First evaluation (gcev3, 723 training songs, 33 reciters) on the fixed test set: 29 songs by 6 reciters the
 model never heard. These reciters turned out easier than average, so these numbers are optimistic.
@@ -142,7 +142,7 @@ heard its reciter (each fold trains on ~570 songs). 759 songs have labelled beat
 |---|---|---|---|
 | Exact chord | 41.2% | **44.0%** | +2.8 (+1.8 to +4.1) |
 | Acceptable | 55.8% | **58.0%** | +2.2 (+1.5 to +2.9) |
-| Right chord among the top 3 | 69.7% | **76.6%** | +6.9 |
+| Right chord among the network's top 3 (per beat) | 69.7% | **76.6%** | +6.9 |
 
 - Better on 445 songs, worse on 230; 35 of 41 reciters improve.
 - The original 29 test songs barely move (51.3% -> 51.6%), which is why the earlier single test said "no gain":
@@ -392,7 +392,7 @@ docker run --rm -p 8000:8000 latmiya-chords
 Open http://localhost:8000: upload a vocal (the voice alone), give the tempo, get one chord per bar with 2
 alternatives and CHECK marks, and download the MIDI or a CSV chord sheet. **"Try the example"** runs the synthetic
 example vocal and compares the result with its known chords (expected: 10/16 exact, 16/16 among the 3 shown).
-The same page without Docker: `pip install -r requirements.txt fastapi uvicorn python-multipart`, then
+The same page without Docker: `pip install -r requirements.txt`, then
 `uvicorn api.app:app --port 8000`.
 
 The API itself:
@@ -451,13 +451,13 @@ The commit history on GitHub shows who wrote each change.
 
 ```
 src/        all scripts (pipeline, training, evaluation, plugin helper); each file starts with a docstring
-api/        serving: FastAPI app (app.py), web page (static/index.html), serving requirements; Dockerfile at the root
+api/        serving: FastAPI app (app.py), web page (static/index.html + app.js), serving requirements; Dockerfile at the root
 plugin/     JUCE VST3 source (Source/, Tests/, CMakeLists.txt); JUCE itself is not included
 models/     trained models (gcev5_s*.pt = plugin model, gcev3_s*.pt = previous / A-B switch, gce_s*.pt = first) + decoder tables
 data/       split*.json (train/val/test by reciter), cv/ (cross-validation folds), dataset.csv (song survey)
 outputs/    evaluation results (*.json, evaluation.md)
 demo/       standalone demo: example vocal with its known chords, real-vocal check
-tests/      reliability tests of the demo and the API (python -m unittest tests.test_demo tests.test_api)
+tests/      reliability tests of the demo, the API and the web page (python -m unittest tests.test_demo tests.test_api tests.test_web)
 reports/    related work and experiment reports
 ```
 

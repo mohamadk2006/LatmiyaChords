@@ -71,3 +71,10 @@ typing_extensions==4.16.0
 tzdata==2026.6
 urllib3==2.8.0
 yt-dlp==2026.10.26
+# web page + API and their tests (tests/test_api.py, tests/test_web.py)
+fastapi==0.165.1
+starlette==1.10.0
+pydantic==2.14.4
+uvicorn==0.55.0
+python-multipart==0.0.34
+httpx==0.29.0
