@@ -363,7 +363,7 @@ working protection for them is the recommendation itself: work by hand, or use t
 ```bash
 pip install -r requirements.txt
 python src/check_results.py --demo        # recomputes 14 README numbers from the saved per-song results: all agree
-python -m unittest tests.test_demo tests.test_api -v      # 19 tests: known answer, refusals, full-song warning, API
+python -m unittest tests.test_demo tests.test_api tests.test_web -v   # 31 tests: known answer, refusals, full-song warning, API, web page
 ```
 `check_results.py` recomputes, from per-song counts: 44.0% exact (41.1-46.3% by reciters), the baselines (17.5%,
 18.6%; the melody-fit rule 54.5% among 3, 29.4% exact), 76.3% among the 3 shown, 33 of 41 reciters meeting the 70% line, CHECK precision (71.2% vs 56.0%), the
@@ -404,7 +404,9 @@ Bad input (silence, noise, a corrupt or non-audio file, a tempo outside 40-240 b
 one-line reason. Checked on the built container (Docker 29.8, image 2.1 GB, CPU only): the example gives
 the same 16 chords as the command-line demo (10/16 exact, 16/16 among the 3 shown) with a valid MIDI file; white
 noise, a text file and 500 bpm are refused with HTTP 400; the container's health check reports healthy. Tests: `python -m unittest tests.test_api -v` (4 tests: page, known answer identical to the
-command-line demo, refusals, bad tempo / missing file).
+command-line demo, refusals, bad tempo / missing file) and `python -m unittest tests.test_web -v` (12 tests of the web
+page: page and script served, every element and address the script uses exists, refusals are one readable sentence,
+any upload name works, and the page's own functions run in Node: scoring, escaping, error text).
 
 **Command line:**
 ```bash
@@ -432,7 +434,7 @@ study (`src/neutral_third_vocal.py`), and running the 36-chord training on his M
   the 3 shown, CHECK marks, review order);
 - the user, the acceptance condition and the recommendation (top of this README);
 - the stand-alone demo (`src/demo.py`, `demo/`), the web page and API in Docker (`api/`, `Dockerfile`), and the
-  reliability tests (`tests/`, 19 tests; found and fixed the white-noise failure; full-song warning);
+  reliability tests (`tests/`, 31 tests; found and fixed the white-noise failure; full-song warning);
 - the failure analysis (`src/reciter_gap.py`, `src/abadi_check.py`, `src/inbetween_share.py`,
   `src/inbetween_fix.py`), Responsible ML, the design-decision and data-validity summaries, and the results check
   (`src/check_results.py`);

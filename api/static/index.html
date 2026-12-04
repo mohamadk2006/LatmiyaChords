@@ -3,49 +3,89 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LatmiyaChords</title>
+<title>Maqam2Chords</title>
 <style>
-  :root { --bg:#f7f7f5; --card:#fff; --text:#1d1d1b; --muted:#6b6b66; --line:#e3e3de; --accent:#4f46e5; --amber:#b45309; --amberbg:#fef3c7; --ok:#15803d; --bad:#b91c1c; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#161615; --card:#1f1f1d; --text:#ececea; --muted:#9a9a94; --line:#33332f; --accent:#818cf8; --amber:#fbbf24; --amberbg:#3a2e10; --ok:#4ade80; --bad:#f87171; } }
+  /* Colours of the slides (night palette) */
+  :root { --bg:#0E0B1F; --card:#1A1633; --card2:#231E44; --gold:#E8B04A; --teal:#3FC1C9; --coral:#FF6B6B;
+          --violet:#9B7BFF; --cream:#F4EBDD; --muted:#A39CC4; --dim:#6E6890; --chk:#2A1B33; }
   * { box-sizing: border-box; }
-  body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); }
-  main { max-width: 860px; margin: 0 auto; padding: 28px 20px 60px; }
-  h1 { font-size: 24px; margin: 0 0 4px; }
-  .sub { color: var(--muted); margin: 0 0 22px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin-bottom: 16px; }
-  label { display:block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
-  input[type=number], input[type=file] { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; }
-  .grid { display:grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 12px 0 16px; }
-  @media (max-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-  button { font: inherit; padding: 8px 16px; border-radius: 6px; border: 1px solid var(--accent); cursor: pointer; }
-  .primary { background: var(--accent); color: #fff; }
-  .secondary { background: transparent; color: var(--accent); }
-  button:disabled { opacity: .5; cursor: wait; }
-  .row { display:flex; gap: 10px; flex-wrap: wrap; align-items:center; }
-  .hint { font-size: 13px; color: var(--muted); margin-top: 10px; }
-  .status { margin: 12px 0 0; font-size: 14px; }
-  .error { color: var(--bad); }
-  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
-  th { font-size: 12px; color: var(--muted); font-weight: 600; }
-  .chord { font-weight: 600; }
-  .check { color: var(--amber); background: var(--amberbg); border-radius: 4px; padding: 1px 6px; font-size: 12px; font-weight: 600; }
-  .quiet { color: var(--muted); font-size: 12px; }
-  .ok { color: var(--ok); font-weight: 600; } .no { color: var(--bad); font-weight: 600; }
-  .summary { display:flex; gap: 20px; flex-wrap: wrap; margin-bottom: 12px; font-size: 14px; }
-  .summary b { display:block; font-size: 20px; }
-  .warn { background: var(--amberbg); color: var(--amber); border-radius: 6px; padding: 8px 10px; font-size: 13px; margin-bottom: 12px; }
+  body { margin:0; background:var(--bg); color:var(--cream); font:15px/1.55 Calibri, "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 36px 22px 40px; }
+  h1, h2, .chord, .stat b { font-family: Cambria, Georgia, "Times New Roman", serif; }
+  .kicker { color: var(--teal); font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; margin: 0 0 6px; }
+  h1 { font-size: 52px; line-height: 1.05; margin: 0; font-weight: 700; }
+  h1 .two { color: var(--gold); }
+  .sub { color: var(--muted); font-size: 18px; margin: 8px 0 18px; }
+  #wave { display:block; width:100%; height:70px; margin: 0 0 26px; }
+  h2 { font-size: 24px; margin: 0 0 14px; font-weight: 700; }
+  .card { background: var(--card); border: 1px solid var(--card2); border-radius: 14px; padding: 22px; margin-bottom: 18px;
+          box-shadow: 0 6px 24px rgba(0,0,0,.35); }
+  label { display:block; font-size: 13px; color: var(--muted); margin-bottom: 5px; }
+  input[type=number] { width: 100%; padding: 9px 11px; border: 1px solid var(--card2); border-radius: 8px;
+          background: var(--bg); color: var(--cream); font: inherit; }
+  input[type=number]:focus, button:focus-visible, .drop:focus-within { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .drop { position: relative; display:flex; align-items:center; gap: 16px; border: 2px dashed var(--dim); border-radius: 12px;
+          padding: 18px 20px; cursor: pointer; transition: border-color .2s, background .2s; }
+  .drop:hover, .drop.over { border-color: var(--gold); background: rgba(232,176,74,.06); }
+  .drop.has { border-style: solid; border-color: var(--teal); }
+  .drop input { position:absolute; inset:0; opacity:0; cursor:pointer; }
+  .drop .dot { flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--gold); color: var(--bg);
+          display:grid; place-items:center; font-size: 22px; font-weight: 700; }
+  .drop b { display:block; font-size: 16px; }
+  .drop span { color: var(--muted); font-size: 13px; }
+  #fname { color: var(--teal); }
+  .grid { display:grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0; }
+  @media (max-width: 680px) { .grid { grid-template-columns: repeat(2, 1fr); } h1 { font-size: 40px; } }
+  .row { display:flex; gap: 12px; flex-wrap: wrap; align-items:center; }
+  button { font: inherit; font-weight: 700; padding: 10px 20px; border-radius: 999px; cursor: pointer; border: 2px solid var(--gold); }
+  .primary { background: var(--gold); color: var(--bg); }
+  .secondary { background: transparent; color: var(--gold); }
+  .ghost { background: transparent; color: var(--teal); border-color: var(--teal); }
+  button:disabled { opacity: .45; cursor: wait; }
+  .hint { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
+  .status { margin: 12px 0 0; font-size: 14px; color: var(--teal); min-height: 1.4em; }
+  .status.error { color: var(--coral); font-weight: 700; }
+  .summary { display:flex; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+  .stat { background: var(--card2); border-radius: 10px; padding: 10px 16px; min-width: 120px; }
+  .stat b { display:block; font-size: 28px; color: var(--gold); line-height: 1.1; }
+  .stat.teal b { color: var(--teal); }
+  .stat span { font-size: 12px; color: var(--muted); }
+  .legend { display:flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+  .legend i { display:inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .bars { display:grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .bar { background: var(--card2); border: 2px solid transparent; border-radius: 12px; padding: 10px 12px 12px; }
+  .bar.check { background: var(--chk); border-color: var(--coral); }
+  .bar.quiet { opacity: .55; }
+  .bartop { display:flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+  .chord { font-size: 34px; font-weight: 700; color: var(--gold); margin: 2px 0 0; }
+  .bar.check .chord { color: var(--coral); }
+  .alts { color: var(--cream); font-size: 14px; opacity: .85; }
+  .tag { color: var(--coral); font-size: 11px; font-weight: 700; letter-spacing: .18em; margin-top: 4px; }
+  .tag.dim { color: var(--dim); letter-spacing: .05em; }
+  .answer { font-size: 12px; margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(163,156,196,.25); }
+  .answer.hit { color: var(--teal); } .answer.near { color: var(--gold); } .answer.miss { color: var(--coral); }
+  .warn { background: var(--chk); border-left: 4px solid var(--coral); border-radius: 8px; padding: 9px 12px;
+          font-size: 13px; margin-bottom: 12px; }
+  .maqam { font-size: 12px; color: var(--dim); margin: 14px 0 0; }
+  footer { text-align:center; color: var(--dim); font-size: 12px; margin-top: 26px; }
 </style>
 </head>
 <body>
 <main>
-  <h1>LatmiyaChords</h1>
-  <p class="sub">Upload the vocal of a latmiya (the voice alone, not the full mix). Get one chord per bar, two
-    alternatives, and the bars to check first. Same model and decoding as the Cubase plugin.</p>
+  <p class="kicker">EECE 490 · Introduction to Machine Learning</p>
+  <h1>Maqam<span class="two">2</span>Chords</h1>
+  <p class="sub">From a reciter's voice to the chords beneath it</p>
+  <canvas id="wave" aria-hidden="true"></canvas>
 
-  <div class="card">
-    <label for="file">Vocal recording (wav, mp3, flac, ogg, m4a, aiff)</label>
-    <input id="file" type="file" accept=".wav,.mp3,.flac,.ogg,.m4a,.aiff,.aif,audio/*">
+  <section class="card">
+    <p class="kicker">01 · Your vocal</p>
+    <h2>Upload the voice alone, not the full song</h2>
+    <label class="drop" id="drop">
+      <span class="dot">♪</span>
+      <span><b>Drop a vocal here, or click to choose</b>
+        <span id="fname">wav, mp3, flac, ogg, m4a or aiff</span></span>
+      <input id="file" type="file" accept=".wav,.mp3,.flac,.ogg,.m4a,.aiff,.aif,audio/*" aria-label="Vocal recording">
+    </label>
     <div class="grid">
       <div><label for="bpm">Tempo (bpm)</label><input id="bpm" type="number" min="40" max="240" step="0.01" placeholder="e.g. 90"></div>
       <div><label for="first">First beat of a bar (s)</label><input id="first" type="number" min="0" step="0.01" placeholder="0"></div>
@@ -56,104 +96,31 @@
       <button id="go" class="primary">Suggest chords</button>
       <button id="ex" class="secondary">Try the example (known answer)</button>
     </div>
-    <p class="hint">Give the tempo: estimated from the audio it was 1.4-2.1x off on real vocals. A 3-5 minute song
-      takes about 30-80 s on a laptop CPU. The example is a synthetic voice over 16 bars with known chords.</p>
-    <p id="status" class="status"></p>
-  </div>
+    <p class="hint">Give the tempo: estimated from the audio, it was 1.4-2.1x off on real vocals. On a laptop CPU the
+      first analysis takes about 35 s (it loads the model), then about 15 s for a 4-minute vocal. The example is a
+      synthetic voice over 16 bars with known chords.</p>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </section>
 
-  <div id="out" class="card" hidden>
+  <section id="out" class="card" hidden>
+    <p class="kicker">02 · What the producer gets</p>
+    <h2>One chord per bar, two alternatives, and a warning</h2>
     <div id="warn"></div>
     <div id="summary" class="summary"></div>
-    <div class="row" style="margin-bottom:12px">
-      <button id="dlmidi" class="secondary">Download MIDI</button>
-      <button id="dlcsv" class="secondary">Download chord sheet (CSV)</button>
+    <div class="legend">
+      <span><i style="background:var(--gold)"></i>chord (alternatives below)</span>
+      <span><i style="background:var(--coral)"></i>CHECK: least sure, listen first</span>
     </div>
-    <table>
-      <thead><tr id="head"></tr></thead>
-      <tbody id="rows"></tbody>
-    </table>
-  </div>
+    <div id="bars" class="bars"></div>
+    <div class="row" style="margin-top:18px">
+      <button id="dlmidi" class="ghost">Download MIDI</button>
+      <button id="dlcsv" class="ghost">Download chord sheet (CSV)</button>
+    </div>
+    <p id="maqam" class="maqam"></p>
+  </section>
+
+  <footer>Maqam2Chords · EECE 490 · same model and decoding as the Cubase plugin</footer>
 </main>
-<script>
-const $ = id => document.getElementById(id);
-let last = null, truth = null;
-
-function setBusy(b, msg) {
-  $("go").disabled = $("ex").disabled = b;
-  $("status").className = "status"; $("status").textContent = msg || "";
-}
-
-async function send(blob, name, bpm, first, num, flags) {
-  const fd = new FormData();
-  fd.append("file", blob, name);
-  if (bpm !== "") fd.append("bpm", bpm);
-  if (first !== "") fd.append("first_beat", first);
-  fd.append("beats_per_bar", num || 4);
-  fd.append("flags", flags === "" ? 10 : flags);
-  const t0 = performance.now();
-  const r = await fetch("analyse", { method: "POST", body: fd });
-  const j = await r.json().catch(() => ({ error: "the server returned no result (" + r.status + ")" }));
-  if (!r.ok) throw new Error(j.error || j.detail || ("error " + r.status));
-  j.wall = (performance.now() - t0) / 1000;
-  return j;
-}
-
-function show(j) {
-  last = j; const r = j.result;
-  const csvRows = j.csv.trim().split(/\r?\n/).slice(1).map(l => l.split(","));
-  const start = Object.fromEntries(csvRows.map(c => [c[0], c[1]]));
-  const esc = t => String(t).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-  $("warn").innerHTML = (r.warnings || []).map(w => '<div class="warn"><b>Warning:</b> ' + esc(w) + '</div>').join("") +
-    (r.bpm_estimated ? '<div class="warn">The tempo was estimated from the audio (' + r.bpm +
-    ' bpm). On real vocals the estimate was often 1.4-2.1x off: give the tempo for reliable bars.</div>' : "");
-  let s = `<div><b>${r.bars.length}</b>bars</div><div><b>${r.bpm}</b>bpm${r.bpm_estimated ? " (estimated)" : ""}</div>` +
-          `<div><b>${Math.round(r.voiced_share * 100)}%</b>beats with singing</div><div><b>${r.seconds} s</b>analysis</div>`;
-  if (r.maqam && r.maqam.tonic) s += `<div><b>${r.maqam.name} on ${r.maqam.tonic}</b>maqam guess (rule of thumb)</div>`;
-  let exact = 0, in3 = 0;
-  if (truth) {
-    r.bars.forEach((b, i) => { const t = truth.chords[i]; if (b.chord === t) exact++; if ([b.chord, ...b.alternatives].includes(t)) in3++; });
-    s += `<div><b>${exact}/${truth.chords.length}</b>exact vs known answer</div><div><b>${in3}/${truth.chords.length}</b>right chord among the 3 shown</div>`;
-  }
-  $("summary").innerHTML = s;
-  $("head").innerHTML = "<th>Bar</th><th>Start</th><th>Chord</th><th>Alternatives</th><th></th>" + (truth ? "<th>Known answer</th>" : "");
-  $("rows").innerHTML = r.bars.map((b, i) => {
-    const tag = b.check ? '<span class="check">CHECK</span>' : (!b.sung ? '<span class="quiet">no singing</span>' : "");
-    let t = "";
-    if (truth) { const c = truth.chords[i]; const ok = c === b.chord, alt = b.alternatives.includes(c);
-      t = `<td>${c} ${ok ? '<span class="ok">exact</span>' : alt ? '<span class="quiet">in alternatives</span>' : '<span class="no">missed</span>'}</td>`; }
-    return `<tr><td>${b.bar}</td><td class="quiet">${start[b.bar] || ""}</td><td class="chord">${b.chord}</td>` +
-           `<td>${b.alternatives.join(" / ")}</td><td>${tag}</td>${t}</tr>`;
-  }).join("");
-  $("out").hidden = false;
-  $("status").textContent = `Done in ${j.wall.toFixed(1)} s.`;
-}
-
-function fail(e) { $("status").className = "status error"; $("status").textContent = "Error: " + e.message; $("go").disabled = $("ex").disabled = false; }
-
-$("go").onclick = async () => {
-  const f = $("file").files[0];
-  if (!f) { fail(new Error("choose a vocal recording first")); return; }
-  truth = null; setBusy(true, "Analysing " + f.name + " ...");
-  try { show(await send(f, f.name, $("bpm").value, $("first").value, $("num").value, $("flags").value)); } catch (e) { fail(e); }
-  setBusy(false, $("status").textContent);
-};
-
-$("ex").onclick = async () => {
-  setBusy(true, "Analysing the example (16 bars, 90 bpm) ...");
-  try {
-    truth = await (await fetch("example.json")).json();
-    const wav = await (await fetch("example.wav")).blob();
-    $("bpm").value = truth.bpm; $("first").value = 0; $("num").value = 4;
-    show(await send(wav, "example_vocal.wav", truth.bpm, 0, 4, $("flags").value));
-  } catch (e) { fail(e); }
-  setBusy(false, $("status").textContent);
-};
-
-function download(data, name, type) {
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name; a.click();
-}
-$("dlmidi").onclick = () => download(Uint8Array.from(atob(last.midi_base64), c => c.charCodeAt(0)), "chords.mid", "audio/midi");
-$("dlcsv").onclick = () => download(last.csv, "chords.csv", "text/csv");
-</script>
+<script src="app.js"></script>
 </body>
 </html>

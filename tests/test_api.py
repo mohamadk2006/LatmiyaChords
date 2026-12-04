@@ -33,7 +33,7 @@ def post(data, name="vocal.wav", **form):
 class ApiTests(unittest.TestCase):
     def test_health_and_page(self):
         self.assertEqual(C.get("/health").json()["status"], "ok")
-        self.assertIn("LatmiyaChords", C.get("/").text)
+        self.assertIn("Maqam2Chords", C.get("/").text)
 
     def test_example_known_answer(self):
         r = post(EXAMPLE, "example_vocal.wav", bpm=90)
