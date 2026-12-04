@@ -11,7 +11,7 @@ as ChordModel::decode). Score: share of all labelled bars that are right after k
   changes     : bars where the decoded chord changes first (the model's chord changes are its weak spot)
 Only bars with a label can be reviewed (the simulated user needs an answer). Chosen on validation;
 test reported for the chosen one too.
-Usage: python src/active_sim.py  -> outputs/active_sim_<model>.json (active_sim_gce.json: the 24 Nov model)
+Usage: python src/active_sim.py  -> outputs/active_sim_<model>.json (active_sim_gce.json: the earlier model)
 The newer version of this test, on the 759 cross-validation songs, is src/producer_view.py.
 """
 import json
@@ -64,7 +64,7 @@ def run(tracks, logps, logM, lam, strategy, seed=0):
 def main():
     data = T.load_split()
     import plugin_helper as H
-    model, offset, lam, *_ = H.chord_model()      # the model the plugin uses (gcev5 since 29 Nov)
+    model, offset, lam, *_ = H.chord_model()      # the model the plugin uses (gcev5)
     logM = G.matrix(np.array(json.loads((T.MODELS / "progression.json").read_text())["P"]))
     logps = {t["name"]: G.model_logp(model, t, offset) for p in ("val", "test") for t in data[p]}
     res = {"k": KS}

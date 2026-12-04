@@ -1,4 +1,4 @@
-"""Why the 36-chord model never says sus (2 Dec): is it a threshold problem or no signal?
+"""Why the 36-chord model never says sus: is it a threshold problem or no signal?
 After training (src/train_sus.py), the 3-seed ensemble gives sus a total probability of about 0.001 per beat, so
 sus never wins (11 of 297,109 test beats). Here, per fold: (1) how well P(sus) separates the beats labelled sus
 from the others (AUC; 0.5 = no information), on the test songs; (2) a bonus s added to every sus output (like the

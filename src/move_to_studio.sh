@@ -1,5 +1,5 @@
 #!/bin/bash
-# Move the work to the Mac Studio (27 Nov). On the MacBook: stop cleanly, then copy the project
+# Move the work to the Mac Studio. On the MacBook: stop cleanly, then copy the project
 # (code, features, labels, models; not .venv, which is rebuilt) onto the external drive.
 # Audio and stems are already on the drive. The MacBook copy stays as it is (nothing is deleted).
 # Usage: src/move_to_studio.sh

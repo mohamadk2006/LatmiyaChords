@@ -1,5 +1,5 @@
 #!/bin/bash
-# Cross-validation by reciter (29 Nov): train gcev3's recipe (gce, 3 seeds) on each fold of data/cv/.
+# Cross-validation by reciter: train gcev3's recipe (gce, 3 seeds) on each fold of data/cv/.
 # Seeds of one fold run in parallel; folds one after another. Resumable: finished fold/seed models are skipped.
 # Usage: src/run_cv.sh [tag prefix=cv723] [folds="0 1 2 3 4"]
 cd "$(dirname "$0")/.."

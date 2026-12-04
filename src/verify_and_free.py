@@ -1,4 +1,4 @@
-"""Delete the internal backup copies once the external copy is verified (26 Nov, approved by the user).
+"""Delete the internal backup copies once the external copy is verified (approved by the user).
 Every file under data/raw_internal and data/stems_internal must exist under the external drive's
 raw/ and stems/ with the same size in bytes; otherwise nothing is deleted.
 Usage: python src/verify_and_free.py [--dry]

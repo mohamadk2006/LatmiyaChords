@@ -1,4 +1,4 @@
-"""Paired comparison of two cross-validation runs on the same test songs (29 Nov): does more training data help?
+"""Paired comparison of two cross-validation runs on the same test songs: does more training data help?
 cv723 (each fold trained on ~570 songs) vs cv2034 (same folds, same val/test songs, ~1,550 training songs).
 Per rule: both scores on the songs they share, the difference, and 95% ranges of the difference by resampling
 songs and by resampling reciters (paired: the same songs are drawn for both runs); songs where each run wins.

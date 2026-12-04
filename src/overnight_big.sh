@@ -1,5 +1,5 @@
 #!/bin/bash
-# Overnight run (26 Nov, asked by the user): download all parts AND process them at the same time.
+# Overnight run (asked by the user): download all parts AND process them at the same time.
 # 1. starts src/download_parts.sh 1 29 (one part after another) right away
 # 2. waits for the stems copy to the external drive to finish, checks it, points data/stems there
 # 3. runs src/fast_process.sh, which separates and analyses songs as they arrive

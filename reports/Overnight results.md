@@ -1,4 +1,4 @@
-# Overnight results (24 Nov, 01:40–04:00)
+# Overnight results (01:40–04:00)
 
 ## The headline
 

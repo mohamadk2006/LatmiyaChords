@@ -430,7 +430,7 @@ void LatmiyaProcessor::setStateInformation (const void* data, int size)
     if (! v.isObject()) return;
     stability = v.hasProperty ("stability") ? (float) (double) v["stability"] : 1.0f;
     variety = v.hasProperty ("variety") ? (float) (double) v["variety"] : 0.5f;
-    useNewModel = v.hasProperty ("previous_model") && (bool) v["previous_model"];   // 29 Nov: old "new_model" (gcev3) sessions open on the current model
+    useNewModel = v.hasProperty ("previous_model") && (bool) v["previous_model"];   // old "new_model" (gcev3) sessions open on the current model
     model.fromVar (v["model"]);
     model.variety = variety;
     if (! model.empty() && model.shift != 0)

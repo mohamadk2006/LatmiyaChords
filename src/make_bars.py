@@ -73,7 +73,7 @@ def one(stem_dir):
 
 
 def one_mix(raw):
-    """26 Nov: new tracks whose drums stem was already deleted: accents from the full mix
+    """new tracks whose drums stem was already deleted: accents from the full mix
     (latmiya percussion dominates the mix). Used only to fit chord transitions in training."""
     f = next((p for p in FEAT.glob("*.npz") if nf(p.stem) == nf(raw.stem)), None)
     if f is None:
@@ -100,7 +100,7 @@ if __name__ == "__main__" and "--mix-missing" in sys.argv:
     print(f"added {len(add)} of {len(need)} missing tracks (from the mix)")
     sys.exit()
 
-if __name__ == "__main__" and "--new-only" in sys.argv:   # 26 Nov: add tracks not in bars.json yet
+if __name__ == "__main__" and "--new-only" in sys.argv:   # add tracks not in bars.json yet
     out = B.ROOT / "data" / "bars.json"
     old = json.loads(out.read_text()) if out.exists() else {}
     dirs = sorted(d for d in B.STEMS.iterdir() if (d / "drums.mp3").exists() and nf(d.name) not in old)

@@ -1,4 +1,4 @@
-"""Bring a Studio / Mini share back into this MacBook's project (27 Nov, 3-machine plan).
+"""Bring a Studio / Mini share back into this MacBook's project (3-machine plan).
 
 From the machine's kit folder (e.g. /Volumes/NK SSD Pro/LatmiyaKit/mini or a network copy of ~/LatmiyaKit/studio):
   - per-song results: data/beats, data/labels, data/features, outputs/analysis (only files we do not have yet)
@@ -25,7 +25,7 @@ copied = {}
 for d in ("data/beats", "data/labels", "data/features", "outputs/analysis"):
     have = {nf(p.name) for p in (ROOT / d).iterdir()}
     new = [p for p in (src / d).iterdir() if not p.name.startswith("._") and nf(p.name) not in have]
-    if d == "outputs/analysis":   # 27 Nov: skip failed analyses (no results inside); this MacBook redoes them
+    if d == "outputs/analysis":   # skip failed analyses (no results inside); this MacBook redoes them
         new = [p for p in new if "Duration analysed" in p.read_text(errors="ignore")]
     copied[d] = len(new)
     if not dry:

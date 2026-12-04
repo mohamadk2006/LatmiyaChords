@@ -1,4 +1,4 @@
-# LatmiyaChords: VST3 plugin for Cubase (stage 1: capture; v2 21 Nov: tempo map, bass line)
+# LatmiyaChords: VST3 plugin for Cubase (stage 1: capture; v2: tempo map, bass line)
 
 Suggests one chord per bar for a vocal, with two alternatives per bar, and exports MIDI.
 Uses the evaluated model (balanced GRU + progression model) through `src/plugin_helper.py`.
@@ -50,7 +50,7 @@ locally). Use a clean vocal; a vocal separated from a full mix works too (Cubase
 Tests (no Cubase needed): configure with `-DLATMIYA_TESTS=ON`, then
 `build/LatmiyaHostTest_artefacts/Release/LatmiyaHostTest <vocal> <bpm> <first bar in s> <out dir>`.
 It loads the installed VST3 like a host (audio pass-through, editor, state), then runs a vocal through
-capture -> analysis -> decoding -> MIDI with a simulated transport. Checked 21 Nov on a 12.8-minute test
+capture -> analysis -> decoding -> MIDI with a simulated transport. Checked on a 12.8-minute test
 track: full audio captured, C++ decoding identical to the Python decoder on 308/308 bars, chords 49.3%
 vs 48.6% for the evaluated pipeline on the same track.
 Tempo map (v2): on the test track with the most tempo drift (Muslim Al-Waeli, tracked beats 68-107 BPM),
@@ -65,18 +65,18 @@ small sample: the gain is suggestive, not proven. Note: states saved by v1 are n
 - `Source/PluginEditor.*`: buttons, slider, chord lane, MIDI drag
 - `../src/plugin_helper.py`: pitch tracking + model, returns per-bar scores and the progression matrix
 
-Changes after the user's test in Cubase (21 Nov): it worked; "bass on beats" sounded better than held
+Changes after the user's test in Cubase: it worked; "bass on beats" sounded better than held
 notes, so it is now the only bass mode; the bar-shift arrows were removed at the user's request (the
 shift code stays internal and is still covered by the test; projects saved with a shift are put back
 on Cubase's bar lines when reopened).
-Later (21 Nov): the user asked for held bass after all ("on beats" was the wrong choice), so the bass
+Later: the user asked for held bass after all ("on beats" was the wrong choice), so the bass
 is now one held note per chord; voicing menu + smooth voice-leading added.
-Later (21 Nov): "Apply to repeats" removed from the window at the user's request (the repeat search
+Later: "Apply to repeats" removed from the window at the user's request (the repeat search
 and its measured 78% / 90% precision stay documented in src/repeats.py and the project README).
-Later (24 Nov): the helper uses a new model (3 GRUs trained with a noise-robust loss): 50.4% vs 45.4%
+Later: the helper uses a new model (3 GRUs trained with a noise-robust loss): 50.4% vs 45.4%
 exact on the test reciters. "check" tags added. Host test: MIDI tick rounding tolerated in the voicing
 and bass checks (they failed when bar 1 is not at 0 s; the plugin output was right).
-Later (24 Nov): the user heard less chord variety from the new model on their song. Added a "Chord
+Later: the user heard less chord variety from the new model on their song. Added a "Chord
 variety: few <-> many" slider (0-1, default 0.5, saved with the project; double-click resets): each bar's
 score is lowered by variety x log(the song's mean chord probability), pushing bars away from the song's
 dominant chords. Measured in src/variety.py (bar level, as the plugin decodes): 0 gives 4.1/4.6 distinct
@@ -84,23 +84,23 @@ chords per song (val/test), 0.5 gives 4.9/5.9 (labels: 5.8), 1.0 gives 12-13 (to
 at 0.5: val 47.2 vs 46.8%, test 48.8 vs 49.6%. Host test checks the default, the save/restore and that
 1 gives more chords than 0 (6 / 7 / 18 on the test vocal); src/plugin_parity.py checks that the C++
 decoding equals the Python one (309/309 bars).
-Later (25 Nov): redesigned window (ui-ux-pro-max "dark audio", minimal / Swiss): ModernLook (flat buttons,
+Later: redesigned window (ui-ux-pro-max "dark audio", minimal / Swiss): ModernLook (flat buttons,
 thin sliders, switch toggles), one solid action colour (green Capture; Chords / Bass drag buttons
 outlined), indigo ring + padlock for locked bars, amber ring + CHECK for the 3 least-sure bars, repeated
 chords muted, alternatives as chips with hover, tooltips, status footer. Header shows the song summary:
 maqam + tonic (src/maqam.py, a rule of thumb labelled "estimate": tonic agrees with the confirmed tonic
 on 19/32 songs, maqam with the hand notes on 6/10; most misses read Bayati as Kurd), home chord, bars,
 metre, tempo. Saved with the project. Host test checks the estimate exists and writes ui.png
-(reports/plugin_ui_25nov.png). Parity still 309/309.
+(reports/plugin_ui.png). Parity still 309/309.
 
-### 26 Nov: "New model" switch (listening test)
-Off = current model (`models/gce_s*.pt`). On = same recipe retrained on 723 songs (27 Nov; was 22 more reciters / gcev2)
+### "New model" switch (listening test)
+Off = current model (`models/gce_s*.pt`). On = same recipe retrained on 723 songs (was 22 more reciters / gcev2)
 (`models/gcev3_s*.pt`, major offset 1.0, `models/progression_v3.json`); press Analyse again after switching
 (this clears locks). Saved with the project. The status line starts with [Current model] or [New model].
-HostTest: set `LATMIYA_NEW_MODEL=1` to analyse with the toggle's model (since 29 Nov: the previous model). On a test song (Qahtan Al-Budairi) the two
+HostTest: set `LATMIYA_NEW_MODEL=1` to analyse with the toggle's model (the previous model). On a test song (Qahtan Al-Budairi) the two
 models differ on 47 of 149 bars; Python/C++ parity 149/149 for both.
 
-### 29 Nov: plugin switched to gcev5 (2,034 training songs)
+### Plugin switched to gcev5 (2,034 training songs)
 Default model = `models/gcev5_s*.pt` (major offset 1.0 chosen on validation, `models/progression_v5.json` fit on
 the split_v5 training songs; `src/export_gcev5.py`). Reason: reciter cross-validation on 759 songs / 41 reciters
 gives +2.8 points exact over the 723-song recipe (44.0% vs 41.2%), 35 of 41 reciters better

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Download parts of data/links_more one after another (26 Nov), into data/raw (on the external drive).
+# Download parts of data/links_more one after another, into data/raw (on the external drive).
 # data/downloaded.txt remembers what is done, so it can be stopped and run again.
 # Usage: src/download_parts.sh [first=1] [last=29]
 cd "$(dirname "$0")/.." || exit 1

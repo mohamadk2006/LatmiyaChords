@@ -10,10 +10,10 @@ nf = lambda t: unicodedata.normalize("NFC", t)
 skip = set()
 if (ROOT / "data" / "no_chords.txt").exists():
     skip = {l.strip() for l in (ROOT / "data" / "no_chords.txt").open(encoding="utf-8") if l.strip()}
-if (ROOT / "data" / "failed.txt").exists():   # 26 Nov: Demucs failed on GPU and CPU: do not retry forever
+if (ROOT / "data" / "failed.txt").exists():   # Demucs failed on GPU and CPU: do not retry forever
     skip |= {nf(l.strip()) for l in (ROOT / "data" / "failed.txt").open(encoding="utf-8") if l.strip()}
 done = {nf(d.name) for d in (ROOT / "data" / "stems" / "htdemucs").iterdir() if (d / "other.mp3").exists()}
-cl = ROOT / "data" / "stems_tmp" / "claims"     # 27 Nov: being separated right now (maybe by the other Mac)
+cl = ROOT / "data" / "stems_tmp" / "claims"     # being separated right now (maybe by the other Mac)
 if cl.exists():
     skip |= {nf(d.name) for d in cl.iterdir() if not d.name.startswith("._")}
 for p in sorted((ROOT / "data" / "raw").iterdir()):

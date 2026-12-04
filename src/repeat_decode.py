@@ -1,4 +1,4 @@
-"""Repeat-aware decoding, scored by reciter cross-validation (2 Dec).
+"""Repeat-aware decoding, scored by reciter cross-validation.
 
 Latmiyat repeat their lines. The network already hears the melody a few beats around each beat, but it never
 connects distant occurrences of the same phrase. Here each bar's chord scores are blended with the scores of

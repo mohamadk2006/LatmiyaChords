@@ -2,7 +2,7 @@
 #include <juce_audio_processors/juce_audio_processors.h>
 #include "PluginProcessor.h"
 
-// Flat dark look (25 Nov redesign): one green action colour, indigo for locked bars, amber for
+// Flat dark look (redesign): one green action colour, indigo for locked bars, amber for
 // "check" bars; thin sliders, switch-style toggles, rounded flat buttons.
 class ModernLook : public juce::LookAndFeel_V4
 {

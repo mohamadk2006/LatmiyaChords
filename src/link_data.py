@@ -1,4 +1,4 @@
-"""Link the project's data folders to the external drive (1 Dec).
+"""Link the project's data folders to the external drive.
 
 The audio, the Demucs stems and the per-song data are too large (and the audio is copyrighted) for GitHub, so they
 live on the external drive under LatmiyaChords/:

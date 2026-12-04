@@ -1,5 +1,5 @@
 #!/bin/bash
-# Analysis only, at full power (28 Nov): the remaining separation runs on the Mac Studio; this MacBook only
+# Analysis only, at full power: the remaining separation runs on the Mac Studio; this MacBook only
 # analyses the separated songs on the drive: beats -> chord labels -> features -> bars -> survey -> dataset
 # (labels and features first: they do not need the survey, so training-ready songs appear sooner).
 # Repeats; when a round finds nothing new it waits 10 minutes (stems merged from the Studio get picked up).

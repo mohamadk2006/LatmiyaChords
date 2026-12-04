@@ -1,4 +1,4 @@
-"""The current practice, as a rule: "try the chords that fit the melody" (rubric 3 and 6; 3 Dec).
+"""The current practice, as a rule: "try the chords that fit the melody" (rubric 3 and 6).
 
 A producer today plays the vocal and tries chords on a keyboard until one fits the notes sung. This rule does the
 same without learning: for each bar, every one of the 24 major/minor chords gets a score = how much of the sung

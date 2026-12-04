@@ -1,4 +1,4 @@
-"""Live progress of the cross-validation trainings (29 Nov). Read-only: it only reads the logs.
+"""Live progress of the cross-validation trainings. Read-only: it only reads the logs.
 
 Reads outputs/logs/<prefix>_f<k>_s<s>.log (night.py prints one PROGRESS line per epoch) and shows, per
 training: state, epoch, best validation so far, epochs without improvement (stops at 6, or at 40 epochs),

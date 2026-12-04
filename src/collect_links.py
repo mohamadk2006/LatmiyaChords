@@ -1,4 +1,4 @@
-"""Collect many more latmiya links (26 Nov): metadata only (yt-dlp --flat-playlist), nothing is downloaded.
+"""Collect many more latmiya links: metadata only (yt-dlp --flat-playlist), nothing is downloaded.
 
 For each reciter channel, lists up to MAX uploads, keeps 2.5-25 minute videos whose titles do not look like
 lectures / live streams / clips, drops videos already downloaded or already listed, and writes:

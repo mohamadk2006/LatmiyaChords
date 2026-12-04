@@ -1,4 +1,4 @@
-"""Run the cross-validation trainings as a pool (29 Nov; for the Mac Studio's 24 cores).
+"""Run the cross-validation trainings as a pool (for the Mac Studio's 24 cores).
 
 Every (fold, seed) is one `night.py gce` process; up to JOBS run at once, THREADS each.
 Resumable: a fold/seed whose model already exists in models/exp is skipped.

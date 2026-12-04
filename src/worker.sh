@@ -1,5 +1,5 @@
 #!/bin/bash
-# Second machine on the shared drive (27 Nov): separate only. The machine with the drive plugged in
+# Second machine on the shared drive: separate only. The machine with the drive plugged in
 # runs src/overnight_big.sh (downloads + separation + analysis); this one only adds GPU separations.
 # Its stems land in the shared data/stems, and the main machine analyses them in its next round.
 # Needs the shared drive mounted at /Volumes/عاشوراء (Finder > Network > the other Mac > عاشوراء).

@@ -45,22 +45,22 @@ def load_sets():
         T.LABELS = T.ROOT / "data" / d
         out[k] = I.prepare(T.load_split(), "base")
     T.LABELS = T.ROOT / "data" / "labels"
-    import os  # 26 Nov: same val/test, training set + 128 songs of 22 new reciters (data/split_v2.json)
+    import os  # same val/test, training set + 128 songs of 22 new reciters (data/split_v2.json)
     os.environ["SPLIT"] = "split_v2.json"
     out["old_v2"] = I.prepare(T.load_split(), "base")
-    os.environ["SPLIT"] = "split_v3.json"   # 27 Nov: + 493 more new songs, 30 reciters (723 train songs)
+    os.environ["SPLIT"] = "split_v3.json"   # + 493 more new songs, 30 reciters (723 train songs)
     out["old_v3"] = I.prepare(T.load_split(), "base")
-    os.environ["SPLIT"] = "split_v4.json"   # 27 Nov evening: 992 train songs
+    os.environ["SPLIT"] = "split_v4.json"   # 992 train songs
     out["old_v4"] = I.prepare(T.load_split(), "base")
-    os.environ["SPLIT"] = "split_v5.json"   # 28 Nov: 2034 train songs (all analysis done)
+    os.environ["SPLIT"] = "split_v5.json"   # 2034 train songs (all analysis done)
     out["old_v5"] = I.prepare(T.load_split(), "base")
-    os.environ["SPLIT"] = "split_v5f72.json"   # 28 Nov: stricter label filters on the 2034 songs
+    os.environ["SPLIT"] = "split_v5f72.json"   # stricter label filters on the 2034 songs
     out["old_f72"] = I.prepare(T.load_split(), "base")
-    os.environ["SPLIT"] = "split_v5f76.json"   # 28 Nov: stricter label filters on the 2034 songs
+    os.environ["SPLIT"] = "split_v5f76.json"   # stricter label filters on the 2034 songs
     out["old_f76"] = I.prepare(T.load_split(), "base")
-    os.environ["SPLIT"] = "split_v5yes.json"   # 28 Nov: stricter label filters on the 2034 songs
+    os.environ["SPLIT"] = "split_v5yes.json"   # stricter label filters on the 2034 songs
     out["old_yes"] = I.prepare(T.load_split(), "base")
-    os.environ["SPLIT"] = "split_v3.json"   # 29 Nov: same songs as gcev3, + sub-beat/held-note inputs
+    os.environ["SPLIT"] = "split_v3.json"   # same songs as gcev3, + sub-beat/held-note inputs
     out["old_sub"] = I.prepare(T.load_split(), "base"); N.add_sub(out["old_sub"])
     os.environ["SPLIT"] = "split.json"
     return out

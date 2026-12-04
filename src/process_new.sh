@@ -1,5 +1,5 @@
 #!/bin/bash
-# Process the new downloads in batches so the disk does not fill (25 Nov):
+# Process the new downloads in batches so the disk does not fill:
 # separate (Demucs) -> beats -> survey -> chord labels -> dataset row -> free space -> next batch,
 # then vocal features for every labelled track. Safe to stop and rerun (each step skips done tracks).
 cd "$(dirname "$0")/.." || exit 1

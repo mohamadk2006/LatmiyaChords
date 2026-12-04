@@ -1,6 +1,6 @@
-"""Export the 2,034-song model (gcev5) for the plugin (29 Nov).
+"""Export the 2,034-song model (gcev5) for the plugin.
 Why: the reciter cross-validation (759 songs, 41 reciters) showed +2.8 points exact for the 2,034-song training
-set over the 723-song one (outputs/cv723_vs_cv2034.json), overturning the 28 Nov decision taken on 29 test songs.
+set over the 723-song one (outputs/cv723_vs_cv2034.json), overturning the earlier decision taken on 29 test songs.
 Same choices as for gcev3, on the validation reciters only (the test set is not used):
 - major offset chosen by macro F1 on val (old labels), as in night_final.py / cv_eval.py;
 - progression transitions fit on the split_v5 training songs (old labels) -> models/progression_v5.json;
@@ -36,7 +36,7 @@ def main():
     print("val exact by progression weight:", {k: round(v, 4) for k, v in val.items()})
     (T.MODELS / "progression_v5.json").write_text(json.dumps({
         "P": P.tolist(), "major_offset": off,
-        "note": f"29 Nov: fit on data/split_v5.json train ({len(d['train'])} songs), old labels; for the gcev5 model"}))
+        "note": f"fit on data/split_v5.json train ({len(d['train'])} songs), old labels; for the gcev5 model"}))
     for s in (0, 1, 2):
         shutil.copy(I.EXP / f"night_gcev5_s{s}.pt", T.MODELS / f"gcev5_s{s}.pt")
     print("wrote models/progression_v5.json and models/gcev5_s0..2.pt")

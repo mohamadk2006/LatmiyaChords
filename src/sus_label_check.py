@@ -1,6 +1,6 @@
-"""How trustworthy are the sus labels as training targets for the 36-chord model? (1 Dec)
+"""How trustworthy are the sus labels as training targets for the 36-chord model?
 
-The README (21 Nov) found sus/power labels right only 26-38% of the time on the synthetic benchmark, against
+The README found sus/power labels right only 26-38% of the time on the synthetic benchmark, against
 60-62% for major/minor. Two things that measurement did not account for, both relevant to src/train_sus.py:
   1. the 36-chord model merges Csus2 and Gsus4 (same three notes), so that confusion is not an error there;
   2. training only uses beats the labeller is confident about (confidence > 0.08, train_chords.CONF_CUT).

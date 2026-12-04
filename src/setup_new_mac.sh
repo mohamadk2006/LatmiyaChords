@@ -1,5 +1,5 @@
 #!/bin/bash
-# Set the project up on another Apple-silicon Mac (27 Nov: moving the processing to the Mac Studio).
+# Set the project up on another Apple-silicon Mac (moving the processing to the Mac Studio).
 # Before running: install Python 3.14 from python.org (same as the MacBook), copy the project folder over
 # (or just the worker kit from the drive, LatmiyaChords/worker_kit, if this Mac only separates).
 # Creates .venv from requirements.txt, links ffmpeg, checks the GPU and the external drive.

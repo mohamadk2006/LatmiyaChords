@@ -1,10 +1,10 @@
 #!/bin/bash
-# Download the candidate latmiyat in data/links_new.txt (25 Nov: 206 links, 23 new reciters).
+# Download the candidate latmiyat in data/links_new.txt (206 links, 23 new reciters).
 # Same settings as the earlier downloads: mp3, into data/raw/, titles as file names, and
 # data/downloaded.txt remembers what is done, so the script can be stopped and run again.
 # Usage: src/download_new.sh            # download only
 #        src/download_new.sh --process  # then separate (Demucs), beats, survey, chord labels
-#        LIST=data/links_more/part01.txt src/download_new.sh   # 26 Nov: one part of the big link list
+#        LIST=data/links_more/part01.txt src/download_new.sh   # one part of the big link list
 cd "$(dirname "$0")/.." || exit 1
 mkdir -p outputs/logs
 LIST="${LIST:-data/links_new.txt}"

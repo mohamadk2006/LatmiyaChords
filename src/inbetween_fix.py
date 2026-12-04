@@ -2,7 +2,7 @@
 quarter-tone (bin) up or down, rerun the round's networks (never heard the reciter), choose the direction
 WITHOUT labels (the networks' mean confidence), score against labels. Control: 50 ordinary songs, same rule.
 The 45% line was chosen after looking at these same test songs (src/inbetween_share.py).
-Run (3 Dec): PYTHONUTF8=1 LATMIYA_DRIVE=<data drive> python src/inbetween_fix.py  (needs the cross-validation network scores
+Run: PYTHONUTF8=1 LATMIYA_DRIVE=<data drive> python src/inbetween_fix.py  (needs the cross-validation network scores
 cached by src/repeat_decode.py in <temp>/latmiya_logits; about 20 minutes with the round networks models/exp/night_cv2034_f*). Printed results: outputs/pitch_failure_log.json
 """
 import json, os, sys, tempfile

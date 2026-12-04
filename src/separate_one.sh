@@ -1,12 +1,12 @@
 #!/bin/bash
 # Separate one file with Demucs (GPU first, CPU as fallback).
-# 26 Nov (speed): Demucs writes WAV to the internal SSD (data/stems_wav), then the 4 stems are encoded to
+# speed: Demucs writes WAV to the internal SSD (data/stems_wav), then the 4 stems are encoded to
 # mp3 (LAME 192 kbps, same encoder and bitrate as before) in parallel with ffmpeg. Demucs' own mp3 writer
 # encoded the stems one by one and took ~75% of the time (3-min clip: 40 s -> 13 s). Bonus: Demucs' mp3s
 # were 1105 samples (25 ms) late; these are aligned with the audio (SNR vs the WAV 29-30 dB).
 # Finished folders are moved into data/stems/htdemucs in one step, so the analysis steps running at the
 # same time never see a half-written folder. A song that fails is written to data/failed.txt.
-# 27 Nov (two Macs on one shared drive): a song is claimed first with mkdir in data/stems_tmp/claims
+# two Macs on one shared drive: a song is claimed first with mkdir in data/stems_tmp/claims
 # (atomic, also over the network), so two machines never separate the same song. Each machine keeps
 # its half-written folders in data/stems_tmp/<host>/ so a clean stop on one never touches the other's.
 cd "$(dirname "$0")/.." || exit 1

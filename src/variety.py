@@ -6,7 +6,7 @@ and bar accuracy vs the bar labels. Fixes tried on the new model (chosen on vali
         beat's log-probs (pushes away from the song's dominant chord)
 Usage: python src/variety.py -> outputs/variety.json
 Needs models/gru.pt, the November network, which is not shipped: the results are kept in outputs/variety.json.
-Written for the 24 Nov model (gce, major offset 0); chord_model() now returns gcev5.
+Written for the earlier model (gce, major offset 0); chord_model() now returns gcev5.
 """
 import json, sys
 from pathlib import Path

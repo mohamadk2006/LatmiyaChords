@@ -1,5 +1,5 @@
 #!/bin/bash
-# Fast processing of the big download (26 Nov). Audio and stems live on the external drive
+# Fast processing of the big download. Audio and stems live on the external drive
 # (data/raw, data/stems, data/stems_tmp are links to /Volumes/عاشوراء/LatmiyaChords).
 #   - Demucs separates batches of B songs, P at a time (GPU).
 #   - While the next batch separates, the previous batch is finished in the background:
@@ -9,8 +9,8 @@
 # Usage: src/fast_process.sh [B=30] [P=2] [IDLE=15]    (safe to stop and rerun)
 cd "$(dirname "$0")/.." || exit 1
 B=${1:-30}; P=${2:-2}; IDLE=${3:-15}
-EXT="${EXT:-/Volumes/عاشوراء/LatmiyaChords}"   # 27 Nov: on the Studio/Mini kits EXT is their own data folder
-J=${JOBS:-4}                                     # analysis processes (27 Nov: more on the Studio/Mini)
+EXT="${EXT:-/Volumes/عاشوراء/LatmiyaChords}"   # on the Studio/Mini kits EXT is their own data folder
+J=${JOBS:-4}                                     # analysis processes (more on the Studio/Mini)
 post() {
   .venv/bin/python src/beats.py --all --jobs "$J" >/dev/null 2>&1
   .venv/bin/python src/analyze_all.py --jobs "$J" >/dev/null 2>&1
@@ -36,7 +36,7 @@ while true; do
   echo "=== $(date +%T): separating $(( n < B ? n : B )) of $n pending | free: internal ${int_gb} GB, external ${ext_gb} GB"
   .venv/bin/python src/pending.py | .venv/bin/python -c "import sys; d=[x for x in sys.stdin.read().split(chr(0)) if x][:$B]; sys.stdout.write(chr(0).join(d) + chr(0))" \
     | xargs -0 -P "$P" -n 1 src/separate_one.sh | grep -E "^FAILED"
-  # 27 Nov: never let separation wait for analysis; start a new analysis round only when the last one ended
+  # never let separation wait for analysis; start a new analysis round only when the last one ended
   if [ -z "$postpid" ] || ! kill -0 "$postpid" 2>/dev/null; then post & postpid=$!; fi
 done
 [ -n "$postpid" ] && wait "$postpid"

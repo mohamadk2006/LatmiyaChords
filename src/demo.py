@@ -35,9 +35,9 @@ MIN_BARS = 2
 MIN_VOICED = 0.05          # below this share of beats with singing, refuse instead of guessing
 # The pitch tracker also "hears" a voice in noise (white noise: voice on ~40% of beats), but with no clear note:
 # pitch focus = mean over sung beats of the largest share of one pitch bin in the beat's histogram.
-# White noise 0.30; the 2,077 real songs 0.449 (lowest) to 0.70 (median): below 0.4 refuses no real song (2 Dec).
+# White noise 0.30; the 2,077 real songs 0.449 (lowest) to 0.70 (median): below 0.4 refuses no real song.
 MIN_FOCUS = 0.4
-# A full song (voice + music) instead of the voice alone (4 Dec): the model then hears the instruments and gives
+# A full song (voice + music) instead of the voice alone: the model then hears the instruments and gives
 # wrong chords (taghayyar.mp3: Dm on every bar, Em with the separated voice). Two signs of the music, measured on
 # the golden-set files: energy below 120 Hz (bass, kick drum) is 0.0-0.4% in 4 voices (3 Demucs vocal stems + the
 # example) and 19-48% in the 3 full songs; frames near silence (singer's pauses) are 22-71% in the 3 real voices

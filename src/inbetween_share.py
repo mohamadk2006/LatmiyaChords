@@ -1,6 +1,6 @@
 """Detuning on all 759 CV songs: share of the voice on the in-between (odd) bins vs accuracy, and the
 'one semitone off' signature (model root = label root +-1). Saved CV scores only, no inference.
-Run (3 Dec): PYTHONUTF8=1 LATMIYA_DRIVE=<data drive> python src/inbetween_share.py  (needs the cross-validation network scores
+Run: PYTHONUTF8=1 LATMIYA_DRIVE=<data drive> python src/inbetween_share.py  (needs the cross-validation network scores
 cached by src/repeat_decode.py in <temp>/latmiya_logits). Printed results: outputs/pitch_failure_log.json
 """
 import json, sys, tempfile

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Clean stop of the overnight run at a set time (26 Nov: the user leaves at 9:00).
+# Clean stop of the overnight run at a set time (the user leaves at 9:00).
 # At HH:MM: stop downloads and separations, finish the analysis of every song already separated,
 # remove half-finished files (partial downloads, unfinished stem folders), write a summary.
 # Everything resumes later with: src/overnight_big.sh  (downloaded.txt and the skip logic remember what is done)

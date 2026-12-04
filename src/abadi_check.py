@@ -1,6 +1,6 @@
 """Hussein Al-Abadi (6% exact in cross-validation): is the model's chord a constant distance from the label
 (a tuning or key shift), song by song? Per beat, no smoothing, major offset 1.0, saved cross-validation scores.
-Run (3 Dec): PYTHONUTF8=1 LATMIYA_DRIVE=<data drive> python src/abadi_check.py  (needs the cross-validation network scores
+Run: PYTHONUTF8=1 LATMIYA_DRIVE=<data drive> python src/abadi_check.py  (needs the cross-validation network scores
 cached by src/repeat_decode.py in <temp>/latmiya_logits). Printed results: outputs/pitch_failure_log.json
 """
 import json, sys, tempfile

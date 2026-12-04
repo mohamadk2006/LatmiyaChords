@@ -37,12 +37,12 @@ from evaluate import load_model
 
 NAMES = [T.PCS[c // 2] + ("m" if c % 2 else "") for c in range(24)]
 
-# Model (29 Nov): gcev5, an ensemble of 3 GRUs trained with the noise-robust GCE loss (src/night.py gce) on the
+# Model: gcev5, an ensemble of 3 GRUs trained with the noise-robust GCE loss (src/night.py gce) on the
 # 2,034-song set (data/split_v5.json). Reciter cross-validation (759 songs, 41 reciters, src/cv_compare.py):
 # +2.8 points exact over the 723-song recipe (41.2 -> 44.0%), 35 of 41 reciters better. Major offset 1.0 and
 # transition table chosen / fit on validation and training songs only (src/export_gcev5.py). Progression weight
 # kept at 0.25 so the plugin's change-rate slider has an effect (costs ~0.9 point on validation vs 0).
-# "--model previous" = gcev3 (723 songs, 27 Nov), for an A/B listening test. Without gcev5 files: gce, then gru.
+# "--model previous" = gcev3 (723 songs), for an A/B listening test. Without gcev5 files: gce, then gru.
 MODELS = {"current": ("gcev5", 1.0, "progression_v5.json", "gce x3, 2,034 songs (gcev5)"),
           "previous": ("gcev3", 1.0, "progression_v3.json", "gce x3, 723 songs (gcev3)")}
 WHICH = "current"
@@ -54,7 +54,7 @@ def chord_model():
     paths = sorted(T.MODELS.glob(f"{tag}_s*.pt"))
     if paths:
         return ensemble(paths), off, 0.25, prog, name
-    gce = sorted(T.MODELS.glob("gce_s*.pt"))   # fallback: 24 Nov model (102 songs)
+    gce = sorted(T.MODELS.glob("gce_s*.pt"))   # fallback: earlier model (102 songs)
     if gce:
         return ensemble(gce), 0.0, 0.25, "progression.json", "gce x3, 102 songs (fallback)"
     cal = json.loads((T.MODELS / "calibration.json").read_text())

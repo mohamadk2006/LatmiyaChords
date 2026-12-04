@@ -1,4 +1,4 @@
-"""Split waiting songs between the Mac Studio and the Mac mini (27 Nov, 3-machine plan).
+"""Split waiting songs between the Mac Studio and the Mac mini (3-machine plan).
 
 Takes the songs still waiting for separation (src/pending.py), leaves the first KEEP for this MacBook,
 and deals the rest out in the pattern studio, studio, mini (the Studio is about twice as fast), up to

@@ -66,7 +66,7 @@ Each 36-chord network starts from the matching 24-chord network and learns the s
    rm -rf models/exp_sus_smoke outputs/sus_eval_smoke.json
    ```
    Expect 6 `DONE saved` lines, then two tables (24 vs 36 chords, and "sus chords"). Its numbers mean
-   nothing (5 songs, 1 epoch). Tested on Windows on 2 Dec: about 5 minutes.
+   nothing (5 songs, 1 epoch). Tested on Windows: about 5 minutes.
 3. Everything (trains all 18, 6 at a time, prints a progress table every 30 s, then evaluates):
    ```bash
    .venv/bin/python src/train_sus.py all --jobs 6 --threads 2

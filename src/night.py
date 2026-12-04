@@ -1,4 +1,4 @@
-"""Overnight experiments (24 Nov), from the related-work report's improvement list.
+"""Overnight experiments, from the related-work report's improvement list.
 
 Same data, split, batches, optimiser and early stopping as improve.py (base GRU), one change at a time:
   control : the base model again with this code (sanity check against improve.py's base runs)
@@ -208,7 +208,7 @@ def main():
     data = I.prepare(I.add_conf(T.load_split()), "base")
     flags = set(v.split("+"))
     nh, D = 1, 26
-    if "sub" in flags:   # 29 Nov: + first-half, second-half and held-note histograms (src/subbeat_features.py)
+    if "sub" in flags:   # + first-half, second-half and held-note histograms (src/subbeat_features.py)
         add_sub(data); nh, D = 4, 98
     gq = next((float(f[5:]) for f in flags if f.startswith("gce_q")), 0.7 if "gce" in flags else 0.0)
     if "merge12" in flags:
@@ -236,7 +236,7 @@ def main():
         if "tf" in flags:
             model = TFNet(26).to(dev)
         else:
-            wide = "wide" in flags   # 27 Nov: hidden 128, 3 layers, regular training (more data -> more capacity?)
+            wide = "wide" in flags   # hidden 128, 3 layers, regular training (more data -> more capacity?)
             model = Net(D, n_hist=nh, hidden=256 if cap else 128 if wide else 64, layers=3 if cap or wide else 2,
                         dropout=0.0 if cap else 0.2, func="func" in flags).to(dev)
         opt = torch.optim.Adam(model.parameters(), lr=1e-3 if cap or "wide" in flags else 2e-3, weight_decay=0 if cap else 1e-5)
@@ -271,7 +271,7 @@ def main():
                 best_state = {k: w.detach().cpu().clone() for k, w in model.state_dict().items()}
             else:
                 wait += 1
-            # 29 Nov: one line per epoch, read by src/cv_progress.py (progress viewer)
+            # one line per epoch, read by src/cv_progress.py (progress viewer)
             print(f"PROGRESS epoch {ep}/{epochs} val {val:.4f} best {best:.4f} wait {wait}/{patience} "
                   f"secs {time.time() - t0:.0f}", flush=True)
             if wait >= patience:

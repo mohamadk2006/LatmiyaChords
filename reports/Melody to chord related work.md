@@ -60,9 +60,9 @@ Our 44% measures **agreement with labels that are about 82% correct**. If model 
 
 Beats within a song are correlated, so the error bar depends on the number of songs, not beats. Assuming a spread of 0.10 between songs, the 95% error bar is about **±6 points with 10 songs and ±4.4 with 20** (own calculation in the notes, using the standard 1.96·SD/√k formula). For a listening test that is why we recommend about 15-20 songs across several reciters. (For the label-agreement score itself, cross-validation over 759 songs already gives about ±1.6 points.)
 
-## Status update (30 Nov)
+## Status update
 
-Since this report was written (26 Nov), the headline numbers moved from a fixed 29-song test to **5-fold
+Since this report was written, the headline numbers moved from a fixed 29-song test to **5-fold
 cross-validation by reciter** (759 songs, 41 reciters). That showed the old 45-53% test figures were optimistic
 (the 6 test reciters are easier than average). It also showed that **more data helps** (+2.8 points exact going
 from ~570 to ~1,550 training songs per fold), so the plugin now uses the model trained on 2,034 songs (gcev5).

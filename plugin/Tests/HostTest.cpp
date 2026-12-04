@@ -126,7 +126,7 @@ static int endToEnd (juce::File vocal, double bpm, double firstBarSec, juce::Fil
     juce::MessageManager::getInstance()->runDispatchLoopUntil (300);
     std::cout << "status: " << p.getStatus() << std::endl;
     if (p.getState() != LatmiyaProcessor::State::captured) return fail ("capture did not finish");
-    if (std::getenv ("LATMIYA_NEW_MODEL") != nullptr) p.useNewModel = true;   // previous model gcev3 (29 Nov)
+    if (std::getenv ("LATMIYA_NEW_MODEL") != nullptr) p.useNewModel = true;   // previous model gcev3
     p.analyse();
     if (! waitFor (p, LatmiyaProcessor::State::ready, 300)) return fail ("analysis: " + p.getStatus());
     std::cout << "status: " << p.getStatus() << std::endl;

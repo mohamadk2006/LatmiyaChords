@@ -185,7 +185,7 @@ class DemoTests(unittest.TestCase):
         record("beat-times file with text in it", "bad input", "clear error (exit 2)", f"exit {code}; {err.strip()}", ok)
         self.assertTrue(ok, err)
 
-    # ---------------------------------------------------------------- full song instead of the voice (4 Dec)
+    # ---------------------------------------------------------------- full song instead of the voice
     def test_14_full_song_warning(self):
         """The example voice with a synthetic band under it (bass line + kick + hi-hat noise, never silent)."""
         voice, _ = sf.read(EXAMPLE, dtype="float32")

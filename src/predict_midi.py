@@ -1,7 +1,7 @@
 """Write the model's chords for a track as a MIDI file (one triad per chord, at the beat times).
 
 Usage: python src/predict_midi.py "<track name prefix>" [--model gru] [--per-beat | --no-prog]
-Default (chosen 16 Nov by listening test): one chord per bar, major/minor balance, progression model.
+Default (chosen by listening test): one chord per bar, major/minor balance, progression model.
 Default model: the plugin's (plugin_helper.chord_model(): gcev5 with its major offset and chord-move table);
 --model <name> loads an older single network models/<name>.pt instead (not shipped, e.g. gru from November).
 Needs data/features/<track>.npz (src/extract_features.py); bar lines from data/bars.json, or a bar every 4 beats

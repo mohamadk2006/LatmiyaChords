@@ -1,4 +1,4 @@
-"""Score the reciter cross-validation (29 Nov): every song of the pool tested once, by a model that never saw
+"""Score the reciter cross-validation: every song of the pool tested once, by a model that never saw
 its reciter. Same pipeline as night_final.py per fold (3-seed ensemble; major offset and progression lambda
 chosen on the fold's val reciters; transitions fit on the fold's training labels), same rules as
 acceptable.py, on consensus beats (and all trusted beats). 95% ranges by resampling songs and reciters.

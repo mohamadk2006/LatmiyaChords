@@ -1,4 +1,4 @@
-# Model comparison (25 Nov)
+# Model comparison
 
 All models use the same songs, the same reciter split (train 10 reciters, validation 2, test 6 unseen)
 and the same automatic labels. Score: exact chord (24 major/minor) on confident beats. Models were

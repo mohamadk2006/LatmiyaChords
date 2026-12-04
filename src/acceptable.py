@@ -1,4 +1,4 @@
-"""How we count a chord as correct (29 Nov): exact match plus more lenient, musically motivated rules.
+"""How we count a chord as correct: exact match plus more lenient, musically motivated rules.
 
 A melody note usually fits several chords (E fits C, Am and Em), so exact match against one automatic
 label undercounts. For every predicted chord on a labelled beat we report:

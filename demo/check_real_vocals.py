@@ -1,4 +1,4 @@
-"""End-to-end check of src/demo.py on 5 real vocals, scored against our labels (2 Dec).
+"""End-to-end check of src/demo.py on 5 real vocals, scored against our labels.
 
 The 5 vocals (Demucs vocal stems, one per reciter, data drive: stems/htdemucs/<song>/vocals.mp3) are round-1 test
 songs of the reciter cross-validation (data/cv/fold0_v5.json). The plugin model (gcev5) was trained on them, so

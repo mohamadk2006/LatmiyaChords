@@ -1,4 +1,4 @@
-"""What the producer sees in the plugin, scored on the 759 cross-validation test songs (2 Dec).
+"""What the producer sees in the plugin, scored on the 759 cross-validation test songs.
 
 The headline numbers (44.0% exact, 76.6% top-3) are per beat, and top-3 is taken before decoding. The plugin
 shows something else: one decoded chord per bar plus 2 alternatives (ChordModel::alternative: the 2

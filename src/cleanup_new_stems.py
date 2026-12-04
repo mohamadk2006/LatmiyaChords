@@ -1,5 +1,5 @@
-"""Free disk space after a processing batch (agreed with the user 25 Nov), for NEW tracks only
-(raw files downloaded on or after 2026-11-25; the original 194 are never touched):
+"""Free disk space after a processing batch (agreed with the user), for NEW tracks only
+(raw files downloaded after the first batch, cutoff CUT below; the original 194 are never touched):
   - chord-free tracks (make_split.py rule: pads_share <= 0.04 and pads_chord_fit < 0.65): the whole
     stem folder is deleted and the name is added to data/no_chords.txt (pending.py then skips it)
   - every other new track: only drums.mp3 is deleted, once data/beats/<track>.json and the

@@ -1,4 +1,4 @@
-"""Cross-validation by reciter (29 Nov): every song of the 723-song set (+ its val and test songs) is tested once.
+"""Cross-validation by reciter: every song of the 723-song set (+ its val and test songs) is tested once.
 
 Pool: all songs of data/split_v3.json (train + val + test = 766 songs). Reciters are dealt into K folds of
 about equal song count (largest reciter first, into the fold with fewest songs). For fold k:

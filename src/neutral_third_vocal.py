@@ -1,4 +1,4 @@
-"""Does the singer sing a neutral third more often over "no-third" chords? (2 Dec)
+"""Does the singer sing a neutral third more often over "no-third" chords?
 
 Question: the labeller (src/label_chords.py) folds the pads to 12 notes, so a pad chord with a neutral third
 (C - E half-flat - G) matches neither the C nor the Cm template and may be labelled sus or power chord. If so, the

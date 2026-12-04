@@ -197,7 +197,7 @@ def run_dir(d, skip_done=False):
         return d.name, "skip"
     try:
         rows = label(d, json.loads(bj.read_text())["beats"])
-    except Exception as e:   # 28 Nov: one unreadable stem used to abort the whole run; log it and go on
+    except Exception as e:   # one unreadable stem used to abort the whole run; log it and go on
         with (ROOT / "data" / "label_errors.txt").open("a", encoding="utf-8") as f:
             f.write(f"{d.name}\t{type(e).__name__}: {e}\n")
         return d.name, None

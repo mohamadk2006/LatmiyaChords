@@ -1,4 +1,4 @@
-"""Sub-beat and held-note vocal features (29 Nov experiment: is the per-beat histogram too coarse?).
+"""Sub-beat and held-note vocal features (experiment: is the per-beat histogram too coarse?).
 
 From the pitch track already stored in data/features/<track>.npz (f0, vprob, beat_times; no new pYIN), build per beat
 three extra 24-bin quarter-tone histograms, each normalised to sum 1 (zeros where nothing is sung):

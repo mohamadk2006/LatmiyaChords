@@ -1,4 +1,4 @@
-"""36-chord model: major, minor and one "sus" chord on each of the 12 notes (1 Dec).
+"""36-chord model: major, minor and one "sus" chord on each of the 12 notes.
 
 Why: about 16% of the trusted label beats are sus2 / sus4 / power chords (600-song sample: sus4 7.2%,
 sus2 5.8%, 5 3.3%). The 24-chord model can never name them, and the scores so far skipped those beats.
@@ -135,7 +135,7 @@ class Net36(N.Net):
     def start_from(self, path24):
         """Copy a trained 24-chord network: all its weights, its major and minor outputs unchanged; the new sus
         output starts as the mean of the two, with its bias raised by 3 so that the network starts out giving sus
-        about the share it has in the labels (measured on 40 fold-0 training songs, 1 Dec: bias +3 -> 8.5% of
+        about the share it has in the labels (measured on 40 fold-0 training songs: bias +3 -> 8.5% of
         the probability on sus, vs ~7% sus among trusted training beats; -2 -> 0.1%, 0 -> 0.6%, +2 -> 3.8%).
         Too small a start would stall learning: the noise-robust loss (GCE) gives little weight to targets the
         network finds very unlikely."""
