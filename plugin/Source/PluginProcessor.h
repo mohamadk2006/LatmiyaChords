@@ -52,8 +52,7 @@ public:
     std::vector<int> pendingRepeats() const;  // unlocked repeats of the selected bar
     void preview (int chord) { pendingPreview = chord; }    // play a chord now (message thread)
     void setVoicing (int v, bool smoothVL) { model.voicing = v; model.smooth = smoothVL; modelChanged(); }
-    std::atomic<bool> playAlong { false };
-    std::atomic<bool> useNewModel { false };  // A/B test: true = previous model gcev3 (723 songs); false = current gcev5 (2,034 songs)    // play the chosen chords with the song during playback
+    std::atomic<bool> playAlong { false };    // play the chosen chords with the song during playback
     State getState() const { return state.load(); }
     juce::String getStatus() const { return status; }
     float getStability() const { return stability; }

@@ -41,6 +41,9 @@
 !/plugin/Tests/
 !/plugin/CMakeLists.txt
 !/plugin/README.md
+# ready-made plugin (macOS, Apple silicon + Intel) and its installer, so the plugin can be tried without building
+!/plugin/dist/
+!/plugin/install_mac.sh
 
 # outputs: evaluation results only
 /outputs/*

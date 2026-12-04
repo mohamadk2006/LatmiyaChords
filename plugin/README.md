@@ -40,12 +40,17 @@ Uses the evaluated model (balanced GRU + progression model) through `src/plugin_
 Limits of this version: one time signature for the capture; chords change on Cubase's bar lines
 (set bar 1 correctly in the project); 24 chords
 (major/minor triads); needs this project folder and its `.venv` on the same Mac (the helper runs
-locally). Use a clean vocal; a vocal separated from a full mix works too (Cubase 15 has stem separation).
+locally; `install_mac.sh` sets both up). Use a clean vocal; a vocal separated from a full mix works too (Cubase 15 has stem separation).
+
+## Install without building
+`bash plugin/install_mac.sh` (from the repository folder): installs the ready-made build in `dist/` and links it
+to this folder's Python environment. Test steps with a known answer: "Test it yourself" in the main README.
 
 ## Build
+JUCE 9.0.6 in `plugin/JUCE` (`git clone --depth 1 --branch 9.0.6 https://github.com/juce-framework/JUCE.git JUCE`), then
 ```
-../.venv/bin/cmake -B build -G Xcode -DCMAKE_OSX_ARCHITECTURES=arm64
-../.venv/bin/cmake --build build --config Release      # installs ~/Library/Audio/Plug-Ins/VST3/LatmiyaChords.vst3
+cmake -B build -G Xcode -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0
+cmake --build build --config Release      # installs ~/Library/Audio/Plug-Ins/VST3/LatmiyaChords.vst3
 ```
 Tests (no Cubase needed): configure with `-DLATMIYA_TESTS=ON`, then
 `build/LatmiyaHostTest_artefacts/Release/LatmiyaHostTest <vocal> <bpm> <first bar in s> <out dir>`.
@@ -93,18 +98,20 @@ on 19/32 songs, maqam with the hand notes on 6/10; most misses read Bayati as Ku
 metre, tempo. Saved with the project. Host test checks the estimate exists and writes ui.png
 (reports/plugin_ui.png). Parity still 309/309.
 
-### "New model" switch (listening test)
-Off = current model (`models/gce_s*.pt`). On = same recipe retrained on 723 songs (was 22 more reciters / gcev2)
-(`models/gcev3_s*.pt`, major offset 1.0, `models/progression_v3.json`); press Analyse again after switching
-(this clears locks). Saved with the project. The status line starts with [Current model] or [New model].
-HostTest: set `LATMIYA_NEW_MODEL=1` to analyse with the toggle's model (the previous model). On a test song (Qahtan Al-Budairi) the two
-models differ on 47 of 149 bars; Python/C++ parity 149/149 for both.
-
 ### Plugin switched to gcev5 (2,034 training songs)
 Default model = `models/gcev5_s*.pt` (major offset 1.0 chosen on validation, `models/progression_v5.json` fit on
 the split_v5 training songs; `src/export_gcev5.py`). Reason: reciter cross-validation on 759 songs / 41 reciters
 gives +2.8 points exact over the 723-song recipe (44.0% vs 41.2%), 35 of 41 reciters better
-(`outputs/cv723_vs_cv2034.json`). The "New model" switch is now **"Previous model"** (gcev3, 723 songs) for A/B
-listening; it is saved as `previous_model`, so old projects that had "New model" on open on the current model.
-Checked: HostTest passes end to end on 4 test songs; Python/C++ parity 81/81 bars; the helper reports
-"gce x3, 2,034 songs (gcev5)" by default and gcev3 with the switch on.
+(`outputs/cv723_vs_cv2034.json`). Checked: HostTest passes end to end on 4 test songs; Python/C++ parity 81/81 bars; the helper reports
+"gce x3, 2,034 songs (gcev5)".
+
+### Model switch removed, ready-made build (submission)
+The A/B listening switch (previous model gcev3) was removed from the window: the plugin always uses gcev5, the
+model chosen by the reciter cross-validation. Projects saved with the switch on open on gcev5.
+The plugin now finds this folder at run time (the `LATMIYA_PROJECT_DIR` environment variable, then
+`~/Library/Application Support/LatmiyaChords/project_dir.txt` written by `install_mac.sh`, then the folder it was
+built from), so the ready-made universal build in `dist/` (Apple silicon + Intel, macOS 12+, signed ad hoc) works
+from any clone: `bash plugin/install_mac.sh`. The host test now skips "apply to repeats" when a recording has no
+repeated bar (that button was removed from the window earlier) instead of failing. Checked on the example vocal:
+END-TO-END TEST PASSED on Apple silicon, the plugin also loads under Intel (Rosetta), parity 17/17 bars; with the
+config file pointing to another copy of the project, the helper ran from that copy.

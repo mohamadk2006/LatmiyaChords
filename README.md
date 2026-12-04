@@ -6,7 +6,52 @@ Given the vocal of a modern studio latmiya (Arabic, quarter-tone melodies), sugg
 export them as MIDI. Delivered as a VST3 plugin for Cubase: capture the vocal, analyse, review the chords
 bar by bar (with two alternatives per bar), drag the MIDI onto an instrument track.
 
-## Who it is for and when it is worth using
+## Start here (for the graders)
+
+**Who has the problem, and what the project lets them do.** A producer arranging a studio latmiya gets the
+reciter's vocal and finds every chord by ear, bar by bar (at least twice the song's length). Maqam2Chords listens to
+the vocal only and proposes one chord per bar with 2 alternatives, marks the bars to check first, and exports MIDI,
+inside Cubase (VST3 plugin) or in a web page. On reciters it never heard, the right chord is among the 3 shown on
+**76.3%** of beats (acceptance line 70%, met for 33 of 41 reciters), against 54.5% for the producer's own method
+written as a rule.
+
+**One command to start (any OS, about 5 minutes; Python 3.12 or newer):**
+```bash
+git clone https://github.com/mohamadk2006/LatmiyaChords.git && cd LatmiyaChords
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python src/check_results.py --demo                     # recomputes 14 headline numbers from saved results
+.venv/bin/uvicorn api.app:app --port 8000                         # then open http://localhost:8000
+```
+(Windows: `.venv\Scripts\python` and `.venv\Scripts\uvicorn`. With Docker instead: `docker build -t maqam2chords .`
+and `docker run --rm -p 8000:8000 maqam2chords`.)
+
+| What to try | How | Expected result | Baseline |
+|---|---|---|---|
+| **One representative case with a known answer** | web page: **Try the example** (or `python src/demo.py demo/example_vocal.wav --bpm 90`) | 10 of 16 bars exact, the true chord among the 3 shown on 16 of 16; bars 3 and 4 (wrong) are flagged CHECK | "chord of the local melody" rule on 759 real songs: 29.4% exact, 54.5% among 3 |
+| **A fresh song of your choice** | any studio latmiya MP3 in a folder: `python src/golden_set.py <folder> --out my_test.json` (Demucs separation, answer key from the band's pads and bass, the model hears the voice only) | on average 44% exact and 76% among the 3 shown; per reciter 17% to 96% | "always the home chord", printed on the same line |
+| **The plugin in Cubase (macOS)** | `bash plugin/install_mac.sh`, then the steps in [Test it yourself](#test-it-yourself-rubric-10-and-11) | example vocal in Cubase: 12 of 16 bars exact | - |
+| **A difficult case** | upload silence, noise, a full song (voice + band), or give a wrong tempo | refused with a one-line reason, or a full-song warning; see the reliability table | - |
+| **The strongest claim, checked independently** | `python src/check_results.py --demo` (no data needed); the full rerun commands are in [rubric 13](#how-to-check-our-results-rubric-13) | "all numbers agree" | - |
+
+### Where each rubric criterion is answered
+
+| # | Criterion | Section | Main evidence |
+|---|---|---|---|
+| 1 | User and problem | [User, success and recommendation](#user-success-and-recommendation-rubric-1-2-and-12) | the producer's workflow and time per song; one real song traced (`outputs/producer_view.json`) |
+| 2 | Definition of success | [same section](#user-success-and-recommendation-rubric-1-2-and-12) | right chord among the 3 shown, cost of each error type, acceptance line 70% of beats |
+| 3 | Current alternative | [The current practice, as a baseline](#the-current-practice-as-a-baseline-rubric-3-and-6) | the producer's "chords that fit the melody" as a rule, same 759 songs (`src/melody_baseline.py`) |
+| 4 | ML design decision | [Design decisions](#design-decisions-what-each-choice-adds-rubric-4) | one change at a time: 24 vs 12 bins, GCE loss, model size, 2,034 vs 723 songs, 36 vs 24 chords |
+| 5 | Data and test validity | [Data and test validity](#data-and-test-validity-rubric-5) | split by reciter, 5-fold reciter cross-validation, the leakage test that rejected a 76% CNN |
+| 6 | Measured user outcome | [Results](#results-rubric-6) and [baseline](#the-current-practice-as-a-baseline-rubric-3-and-6) | 76.3% vs 54.5% among 3 (+21.8, 95% range +19.9 to +23.3 by reciters); 33 vs 2 of 41 reciters over the line |
+| 7 | Failure analysis | [When it fails, and why](#when-it-fails-and-why-rubric-7) | busy songs, a label problem (Al-Abadi), unclear pitch: cause tested, fix failed, when to work by hand |
+| 8 | Approved constraint | [Distribution shift](#approved-constraint-distribution-shift-rubric-8) | never-heard reciters (cross-validation), new styles (golden set), maqam switch |
+| 9 | Responsible ML | [Responsible ML](#responsible-ml-rubric-9) | fairness across reciters, robustness, human oversight, cultural fit; the main risk checked |
+| 10 | Working application | [Test it yourself](#test-it-yourself-rubric-10-and-11) | Cubase plugin (ready-made build), web page + API (Docker), command line; known-answer example |
+| 11 | End-to-end reliability | [Test it yourself](#test-it-yourself-rubric-10-and-11) | 16 recorded cases with expected vs observed (`outputs/reliability_tests.json`), 32 automated tests, plugin host test |
+| 12 | Recommendation and depth | [User, success and recommendation](#user-success-and-recommendation-rubric-1-2-and-12) | who should use it and when not; the sus-chord decision traced from first finding to recommendation |
+| 13 | Independent reproduction | [How to check our results](#how-to-check-our-results-rubric-13) | `check_results.py`, per-result commands with inputs and tolerance, contributors |
+
+## User, success and recommendation (rubric 1, 2 and 12)
 
 **User.** A producer arranging a studio latmiya (one of us works as one). Today the producer gets the reciter's
 vocal track, plays it bar by bar and finds each chord by trying chords on a keyboard until one fits.
@@ -16,16 +61,6 @@ minutes or more).*
 **Constraint, agreed with our producer: one maqam per song.** The tool is meant for songs that stay in one maqam
 from start to end (no switch between maqamat). Every number in this README assumes it; a song that switches
 maqam is outside what we promise (see "Maqam-switch test" below).
-
-**Real-world constraint (rubric 8): distribution shift, never-heard reciters and new styles.** A producer's next
-song comes from a reciter the model has never heard, and possibly from another style. How we test it:
-- **Never-heard reciters:** every test number comes from the 5-fold reciter cross-validation, where the test
-  reciters are never in training (41 reciters, 759 songs): 44.0% exact, right chord among the 3 shown 76.3%.
-  Per reciter it ranges from 17% to 96% among the 3 shown; 33 of 41 meet the 70% line (see "Responsible ML").
-- **New styles:** the golden set (below): 3 Bayati songs that are not latmiyat. The model finds the home chord
-  but does not follow the chord changes; the 3 options still reach 70% on both scored songs.
-- **Unclear pitch:** when the voice sits between notes 45% of the time or more, accuracy halves (see "When it
-  fails, and why"); this share can be measured without labels, but the plugin does not warn about it yet.
 
 **Decision and consequence.** For every bar: which chord to play. A wrong chord clashes with the voice and the
 listener hears it; a slow search costs the producer's time.
@@ -108,7 +143,7 @@ switched to the 2,034-song model.
 | 8. Evaluation | exact, root, "acceptable" (a close chord containing the sung note), top-3; baselines; McNemar; cross-validation by reciter | `src/night_final.py`, `src/acceptable.py`, `src/cv_eval.py` |
 | 9. Plugin | JUCE VST3; runs the same model through a helper | `plugin/`, `src/plugin_helper.py` |
 
-## Results
+## Results (rubric 6)
 
 **Plugin model: gcev5, trained on 2,034 songs.** Fair accuracy (reciter cross-validation, 759 songs,
 41 reciters, see below): **44.0% exact, 58.0% acceptable, 76.6% top-3** (the network's 3 best chords per beat; with the decoder's 3 shown chords it is 76.3%, used below), about 25 points above the baselines.
@@ -158,7 +193,7 @@ heard its reciter (each fold trains on ~570 songs). 759 songs have labelled beat
 - The original 29 test songs barely move (51.3% -> 51.6%), which is why the earlier single test said "no gain":
   those 6 reciters are the exception, not the rule.
 
-## When it fails, and why
+## When it fails, and why (rubric 7)
 
 Accuracy depends strongly on the reciter (exact chord from 6% to 81% in cross-validation). Three checks on the
 759 cross-validation songs, each predicted by networks that never heard its reciter (saved scores, no retraining):
@@ -201,7 +236,26 @@ sung pitch on the in-between (quarter-tone) bins, per song:
   these same test songs; it should be confirmed on new songs. Printed results: `outputs/pitch_failure_log.json`,
   per-song scores: `outputs/inbetween_fix.json`.
 
-## Golden set: same maqam, other styles
+## Approved constraint: distribution shift (rubric 8)
+
+**The constraint: distribution shift, never-heard reciters and new styles.** A producer's next song comes from a
+reciter the model has never heard, and possibly from another style. Three conditions, from the realistic one to
+the hardest:
+
+| Condition | How it is tested | Effect on task quality |
+|---|---|---|
+| **never-heard reciter** (the realistic case) | every test number: 5-fold reciter cross-validation, the test reciters are never in training (41 reciters, 759 songs) | right chord among the 3 shown 76.3% (44.0% exact); per reciter 17% to 96%; 33 of 41 meet the 70% line. Which reciter matters: in the same cross-validation, the 6 reciters of our first fixed test score 51.3% exact against 41.2% for all 41 (723-song recipe) |
+| **another style, same maqam** (difficult) | golden set below: Bayati songs that are not latmiyat, by singers outside our data | finds the home chord, but stays on it: exact = "always the home chord" (66.2% and 31.3%); the 3 options still reach 73.1% and 70.1% |
+| **a maqam switch inside the song** (operating limit) | maqam-switch test below | the model follows the dominant maqam (Kurd) for the whole song: outside what the tool can do |
+| unclear pitch (voice between notes 45% of the time or more) | [rubric 7](#when-it-fails-and-why-rubric-7), 50 songs | among the 3 shown falls to 46.8%: below the line |
+
+**Where the system remains useful (from these trade-offs):** latmiyat by reciters it has not heard, one maqam per
+song, a clear vocal: as a first draft whose 3 options hold the right chord about 3 beats in 4. In other Arabic
+styles: only as a short list (it gets the key, not the changes). Not for songs that switch maqam or for
+unclear-pitch recordings: there the producer works by hand (the share of unclear pitch can be measured without
+labels; the plugin does not warn about it yet).
+
+### Golden set: same maqam, other styles
 
 Every training and test song is a latmiya, but a producer's next song may not be. The golden set keeps what the
 model knows (maqam **Bayati**, major/minor chords, one solo singer, studio recordings) and changes only the style.
@@ -239,7 +293,7 @@ for every number in this README; bar lines unknown (all 4 bar starts give the sa
 Rerun (audio not in the repository): put the MP3s in a folder, then
 `PYTHONUTF8=1 python src/golden_set.py <folder> [--latmiya-cache <dir with cv2034_f*.npz>]`.
 
-### Maqam-switch test
+#### Maqam-switch test
 
 The tool assumes one maqam per song (the constraint above). To see what happens when a song switches, we took
 "Marrat Sana w Nuss" by Basim Al-Karbalaei. A web answer (not verified) says it is in maqam **Kurd** and moves to
@@ -392,46 +446,96 @@ they come from copyrighted recordings):
 
 The lab log below records each run with its date and settings.
 
-## Try it without Cubase (any OS)
+## Test it yourself (rubric 10 and 11)
 
-**Web page + API in Docker** (`Dockerfile`, `api/app.py`, `api/static/index.html`):
+Four ways in, from the quickest. All of them run the same analysis and model (`src/plugin_helper.py`: pYIN pitch
+histogram per beat, the 2,034-song model gcev5, 3 networks averaged, chord-move decoding). Setup for all:
 ```bash
-docker build -t latmiya-chords .
-docker run --rm -p 8000:8000 latmiya-chords
+git clone https://github.com/mohamadk2006/LatmiyaChords.git && cd LatmiyaChords
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt     # Python 3.12 or newer, about 5 minutes
 ```
-Open http://localhost:8000: upload a vocal (the voice alone), give the tempo, get one chord per bar with 2
-alternatives and CHECK marks, and download the MIDI or a CSV chord sheet. **"Try the example"** runs the synthetic
-example vocal and compares the result with its known chords (expected: 10/16 exact, 16/16 among the 3 shown).
-The same page without Docker: `pip install -r requirements.txt`, then
-`uvicorn api.app:app --port 8000`.
 
-The API itself:
+### 1. Web page (any OS)
 ```bash
-curl http://localhost:8000/health
-curl -F file=@demo/example_vocal.wav -F bpm=90 http://localhost:8000/analyse     # JSON: bars, MIDI (base64), CSV
+.venv/bin/uvicorn api.app:app --port 8000          # or: docker build -t maqam2chords . && docker run --rm -p 8000:8000 maqam2chords
 ```
-Bad input (silence, noise, a corrupt or non-audio file, a tempo outside 40-240 bpm) returns HTTP 400 with a
-one-line reason. Checked on the built container (Docker 29.8, image 2.1 GB, CPU only): the example gives
-the same 16 chords as the command-line demo (10/16 exact, 16/16 among the 3 shown) with a valid MIDI file; white
-noise, a text file and 500 bpm are refused with HTTP 400; the container's health check reports healthy. Tests: `python -m unittest tests.test_api -v` (4 tests: page, known answer identical to the
-command-line demo, refusals, bad tempo / missing file) and `python -m unittest tests.test_web -v` (13 tests of the web
-page: page and script served, every element and address the script uses exists, refusals are one readable sentence,
-any upload name works, the page's own functions run in Node: scoring, escaping, error text, and the fast pitch
-tracker gives librosa's own result).
-Speed: the server analyses the example once in the background when it starts (about 30 s), so the first upload
-does not wait for the model to load; then a 5-minute vocal takes about 12-15 s on a laptop CPU. Pitch tracking is
-most of that time: `src/fast_pyin.py` runs librosa's pYIN with its per-frame loop compiled (numba), same pitch
-track on every frame, about 30% faster overall (17.0 -> 11.7 s, best of 3, on a 5.3-minute vocal).
+Open http://localhost:8000.
+- **Try the example**: runs `demo/example_vocal.wav` (a synthetic voice over a known progression, no copyrighted
+  audio) and scores it against its true chords. **Expected: 10 of 16 bars exact, 16 of 16 among the 3 shown**;
+  bars 3 and 4 are wrong and both are flagged CHECK.
+- **Your own vocal**: upload a voice-only recording (WAV, MP3, FLAC, M4A, OGG, AIFF), give its tempo and the time of
+  a bar's first beat; you get one chord per bar, 2 alternatives, CHECK marks, a MIDI file and a CSV chord sheet.
+  A full song (voice + band) is accepted but flagged with a warning: the model was trained on separated voices.
+- The API alone: `curl -F file=@demo/example_vocal.wav -F bpm=90 http://localhost:8000/analyse` (JSON with bars,
+  MIDI as base64, CSV); `curl http://localhost:8000/health`.
 
-**Command line:**
+### 2. The plugin in Cubase (macOS 12 or newer, Apple silicon or Intel)
+A ready-made build is in the repository (`plugin/dist/`), so nothing needs compiling:
 ```bash
-pip install -r requirements.txt
-python src/demo.py demo/example_vocal.wav --bpm 90 --midi chords.mid --csv chords.csv
+bash plugin/install_mac.sh
 ```
-A vocal recording in, one chord per bar out (plus 2 alternatives, the bars to check first and a MIDI file), with
-the plugin's own analysis code. The example has a known answer (10/16 bars exact, 16/16 among the 3 shown). On 5
-real vocals the demo scores 48.4% exact vs 50.6% for the same songs in the cross-validation; 15 reliability tests
-(silence, noise, too short, bad files, wrong tempo, repeated runs) in `tests/test_demo.py`. Details: `demo/README.md`.
+It creates `.venv` if needed, copies the plugin to `~/Library/Audio/Plug-Ins/VST3/`, tells it where this folder is
+(the plugin runs the model through this folder's Python), and checks the model on the example vocal (prints
+`10/16 bars exact, 16/16 among the 3 shown`). Then in Cubase:
+1. Studio > VST Plug-in Manager: rescan. New empty project, **tempo 90 BPM, 4/4**.
+2. Import `demo/example_vocal.wav` on an audio track **at bar 1**; insert **LatmiyaChords** (folder EECE490) as an
+   insert effect on that track.
+3. Press **Capture**, play from bar 1 to the end of the clip (43 s), stop; press **Analyse** (a few seconds).
+4. **Expected:** bars 1-16 read `Am C Dm Dm G G G C F F E E E Am E E`; the true chords are
+   `Am Am Dm Dm G G C C F F E E Am Am E Am`, so **12 of 16 bars exact** (the plugin decodes on Cubase's own bar
+   grid, which is why it differs from the web page's 10 of 16). Click an alternative to choose it (the bar
+   locks and its neighbours re-decode); every click plays the chord.
+5. **Drag chords** onto an instrument track at bar 1 (or **Save MIDI**), **Drag bass** onto a bass instrument.
+6. A real song: use a separated vocal (Cubase 15 stem separation, or
+   `.venv/bin/python -m demucs --two-stems vocals song.mp3`), set the project tempo to the song (Cubase's Tempo
+   Detection on the full mix), then steps 2-5.
+
+The whole plugin path is also tested without Cubase by a host program that loads the installed VST3, plays the
+example through it with a simulated transport, analyses, locks, undoes, writes MIDI and saves/restores the
+project (`plugin/Tests/HostTest.cpp`; needs a build from source, see `plugin/README.md`):
+`END-TO-END TEST PASSED`, and `src/plugin_parity.py` confirms the C++ decoding equals the Python one (17/17 bars).
+
+### 3. A fresh song of your choice, with an answer key
+To check the model on a song we never saw, without trusting our labels: put one or more studio latmiya MP3s in a
+folder (for example `yt-dlp -x --audio-format mp3 -o "<folder>/%(id)s.%(ext)s" <YouTube link>`, needs ffmpeg),
+then
+```bash
+.venv/bin/python src/golden_set.py <folder> --out my_test.json
+```
+For each song it runs our whole data chain (Demucs separation, beats from the drums, the answer key from the
+band's pads and bass), gives the model **the voice only**, and prints exact, among the 3 shown and the "always the
+home chord" baseline on the confident beats (a few minutes per song on a laptop). **Expected** for a latmiya by a
+reciter outside our training data: about 44% exact and 76% among the 3 shown on average, with a wide spread (17%
+to 96% among 3 per reciter); a song with too few confident beats is reported "not scored". The separated voice is
+then in `<folder>/stems/htdemucs/<song>/vocals.wav`: upload it to the web page or load it in Cubase to see the
+same song bar by bar. (Use `--out` with a new name: `golden_set.json` holds our own golden-set results.)
+
+### 4. Command line
+```bash
+.venv/bin/python src/demo.py demo/example_vocal.wav --bpm 90 --midi chords.mid --csv chords.csv
+```
+Same output as the web page in the terminal (details in `demo/README.md`). On 5 real test vocals the demo scores
+48.4% exact vs 50.6% for the same songs in the cross-validation (`demo/real_vocals_check.json`).
+
+### End-to-end reliability (rubric 11)
+`python -m unittest tests.test_demo tests.test_api tests.test_web -v` runs 32 tests; the demo's 16 cases are
+recorded with expected and observed behaviour in `outputs/reliability_tests.json`:
+
+| Kind | Cases | What the user gets |
+|---|---|---|
+| ordinary | known-answer example, CSV sheet, voice alone (no warning) | chords, MIDI, sheet; 10/16 exact, 16/16 among 3 |
+| repeated use | the example run again | identical chords and alternatives on every run |
+| difficult | wrong tempo (45 instead of 90 BPM) | runs (the tool cannot know), bars twice as long: 5 of 8 bars still match; the tempo is the producer's to set (the plugin reads it from Cubase) |
+| difficult | silence, white noise, a 2-second clip | **refused**, exit code 2 / HTTP 400, one sentence: "no singing detected ... is this a vocal track?", "shorter than 2 bars" |
+| difficult | a full song (voice + band) instead of the voice | runs, with a **warning** to separate the voice first |
+| bad input | missing file, folder, text file, empty or corrupt WAV, 500 BPM, bad beat-times file | **refused** with the reason; never a crash or a traceback |
+
+Recovery: a refusal says what to change (a vocal track, the right tempo, a longer clip); the full-song warning
+says to separate the voice; in the plugin, the CHECK marks point to the bars most likely wrong (a CHECK bar is
+wrong 71% of the time, an average bar 56%) and every bar can be fixed with one click on an alternative.
+The white-noise case first produced chords; the pitch-focus refusal was added after this test found it.
+Speed: a 5-minute vocal takes about 12-15 s on a laptop CPU (`src/fast_pyin.py`: librosa's pYIN with a compiled
+loop, same pitch track, 17.0 -> 11.7 s).
 
 ## Team and contributions
 
@@ -462,8 +566,8 @@ The commit history on GitHub shows who wrote each change.
 ```
 src/        all scripts (pipeline, training, evaluation, plugin helper); each file starts with a docstring
 api/        serving: FastAPI app (app.py), web page (static/index.html + app.js), serving requirements; Dockerfile at the root
-plugin/     JUCE VST3 source (Source/, Tests/, CMakeLists.txt); JUCE itself is not included
-models/     trained models (gcev5_s*.pt = plugin model, gcev3_s*.pt = previous / A-B switch, gce_s*.pt = first) + decoder tables
+plugin/     JUCE VST3 source (Source/, Tests/, CMakeLists.txt), ready-made build (dist/) and its installer (install_mac.sh); JUCE itself is not included
+models/     trained models (gcev5_s*.pt = plugin model; gcev3_s*.pt, gce_s*.pt = earlier models kept for the lab log) + decoder tables
 data/       split*.json (train/val/test by reciter), cv/ (cross-validation folds), dataset.csv (song survey)
 outputs/    evaluation results (*.json, evaluation.md)
 demo/       standalone demo: example vocal with its known chords, real-vocal check
@@ -482,9 +586,13 @@ the Python environment, JUCE and third-party tools (BTC, Chordino/NNLS-Chroma, M
 
 ```bash
 python3.14 -m venv .venv && .venv/bin/pip install -r requirements.txt
-# plugin: put JUCE in plugin/JUCE, then
-cmake -S plugin -B plugin/build && cmake --build plugin/build --config Release
+# plugin from source (macOS, Xcode): JUCE 9.0.6 in plugin/JUCE, then
+git clone --depth 1 --branch 9.0.6 https://github.com/juce-framework/JUCE.git plugin/JUCE
+cmake -S plugin -B plugin/build -G Xcode -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0 -DLATMIYA_TESTS=ON
+cmake --build plugin/build --config Release      # installs ~/Library/Audio/Plug-Ins/VST3/LatmiyaChords.vst3
 ```
+The ready-made build (`plugin/dist/`) and `plugin/install_mac.sh` skip this step. Working with the full data (audio,
+stems, labels on the external drive): `SETUP.md`.
 
 Scripts use paths relative to the project; a few batch scripts also point to an external drive
 (`EXT` in `src/fast_process.sh`), change it to your own data location.
@@ -492,6 +600,10 @@ Scripts use paths relative to the project; a few batch scripts also point to an 
 ---
 
 # Lab log (day by day)
+
+A record in date order, kept as it was written: later entries can overturn earlier ones (the main case: the
+2,034-song model, first "not adopted" on 29 test songs, then adopted after the reciter cross-validation). The
+sections above this line are the current state.
 
 Goal: given an Arabic vocal stem (modern studio latmiya), generate matching MIDI chords.
 
@@ -729,7 +841,7 @@ src/separate.sh
   train accuracy 0.465, the same as the small model: more capacity does not fit the training labels better.
 - Decision by validation: no gain, gcev3 stays the "New model"; the test set was not scored for gcev4/widev4.
 
-### Retrain on 2,034 songs (gcev5) - better on validation, worse on test: not adopted
+### Retrain on 2,034 songs (gcev5) - better on validation, worse on test: not adopted (reversed later: the reciter cross-validation showed +2.8 points, and the plugin now uses gcev5)
 - `data/split_v5.json`: split_v4 + 1,042 songs that pass the same check after all analysis was done (6,507 songs
   surveyed; 31% usable, 36% chords too unclear, 32% no chord instruments). 34 reciters, 1.66M training beats.
 - Seeds val 0.485 / 0.493 / 0.488 (best so far). Validation (progression, consensus): gcev3 47.5 -> gcev5 48.7.
@@ -740,7 +852,7 @@ src/separate.sh
   channels) carry noisier labels that pass the 0.68 fit threshold. gcev3 (723 songs) stays the "New model".
 - Data-size curve on test (consensus, progression): 102 songs 48.9, 230 48.6, 723 53.2, 2,034 50.2.
 
-### Stricter label filters on the 2,034 songs - final answer: gcev3 stays
+### Stricter label filters on the 2,034 songs - final answer at the time: gcev3 stays (superseded by the cross-validation below)
 - New songs' chord fit is the same as v3's (median 0.75, quartiles 0.72/0.78): the fit value does not explain
   why gcev5 lost on test.
 - Three filters, 3 seeds each (`data/split_v5{f72,f76,yes}.json`): fit >= 0.72 (1,587 songs), fit >= 0.76 (934),

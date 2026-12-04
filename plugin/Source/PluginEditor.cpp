@@ -336,16 +336,6 @@ LatmiyaEditor::LatmiyaEditor (LatmiyaProcessor& p) : AudioProcessorEditor (&p), 
     playAlong.setToggleState (proc.playAlong.load(), juce::dontSendNotification);
     playAlong.onClick = [this] { proc.playAlong = playAlong.getToggleState(); };
     addAndMakeVisible (playAlong);
-    newModel.setTooltip ("A/B listening test: the previous model (723 training songs). Off = the current model "
-                         "(2,034 training songs, +2.8 points in cross-validation). Press Analyse again after switching.");
-    newModel.setToggleState (proc.useNewModel.load(), juce::dontSendNotification);
-    newModel.onClick = [this]
-    {
-        proc.useNewModel = newModel.getToggleState();
-        status.setText (juce::String ("Press Analyse to hear the ") + (proc.useNewModel ? "previous" : "current")
-                        + " model (this clears locked bars).", juce::dontSendNotification);
-    };
-    addAndMakeVisible (newModel);
     voicingBox.addItem ("Triad (3 notes)", 1);
     voicingBox.addItem ("Full (5 notes)", 2);
     voicingBox.addItem ("Spread (5 notes)", 3);
@@ -480,8 +470,7 @@ void LatmiyaEditor::resized()
     voicingLabel.setBounds (row.removeFromLeft (52));
     voicingBox.setBounds (row.removeFromLeft (128)); row.removeFromLeft (14);
     smoothVL.setBounds (row.removeFromLeft (84)); row.removeFromLeft (8);
-    playAlong.setBounds (row.removeFromLeft (104)); row.removeFromLeft (8);
-    newModel.setBounds (row.removeFromLeft (112));
+    playAlong.setBounds (row.removeFromLeft (104));
     // footer status, lane
     status.setBounds (r.removeFromBottom (24).reduced (16, 0));
     viewport.setBounds (r.reduced (13, 10));

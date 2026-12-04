@@ -6,18 +6,36 @@
 class LatmiyaProcessor::AnalysisThread : public juce::Thread
 {
 public:
-    AnalysisThread (juce::File audio, juce::File session, juce::File out, bool newModel)
-        : juce::Thread ("LatmiyaChords analysis"), audioFile (audio), sessionFile (session), outFile (out),
-          useNew (newModel) {}
+    AnalysisThread (juce::File audio, juce::File session, juce::File out)
+        : juce::Thread ("LatmiyaChords analysis"), audioFile (audio), sessionFile (session), outFile (out) {}
+
+    // The project folder (with src/plugin_helper.py and .venv). In order: the LATMIYA_PROJECT_DIR environment
+    // variable, the path written by plugin/install_mac.sh in
+    // ~/Library/Application Support/LatmiyaChords/project_dir.txt, then the folder the plugin was built from.
+    static juce::File projectDir()
+    {
+        const auto env = juce::SystemStats::getEnvironmentVariable ("LATMIYA_PROJECT_DIR", {});
+        if (env.isNotEmpty() && juce::File (env).getChildFile ("src/plugin_helper.py").existsAsFile())
+            return juce::File (env);
+        const auto cfg = juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
+                             .getChildFile ("Application Support/LatmiyaChords/project_dir.txt");
+        if (cfg.existsAsFile())
+        {
+            const juce::File dir (cfg.loadFileAsString().trim());
+            if (dir.getChildFile ("src/plugin_helper.py").existsAsFile())
+                return dir;
+        }
+        return juce::File (LATMIYA_PROJECT_DIR);
+    }
 
     void run() override
     {
-        const juce::File project (LATMIYA_PROJECT_DIR);
+        const auto project = projectDir();
         const auto python = project.getChildFile (".venv/bin/python");
         const auto helper = project.getChildFile ("src/plugin_helper.py");
         if (! python.existsAsFile() || ! helper.existsAsFile())
         {
-            message = "Python helper not found in " + project.getFullPathName();
+            message = "Python helper not found in " + project.getFullPathName() + " (run plugin/install_mac.sh)";
             finished = true;
             return;
         }
@@ -25,8 +43,7 @@ public:
         juce::StringArray args { python.getFullPathName(), helper.getFullPathName(),
                                  "--audio", audioFile.getFullPathName(),
                                  "--session", sessionFile.getFullPathName(),
-                                 "--out", outFile.getFullPathName(),
-                                 "--model", useNew ? "previous" : "current" };
+                                 "--out", outFile.getFullPathName() };
         if (! proc.start (args))
         {
             message = "Could not start Python";
@@ -44,7 +61,6 @@ public:
 
     juce::File audioFile, sessionFile, outFile;
     juce::String message, output;
-    bool useNew = false;
     std::atomic<bool> finished { false };
 };
 
@@ -280,10 +296,10 @@ void LatmiyaProcessor::analyse()
     session.replaceWithText (juce::JSON::toString (juce::var (o)));
     const auto out = captureDir.getChildFile ("result.json");
     out.deleteFile();
-    analysisThread = std::make_unique<AnalysisThread> (captureFile, session, out, useNewModel.load());
+    analysisThread = std::make_unique<AnalysisThread> (captureFile, session, out);
     analysisThread->startThread();
     state = State::analysing;
-    setStatus (juce::String ("Analysing the vocal (pitch tracking + ") + (useNewModel ? "previous" : "current") + " model)...");
+    setStatus ("Analysing the vocal (pitch tracking + model)...");
 }
 
 void LatmiyaProcessor::shiftBars (int delta)
@@ -406,8 +422,7 @@ void LatmiyaProcessor::timerCallback()
         model.variety = variety;
         model.decode (stability);
         state = State::ready;
-        setStatus (juce::String (useNewModel ? "[Previous model] " : "[Current model] ")
-                   + juce::String ((int) model.bars.size()) + " bars analysed. Click an alternative to choose it (it locks); "
+        setStatus (juce::String ((int) model.bars.size()) + " bars analysed. Click an alternative to choose it (it locks); "
                    "right-click to unlock. Drag chords and bass to instrument tracks at bar 1.");
     }
 }
@@ -419,7 +434,6 @@ void LatmiyaProcessor::getStateInformation (juce::MemoryBlock& dest)
     o->setProperty ("model", model.toVar());
     o->setProperty ("stability", stability);
     o->setProperty ("variety", variety);
-    o->setProperty ("previous_model", useNewModel.load());
     const auto text = juce::JSON::toString (juce::var (o), true);
     dest.replaceAll (text.toRawUTF8(), text.getNumBytesAsUTF8());
 }
@@ -430,7 +444,6 @@ void LatmiyaProcessor::setStateInformation (const void* data, int size)
     if (! v.isObject()) return;
     stability = v.hasProperty ("stability") ? (float) (double) v["stability"] : 1.0f;
     variety = v.hasProperty ("variety") ? (float) (double) v["variety"] : 0.5f;
-    useNewModel = v.hasProperty ("previous_model") && (bool) v["previous_model"];   // old "new_model" (gcev3) sessions open on the current model
     model.fromVar (v["model"]);
     model.variety = variety;
     if (! model.empty() && model.shift != 0)

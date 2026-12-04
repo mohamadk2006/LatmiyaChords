@@ -73,6 +73,7 @@ urllib3==2.8.0
 yt-dlp==2026.10.26
 # web page + API and their tests (tests/test_api.py, tests/test_web.py)
 fastapi==0.165.1
+opentelemetry-api==1.45.3      # pulled in by fastapi; 1.46.0 changed get_logger() and every request fails with HTTP 500
 starlette==1.10.0
 pydantic==2.14.4
 uvicorn==0.55.0

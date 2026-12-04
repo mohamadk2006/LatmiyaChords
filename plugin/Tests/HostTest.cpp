@@ -126,7 +126,6 @@ static int endToEnd (juce::File vocal, double bpm, double firstBarSec, juce::Fil
     juce::MessageManager::getInstance()->runDispatchLoopUntil (300);
     std::cout << "status: " << p.getStatus() << std::endl;
     if (p.getState() != LatmiyaProcessor::State::captured) return fail ("capture did not finish");
-    if (std::getenv ("LATMIYA_NEW_MODEL") != nullptr) p.useNewModel = true;   // previous model gcev3
     p.analyse();
     if (! waitFor (p, LatmiyaProcessor::State::ready, 300)) return fail ("analysis: " + p.getStatus());
     std::cout << "status: " << p.getStatus() << std::endl;
@@ -168,22 +167,27 @@ static int endToEnd (juce::File vocal, double bpm, double firstBarSec, juce::Fil
         }
         outDir.getChildFile ("cpp_repeats.json").replaceWithText (juce::JSON::toString (juce::var (all)));
         std::cout << "repeats: " << withRep << " of " << m.bars.size() << " bars have a repeat" << std::endl;
-        if (target < 0) return fail ("no bar with repeats to test");
-        const auto before = m.locked;
-        const int alt = m.alternative (target, 0);
-        p.lockBar (target, alt);
-        const auto reps = p.pendingRepeats();
-        p.applyToRepeats();
-        int set = 0; for (int b : reps) set += m.locked[(size_t) b] == alt && m.path[(size_t) b] == alt;
-        std::cout << "apply to repeats: bar " << m.position (target) << " -> " << m.names[alt] << ", " << set << " of "
-                  << reps.size() << " repeats set" << std::endl;
-        if (reps.empty() || set != (int) reps.size()) return fail ("apply to repeats");
-        p.undo();
-        if (m.locked[(size_t) target] != alt) return fail ("undo should only revert the apply");
-        for (int b : reps) if (m.locked[(size_t) b] >= 0) return fail ("undo left a repeat locked");
-        p.lockBar (target, -1);
-        if (m.locked != before) return fail ("locks not back to the start");
-        std::cout << "undo: ok" << std::endl;
+        // "Apply to repeats" is no longer in the window; a short song may have no repeated bar: skip, do not fail
+        if (target < 0)
+            std::cout << "apply to repeats: skipped (no repeated bar in this recording)" << std::endl;
+        else
+        {
+            const auto before = m.locked;
+            const int alt = m.alternative (target, 0);
+            p.lockBar (target, alt);
+            const auto reps = p.pendingRepeats();
+            p.applyToRepeats();
+            int set = 0; for (int b : reps) set += m.locked[(size_t) b] == alt && m.path[(size_t) b] == alt;
+            std::cout << "apply to repeats: bar " << m.position (target) << " -> " << m.names[alt] << ", " << set << " of "
+                      << reps.size() << " repeats set" << std::endl;
+            if (reps.empty() || set != (int) reps.size()) return fail ("apply to repeats");
+            p.undo();
+            if (m.locked[(size_t) target] != alt) return fail ("undo should only revert the apply");
+            for (int b : reps) if (m.locked[(size_t) b] >= 0) return fail ("undo left a repeat locked");
+            p.lockBar (target, -1);
+            if (m.locked != before) return fail ("locks not back to the start");
+            std::cout << "undo: ok" << std::endl;
+        }
     }
 
     // preview: a click sounds with the transport stopped, then stops; play-along sounds while playing
